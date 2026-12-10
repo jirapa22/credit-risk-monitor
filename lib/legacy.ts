@@ -68,5 +68,23 @@ export function toLegacyLog(run: MonitoringRun) {
     verdictReason: run.driftReport?.summary?.reason ?? null,
     triggerReasons: run.trigger?.reasons ?? [],
     thresholdMode: (run.detail?.thresholdMode ?? (run.model as any)?.thresholdMode ?? (run.thresholdsSnapshot as any)?.mode ?? 'fixed'),
+    // ── Model performance (AUC/Gini/KS) for Monthly Trend ──
+    performance: (() => {
+      const perf = run.driftReport?.concept?.metrics?.performance;
+      if (!perf) return null;
+      const actual = perf.actual;
+      if (!actual) return null;
+      return {
+        auc: typeof actual.auc === 'number' ? actual.auc : null,
+        gini: typeof actual.gini === 'number' ? actual.gini : null,
+        ks: typeof actual.ks === 'number' ? actual.ks : null,
+      };
+    })(),
+    // ── RuleSet & Thresholds snapshot for per-round trend reference lines ──
+    ruleSetId: run.ruleSetId ?? null,
+    ruleSetName: run.ruleSetName ?? null,
+    ruleSetRevision: run.ruleSetRevision ?? null,
+    ruleSetConfig: run.ruleSetConfig ?? null,
+    thresholdsSnapshot: run.thresholdsSnapshot ?? null,
   };
 }

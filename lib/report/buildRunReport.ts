@@ -6,6 +6,8 @@ import type {
 import { computeBaselineConfigHash } from '../baselineValidation';
 import { formatAppDateTime } from '../time';
 import { toLegacyLog } from '../legacy';
+import { formatPValue } from '../format';
+import { buildActionStrategyRecommendations } from './actionRecommendations';
 
 export interface RunReportHeader {
   modelName: string;
@@ -73,6 +75,13 @@ export interface RunReportOverallDrift {
   scoreAdjustedNote?: string;
 }
 
+export interface RunReportFeatureBin {
+  label: string;
+  referencePct: number; // 0-100
+  actualPct: number;    // 0-100
+  contribution?: number;
+}
+
 export interface RunReportFeatureCsiItem {
   key: string;
   displayName: string;
@@ -83,6 +92,7 @@ export interface RunReportFeatureCsiItem {
   critThreshold: number | string;
   exceeded: boolean;
   unseenInfo?: string;
+  bins?: RunReportFeatureBin[];
 }
 
 export interface RunReportModelPerformance {
@@ -105,6 +115,8 @@ export interface RunReportRecommendation {
   actionTitle: string;
   actionTone: 'emerald' | 'amber' | 'rose' | 'slate';
   recommendations: string[];
+  nextSteps: string[];
+  strategyDisclaimer: string;
 }
 
 export interface RunReportViewModel {
@@ -177,16 +189,6 @@ function resolveConfigHash(run: MonitoringRun, baseline?: BaselineVersion | null
     }
   }
   return 'ไม่ได้บันทึก';
-}
-
-function formatPValue(p: number | string | null | undefined): string {
-  if (p === null || p === undefined || p === 'N/A' || p === '—') return 'N/A';
-  const num = typeof p === 'number' ? p : parseFloat(String(p));
-  if (isNaN(num)) return String(p);
-  if (num < 0.0001 || +num.toFixed(4) === 0) {
-    return '< 0.0001';
-  }
-  return num.toFixed(4);
 }
 
 function deriveVerdictReasonLine(
@@ -572,6 +574,30 @@ export function buildRunReport(
         unseenInfo = `พบ ${unseenIssues.length} แถว (${uniqueCats} หมวดใหม่)`;
       }
 
+      // Extract bin distributions (Reference vs Current) if available
+      let bins: RunReportFeatureBin[] | undefined;
+      if (Array.isArray(csiItem.bins) && csiItem.bins.length > 0) {
+        bins = csiItem.bins.map(b => ({
+          label: b.label,
+          referencePct: +(b.expectedPct * 100).toFixed(2),
+          actualPct: +(b.actualPct * 100).toFixed(2),
+          contribution: +b.contribution.toFixed(5),
+        }));
+      } else if (Array.isArray(detail?.csiDetail?.[key]?.bin_distribution) && detail.csiDetail[key].bin_distribution.length > 0) {
+        bins = detail.csiDetail[key].bin_distribution.map((b: { label: string; baseline_pct: number; actual_pct: number; contribution?: number }) => ({
+          label: b.label,
+          referencePct: b.baseline_pct,
+          actualPct: b.actual_pct,
+          contribution: b.contribution,
+        }));
+      } else if (Array.isArray(covFeat?.poolProportions) && covFeat.poolProportions.length > 0) {
+        bins = covFeat.poolProportions.map(p => ({
+          label: p.label,
+          referencePct: +(p.expectedPct * 100).toFixed(2),
+          actualPct: +(p.actualPct * 100).toFixed(2),
+        }));
+      }
+
       featuresCsi.push({
         key,
         displayName,
@@ -582,6 +608,7 @@ export function buildRunReport(
         critThreshold,
         exceeded,
         unseenInfo,
+        bins,
       });
     }
   }
@@ -633,7 +660,7 @@ export function buildRunReport(
     };
   }
 
-  // 7. Recommendations
+  // 7. Recommendations & Rule-based Next Steps
   let actionTone: 'emerald' | 'amber' | 'rose' | 'slate' = 'emerald';
   if (triggerAction === 'BLOCKED_INVALID_DATA' || triggerAction === 'CONSIDER_RETRAIN') {
     actionTone = 'rose';
@@ -641,11 +668,44 @@ export function buildRunReport(
     actionTone = 'amber';
   }
 
+  const maxCsiItem = featuresCsi.length > 0 && featuresCsi[0].csiValue !== null
+    ? {
+        key: featuresCsi[0].key,
+        displayName: featuresCsi[0].displayName,
+        value: featuresCsi[0].csiValue,
+        status: featuresCsi[0].status,
+      }
+    : null;
+
+  const badRateChgPct =
+    labelEv?.relativeChange !== undefined && labelEv.relativeChange !== null
+      ? labelEv.relativeChange
+      : labelMetrics?.relativeChange !== undefined && labelMetrics.relativeChange !== null
+      ? labelMetrics.relativeChange * 100
+      : null;
+
+  const strategy = buildActionStrategyRecommendations({
+    action: triggerAction,
+    psiVal,
+    maxCsiFeature: maxCsiItem,
+    badRateChangePct: badRateChgPct,
+    actualBadRate: labelMetrics?.actualBadRate ?? null,
+    referenceBadRate: labelMetrics?.referenceBadRate ?? null,
+    auc: aucVal,
+    gini: giniVal,
+    rejectedRows: run.validation.rejectedRows,
+    rejectedPct: run.validation.rejectedPct,
+    totalRows: run.validation.totalRows,
+    issueTypes: dataQuality.issuesSummary.map(i => i.label),
+  });
+
   const recommendation: RunReportRecommendation = {
     action: triggerAction,
     actionTitle: triggerActionLabel,
     actionTone,
     recommendations: reasons,
+    nextSteps: strategy.nextSteps,
+    strategyDisclaimer: strategy.disclaimer,
   };
 
   // 8. Footer Notes

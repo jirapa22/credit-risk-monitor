@@ -5,9 +5,11 @@ import {
   getMonitoringRunDetail,
   listRegistryModels,
   getActiveBaseline,
+  isBuiltInModelId,
 } from '@/lib/storage/repositories';
 import { buildRunReport } from '@/lib/report/buildRunReport';
 import ReportActions from './ReportActions';
+import FeatureOverlayChart from './FeatureOverlayChart';
 
 export const dynamic = 'force-dynamic';
 
@@ -143,7 +145,13 @@ export default async function ReportPage(props: ReportPageProps) {
       `}</style>
 
       {/* Top Navbar (Hidden when printing) */}
-      <ReportActions modelId={activeId} />
+      <ReportActions
+        modelId={activeId}
+        runId={runId}
+        fileName={header.fileName}
+        period={header.dataPeriod}
+        isBuiltIn={isBuiltInModelId(activeId)}
+      />
 
       {/* Main Document Container (A4 Printable Layout) */}
       <main className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 print:p-0 print:max-w-none">
@@ -545,6 +553,9 @@ export default async function ReportPage(props: ReportPageProps) {
           )}
         </section>
 
+        {/* ── 5b. กราฟเทียบการกระจายรายตัวแปร (Overlay) ── */}
+        <FeatureOverlayChart features={featuresCsi} />
+
         {/* ── 6. ประสิทธิภาพโมเดล (Model Performance, ถ้ามี label) ── */}
         <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-6 shadow-sm print-card print:p-4">
           <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300 print-text-dark mb-3 flex items-center gap-2">
@@ -600,25 +611,49 @@ export default async function ReportPage(props: ReportPageProps) {
           )}
         </section>
 
-        {/* ── 7. คำแนะนำ (Recommendations) ── */}
+        {/* ── 7. คำแนะนำและกลยุทธ์ตอบสนอง (Recommendations & Next Steps) ── */}
         <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-6 shadow-sm print-card print:p-4">
           <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300 print-text-dark mb-3 flex items-center gap-2">
             <span>💡</span>
             <span>คำแนะนำและการปฏิบัติงาน (Recommendations & Action Items)</span>
           </h2>
 
-          <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 print-card print:p-3">
-            <div className="text-xs font-semibold text-slate-300 print-text-dark mb-2">
-              การดำเนินการที่แนะนำสำหรับรอบนี้ ({recommendation.actionTitle}):
+          <div className="space-y-4">
+            {/* Evidence-based Trigger Reasons */}
+            <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 print-card print:p-3">
+              <div className="text-xs font-semibold text-slate-300 print-text-dark mb-2">
+                ผลการประเมิน Trigger ประจำรอบ ({recommendation.actionTitle}):
+              </div>
+              <ul className="space-y-1.5 text-xs text-slate-300 print-text-dark">
+                {recommendation.recommendations.map((rec, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="text-indigo-400 font-bold">•</span>
+                    <span>{rec}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-1.5 text-xs text-slate-300 print-text-dark">
-              {recommendation.recommendations.map((rec, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className="text-indigo-400 font-bold">•</span>
-                  <span>{rec}</span>
-                </li>
-              ))}
-            </ul>
+
+            {/* Rule-based Next Steps */}
+            {recommendation.nextSteps && recommendation.nextSteps.length > 0 && (
+              <div className="bg-indigo-950/20 border border-indigo-500/30 rounded-xl p-4 print-card print:p-3">
+                <div className="text-xs font-bold text-indigo-300 print-text-dark mb-2 flex items-center gap-1.5">
+                  <span>🧭</span>
+                  <span>แนวทางปฏิบัติที่แนะนำ (ควรทำอะไรต่อ — Rule-based):</span>
+                </div>
+                <ol className="space-y-2 text-xs text-slate-200 print-text-dark list-decimal list-inside">
+                  {recommendation.nextSteps.map((step, idx) => (
+                    <li key={idx} className="leading-relaxed">
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+                <p className="text-[11px] text-amber-300/90 print-text-muted mt-3 pt-2.5 border-t border-indigo-500/20 flex items-start gap-1.5">
+                  <span>⚠️</span>
+                  <span>{recommendation.strategyDisclaimer}</span>
+                </p>
+              </div>
+            )}
           </div>
         </section>
 

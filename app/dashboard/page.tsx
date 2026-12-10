@@ -3,8 +3,10 @@ import { useState, useEffect, useCallback, useRef, Fragment } from 'react';
 import Link from 'next/link';
 import AnomalyExperimentPanel from './components/AnomalyExperimentPanel';
 import BaselineRegistryPanel from './components/BaselineRegistryPanel';
+import MonthlyTrendPanel from './components/MonthlyTrendPanel';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine, BarChart, Bar, Legend } from 'recharts';
 import { formatAppDateTime } from '../../lib/time';
+import { formatPValue } from '../../lib/format';
 import {
   DEFAULT_AUC_MIN,
   DEFAULT_GINI_MIN,
@@ -85,6 +87,33 @@ interface MonitorLog {
   verdictReason?: string | null;
   triggerReasons?: string[];
   thresholdMode?: 'fixed' | 'calibrated';
+  labelDrift?: {
+    status?: string;
+    reason?: string;
+    pValue?: number | null;
+    pThreshold?: number | null;
+    refBadRate?: number | null;
+    actBadRate?: number | null;
+  } | null;
+  performance?: {
+    auc?: number | null;
+    gini?: number | null;
+    ks?: number | null;
+  } | null;
+  ruleSetId?: string | null;
+  ruleSetName?: string | null;
+  ruleSetRevision?: number | null;
+  ruleSetConfig?: {
+    thresholds?: {
+      psi_warning?: number;
+      psi_critical?: number;
+    };
+  } | null;
+  thresholdsSnapshot?: {
+    psi_warning?: number;
+    psi_critical?: number;
+    auc_min?: number;
+  } | null;
 }
 
 interface ValidationIssueGroup { type: string; severity: 'error' | 'warning'; column?: string; count: number; sampleRows: number[]; message: string }
@@ -232,7 +261,7 @@ function deriveVerdictReason(
     const isWarn = st === 'WARNING' || (val !== undefined && val >= thr && !isCrit);
 
     if (val !== undefined) {
-      const pValStr = det?.pValue !== undefined && det?.pValue !== null ? `, p=${Number(det.pValue).toFixed(4)}` : '';
+      const pValStr = det?.pValue !== undefined && det?.pValue !== null ? `, p=${formatPValue(det.pValue)}` : '';
       let unseenStr = '';
       if (det?.unseenRowCount && det.unseenRowCount > 0) {
         unseenStr = `, พบ ${det.unseenRowCount} แถว (${det.unseenDistinctCategories || 1} หมวดใหม่)`;
@@ -279,7 +308,7 @@ function deriveVerdictReason(
   if (labelDrift && labelDrift.status !== 'STABLE' && labelDrift.status !== 'NOT_AVAILABLE') {
     const pThr = labelDrift.pThreshold;
     const pThrStr = pThr !== undefined && pThr !== null ? ` เทียบเกณฑ์ p < ${pThr}` : '';
-    const pStr = labelDrift.pValue !== undefined && labelDrift.pValue !== null ? ` (p=${Number(labelDrift.pValue).toFixed(4)}${pThrStr})` : '';
+    const pStr = labelDrift.pValue !== undefined && labelDrift.pValue !== null ? ` (p=${formatPValue(labelDrift.pValue)}${pThrStr})` : '';
     labelDriftNote = `สัญญาณ Label Drift: ${labelDrift.reason || 'อัตราหนี้เสียเปลี่ยนแปลงอย่างมีนัยสำคัญ'}${pStr}`;
   } else {
     const lReason = l.triggerReasons?.find(r => r.includes('Label Drift') || r.includes('Bad Rate') || r.includes('อัตราผิดนัดชำระหนี้'));
@@ -471,7 +500,7 @@ const TrendTooltip = ({ active, payload }: any) => {
                 </span>
                 <span className={c.value !== null && c.value >= DEFAULT_PSI_CRITICAL ? 'text-rose-400 font-bold' : c.value !== null && c.value >= DEFAULT_PSI_WARNING ? 'text-amber-400 font-bold' : 'text-slate-300'}>
                   {c.value !== null ? c.value.toFixed(4) : '—'}
-                  {c.pValue !== undefined && c.pValue !== null ? ` (p=${Number(c.pValue).toFixed(3)})` : ''}
+                  {c.pValue !== undefined && c.pValue !== null ? ` (p=${formatPValue(c.pValue)})` : ''}
                 </span>
               </div>
             ))}
@@ -2813,7 +2842,7 @@ export default function Dashboard() {
                             <div className="flex items-baseline justify-between mb-1.5">
                               <span className="text-[11px] text-slate-400 font-medium">p-value (Unadjusted):</span>
                               <span className={`font-mono font-bold text-sm ${lm.pValue !== null && lm.pValue < 0.05 ? 'text-rose-400' : 'text-emerald-400'}`}>
-                                {lm.pValue !== null && lm.pValue !== undefined ? lm.pValue.toFixed(4) : '—'}
+                                {lm.pValue !== null && lm.pValue !== undefined ? formatPValue(lm.pValue) : '—'}
                               </span>
                             </div>
                             <p className="text-[10px] text-slate-400 leading-snug">
@@ -2834,7 +2863,7 @@ export default function Dashboard() {
                             <div className="flex items-baseline justify-between mb-1.5">
                               <span className="text-[11px] text-slate-400 font-medium">p-value (Score-Adjusted):</span>
                               <span className={`font-mono font-bold text-sm ${adj?.pValue !== null && adj?.pValue !== undefined ? (adj.pValue < 0.05 ? 'text-amber-400' : 'text-emerald-400') : 'text-slate-400'}`}>
-                                {adj?.pValue !== null && adj?.pValue !== undefined ? adj.pValue.toFixed(4) : '—'}
+                                {adj?.pValue !== null && adj?.pValue !== undefined ? formatPValue(adj.pValue) : '—'}
                               </span>
                             </div>
                             <p className="text-[10px] text-slate-400 leading-snug">
@@ -3324,6 +3353,14 @@ export default function Dashboard() {
                   </div>
                 )}
               </div>
+
+              {/* Monthly Trend Panel (PSI, Bad Rate, AUC with per-round thresholds and blocked markers) */}
+              {visibleLogs.length > 0 && (
+                <MonthlyTrendPanel
+                  logs={visibleLogs}
+                  modelId={selectedModelId || config?.activeModelId}
+                />
+              )}
 
               {/* PSI Trend from log (drift runs of the selected config version only) */}
               {driftLogs.length > 0 && (() => {

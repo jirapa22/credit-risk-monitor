@@ -2,8 +2,23 @@
 
 import React from 'react';
 import Link from 'next/link';
+import PrepareDraftBaselineButton from './PrepareDraftBaselineButton';
 
-export default function ReportActions({ modelId }: { modelId?: string }) {
+interface ReportActionsProps {
+  modelId?: string;
+  runId?: string;
+  fileName?: string;
+  period?: string;
+  isBuiltIn?: boolean;
+}
+
+export default function ReportActions({
+  modelId,
+  runId,
+  fileName,
+  period,
+  isBuiltIn = false,
+}: ReportActionsProps) {
   const handlePrint = () => {
     if (typeof window !== 'undefined') {
       window.print();
@@ -13,7 +28,7 @@ export default function ReportActions({ modelId }: { modelId?: string }) {
   const backUrl = modelId ? `/dashboard?modelId=${encodeURIComponent(modelId)}` : '/dashboard';
 
   return (
-    <div className="no-print bg-slate-900 border-b border-slate-800 px-6 py-3.5 flex items-center justify-between sticky top-0 z-50 shadow-md">
+    <div className="no-print bg-slate-900 border-b border-slate-800 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50 shadow-md">
       <div className="flex items-center gap-3">
         <Link
           href={backUrl}
@@ -29,6 +44,15 @@ export default function ReportActions({ modelId }: { modelId?: string }) {
       </div>
 
       <div className="flex items-center gap-2">
+        {modelId && runId && (
+          <PrepareDraftBaselineButton
+            modelId={modelId}
+            runId={runId}
+            fileName={fileName || runId}
+            period={period || 'ไม่ระบุงวด'}
+            isBuiltIn={isBuiltIn}
+          />
+        )}
         <button
           onClick={handlePrint}
           className="text-xs px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 transition-colors flex items-center gap-1.5 font-medium shadow-sm cursor-pointer"

@@ -17,6 +17,7 @@ import { setStore, createMemoryStore } from '../lib/storage/store';
 import { setBlobStore, createMemoryBlobStore } from '../lib/storage/blob';
 import {
   listRuleSets,
+  createRuleSet,
   addRuleSetRevision,
   activateRuleSetRevision,
   revertRuleSetRevision,
@@ -26,6 +27,7 @@ import {
   initializeDefaultRuleSets,
   STANDARD_RULE_SET_CONFIG,
   STRICT_RULE_SET_CONFIG,
+  RELAXED_RULE_SET_CONFIG,
   POPULATION_ADJUSTED_RULE_SET_CONFIG,
 } from '../lib/storage/ruleSetRepository';
 import type { FeatureDefinition, RuleSetConfig, RuleSet } from '../lib/types';
@@ -507,5 +509,76 @@ describe('Configurable Rule Sets (งาน B)', () => {
 
     // Active pointer is now rev 1
     expect(standardSet.activeRevision).toBe(1);
+  });
+
+  it('(9) CREATE audit entries are consistently recorded for all rule set types without overwriting old history', async () => {
+    const freshModelId = 'model_audit_create_test';
+    const freshVersion = '2.0.0';
+    const store = (await import('../lib/storage/store')).getStore();
+
+    // Seed a pre-existing historical audit entry to verify it is NOT deleted or modified
+    const legacyAudit = {
+      id: 'audit_legacy_preserved_001',
+      timestamp: '2025-01-01T00:00:00.000Z',
+      modelId: freshModelId,
+      modelVersion: freshVersion,
+      setId: 'ruleset_legacy',
+      setName: 'ประวัติเก่า',
+      revision: 1,
+      action: 'UPDATE' as const,
+      author: 'ผู้ดูแลเดิม',
+      reason: 'บันทึกประวัติเก่าที่ห้ามลบหรือแก้ไข',
+      diffs: [],
+    };
+    await store.set(`rulesets:audit:${freshModelId}:${freshVersion}`, [legacyAudit]);
+
+    // 1. Initialize default rule sets -> must record CREATE for ALL 4 templates (not only มาตรฐาน)
+    await initializeDefaultRuleSets(freshModelId, freshVersion);
+    const logsAfterInit = await listRuleSetAuditLogs(freshModelId, freshVersion);
+
+    const initCreates = logsAfterInit.filter(e => e.action === 'CREATE');
+    const createdSetIds = initCreates.map(e => e.setId);
+    expect(createdSetIds).toContain('ruleset_standard');
+    expect(createdSetIds).toContain('ruleset_strict');
+    expect(createdSetIds).toContain('ruleset_relaxed');
+    expect(createdSetIds).toContain('ruleset_population_adjusted');
+    expect(initCreates.map(e => e.setName)).toEqual(
+      expect.arrayContaining(['มาตรฐาน', 'เข้มงวด', 'ผ่อนปรน', 'ปรับตามประชากร']),
+    );
+
+    // Pre-existing legacy entry must remain intact
+    const preserved = logsAfterInit.find(e => e.id === 'audit_legacy_preserved_001');
+    expect(preserved).toEqual(legacyAudit);
+
+    // 2. Creating custom / template-derived rule sets also records CREATE consistently
+    const customSet = await createRuleSet(freshModelId, freshVersion, {
+      name: 'ชุดกฎเฉพาะกิจ Q4',
+      description: 'สำหรับทดสอบ audit CREATE',
+      config: RELAXED_RULE_SET_CONFIG,
+      templateId: 'custom',
+      author: 'วิศวกรความเสี่ยง',
+      reason: 'สร้างชุดกฎเฉพาะแคมเปญปลายปี',
+    });
+
+    const strictDerived = await createRuleSet(freshModelId, freshVersion, {
+      name: 'ชุดกฎเข้มงวดพิเศษ',
+      config: STRICT_RULE_SET_CONFIG,
+      templateId: 'strict',
+      author: 'ผู้จัดการความเสี่ยง',
+      reason: 'สร้างจากเทมเพลตเข้มงวด',
+    });
+
+    const logsAfterCustom = await listRuleSetAuditLogs(freshModelId, freshVersion);
+    const customAudit = logsAfterCustom.find(e => e.setId === customSet.id && e.action === 'CREATE');
+    const strictAudit = logsAfterCustom.find(e => e.setId === strictDerived.id && e.action === 'CREATE');
+
+    expect(customAudit).toBeDefined();
+    expect(customAudit?.setName).toBe('ชุดกฎเฉพาะกิจ Q4');
+    expect(customAudit?.author).toBe('วิศวกรความเสี่ยง');
+    expect(strictAudit).toBeDefined();
+    expect(strictAudit?.setName).toBe('ชุดกฎเข้มงวดพิเศษ');
+    expect(strictAudit?.author).toBe('ผู้จัดการความเสี่ยง');
+    // Legacy history still preserved
+    expect(logsAfterCustom.find(e => e.id === 'audit_legacy_preserved_001')).toEqual(legacyAudit);
   });
 });

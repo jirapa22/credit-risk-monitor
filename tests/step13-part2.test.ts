@@ -130,17 +130,99 @@ describe('Task E (Step 13 Part 2): Dashboard Trend, Recommendations, P-value & B
       expect(points[2].psiCriticalThreshold).toBe(0.20);
       expect(points[2].aucThreshold).toBe(0.72);
     });
+
+    it('deduplicates multiple runs in the same period into 1 point using the latest run', () => {
+      const duplicatePeriodLogs: TrendInputLog[] = [
+        {
+          logId: 'run_2025_07_old',
+          period: '2025-07',
+          uploadedAt: '2025-08-01T08:00:00.000Z',
+          fileName: 'm01_round1.csv',
+          validationOk: true,
+          verdict: 'WARNING',
+          results: { psi: 0.1411, status: 'WARNING' },
+          labelDrift: { actBadRate: 0.14, refBadRate: 0.12 },
+          performance: { auc: 0.71, gini: 0.42, ks: 0.31 },
+          ruleSetConfig: { psi_warning: 0.10, psi_critical: 0.25, auc_min: 0.55 },
+        },
+        {
+          logId: 'run_2025_07_latest',
+          period: '2025-07',
+          uploadedAt: '2025-08-05T15:30:00.000Z',
+          fileName: 'm01_round2_fixed.csv',
+          validationOk: true,
+          verdict: 'STABLE',
+          results: { psi: 0.0285, status: 'STABLE' },
+          labelDrift: { actBadRate: 0.122, refBadRate: 0.12 },
+          performance: { auc: 0.758, gini: 0.516, ks: 0.39 },
+          ruleSetConfig: { psi_warning: 0.10, psi_critical: 0.25, auc_min: 0.55 },
+        },
+      ];
+
+      // Verify both ascending and descending input order yield identical 1-point result
+      for (const input of [duplicatePeriodLogs, [...duplicatePeriodLogs].reverse()]) {
+        const points = buildMonthlyTrendData(input);
+        expect(points).toHaveLength(1);
+        expect(points[0].period).toBe('2025-07');
+        expect(points[0].runId).toBe('run_2025_07_latest');
+        expect(points[0].fileName).toBe('m01_round2_fixed.csv');
+        expect(points[0].psi).toBe(0.0285);
+        expect(points[0].verdict).toBe('STABLE');
+        expect(points[0].totalRoundsInPeriod).toBe(2);
+      }
+    });
+
+    it('preserves full multi-month range for OOT datasets (e.g. "2025-01 – 2025-06") without truncating to "2025-01"', () => {
+      const ootAndMonthlyLogs: TrendInputLog[] = [
+        {
+          logId: 'run_oot_legacy',
+          period: null,
+          uploadedAt: '2025-07-02T09:00:00.000Z',
+          fileName: 'oot_cashloan_2025_h1.csv',
+          validationOk: true,
+          verdict: 'STABLE',
+          results: { psi: 0.0412, status: 'STABLE' },
+          uploadSummary: {
+            periods: [
+              { period: '2025-03' },
+              { period: '2025-01' },
+              { period: '2025-06' },
+              { period: '2025-02' },
+            ],
+          },
+          thresholdsSnapshot: { psi_warning: 0.10, psi_critical: 0.25, auc_min: 0.55 },
+        },
+        {
+          logId: 'run_m01',
+          period: '2025-07',
+          uploadedAt: '2025-08-01T10:00:00.000Z',
+          fileName: 'm01_2025-07.csv',
+          validationOk: true,
+          verdict: 'STABLE',
+          results: { psi: 0.021, status: 'STABLE' },
+          thresholdsSnapshot: { psi_warning: 0.10, psi_critical: 0.25, auc_min: 0.55 },
+        },
+      ];
+
+      const points = buildMonthlyTrendData(ootAndMonthlyLogs);
+      expect(points).toHaveLength(2);
+      expect(points[0].period).toBe('2025-01 – 2025-06');
+      expect(points[0].date).toBe('2025-01 – 2025-06');
+      expect(points[0].runId).toBe('run_oot_legacy');
+      expect(points[1].period).toBe('2025-07');
+    });
   });
 
   // 3. Rule-based strategy recommendations tests
   describe('Rule-based Strategy Recommendations (buildActionStrategyRecommendations)', () => {
-    it('generates RECALIBRATE advice with bad rate evidence and NEVER advises retrain', () => {
+    it('generates RECALIBRATE advice with AUC >= threshold evidence and NEVER advises retrain', () => {
       const res = buildActionStrategyRecommendations({
         action: 'RECALIBRATE',
         badRateChangePct: 51.3,
         referenceBadRate: 0.1246,
         actualBadRate: 0.1885,
-        auc: 0.7612,
+        auc: 0.7369,
+        aucThreshold: 0.55,
         maxCsiFeature: {
           key: 'feat_inquiries',
           displayName: 'จำนวนครั้งสืบค้นเครดิต',
@@ -150,17 +232,50 @@ describe('Task E (Step 13 Part 2): Dashboard Trend, Recommendations, P-value & B
       });
 
       expect(res.action).toBe('RECALIBRATE');
-      expect(res.nextSteps.length).toBeGreaterThanOrEqual(2);
+      expect(res.nextSteps).toEqual([
+        'พิจารณาปรับจูนคะแนนหรือเส้นตัดคะแนน (Cut-off Score): อัตราหนี้เสียจริงเปลี่ยนไป +51.3% (จากเดิม 12.46% เป็น 18.85%) แต่ความสามารถจัดอันดับยังอยู่เหนือเกณฑ์ (AUC = 0.7369 เทียบเกณฑ์ขั้นต่ำ 0.55) จึงควรพิจารณาปรับ Cut-off ให้สอดคล้องกับอัตราหนี้เสียใหม่',
+        'ทดสอบผลกระทบจำลองต่ออัตราการอนุมัติ (Approval Rate) และความเสี่ยงพอร์ต ก่อนนำจุดตัดคะแนนใหม่ไปบังคับใช้จริง',
+        'ตรวจสอบการกระจายตัวของตัวแปร จำนวนครั้งสืบค้นเครดิต ควบคู่กัน (CSI สูงสุดที่ 0.3380) เพื่อดูว่ามีผลต่อกลุ่มลูกค้าที่ย้ายคะแนนอย่างไร',
+      ]);
       const fullText = res.nextSteps.join(' ');
-      expect(fullText).toContain('+51.3%');
-      expect(fullText).toContain('0.7612');
-      expect(fullText).toContain('จำนวนครั้งสืบค้นเครดิต');
+      expect(fullText).not.toContain('แต่AUC');
       expect(fullText.toLowerCase()).not.toContain('retrain');
       expect(res.disclaimer).toContain('ผู้ทบทวน');
     });
 
-    it('generates CONSIDER_RETRAIN advice explicitly mentioning retrain and max CSI evidence', () => {
-      const res = buildActionStrategyRecommendations({
+    it('does NOT claim ranking ability is above threshold when AUC < threshold or threshold missing', () => {
+      const belowRes = buildActionStrategyRecommendations({
+        action: 'RECALIBRATE',
+        badRateChangePct: 40.0,
+        referenceBadRate: 0.10,
+        actualBadRate: 0.14,
+        auc: 0.512,
+        aucThreshold: 0.55,
+      });
+
+      expect(belowRes.nextSteps[0]).toBe(
+        'พิจารณาปรับจูนคะแนนหรือเส้นตัดคะแนน (Cut-off Score): อัตราหนี้เสียจริงเปลี่ยนไป +40.0% (จากเดิม 10.00% เป็น 14.00%) โดยค่าความสามารถจัดอันดับต่ำกว่าเกณฑ์ (AUC = 0.5120 ต่ำกว่าเกณฑ์ขั้นต่ำ 0.55) ควรทบทวนประสิทธิภาพของแบบจำลองร่วมกับการปรับ Cut-off',
+      );
+      expect(belowRes.nextSteps[0]).not.toContain('ความสามารถจัดอันดับยังอยู่เหนือเกณฑ์');
+      expect(belowRes.nextSteps.join(' ').toLowerCase()).not.toContain('retrain');
+
+      const noThresholdRes = buildActionStrategyRecommendations({
+        action: 'RECALIBRATE',
+        badRateChangePct: 40.0,
+        referenceBadRate: 0.10,
+        actualBadRate: 0.14,
+        auc: 0.7369,
+        aucThreshold: null,
+      });
+
+      expect(noThresholdRes.nextSteps[0]).toBe(
+        'พิจารณาปรับจูนคะแนนหรือเส้นตัดคะแนน (Cut-off Score): อัตราหนี้เสียจริงเปลี่ยนไป +40.0% (จากเดิม 10.00% เป็น 14.00%) โดยมีค่า AUC = 0.7369 (ไม่ได้บันทึกเกณฑ์ขั้นต่ำในรอบนี้) ควรพิจารณาปรับ Cut-off และตรวจเทียบกับเกณฑ์ความสามารถจัดอันดับควบคู่กัน',
+      );
+      expect(noThresholdRes.nextSteps[0]).not.toContain('ความสามารถจัดอันดับยังอยู่เหนือเกณฑ์');
+    });
+
+    it('matches exact text snapshots across all trigger actions with complete phrasing and proper spacing', () => {
+      const retrainRes = buildActionStrategyRecommendations({
         action: 'CONSIDER_RETRAIN',
         psiVal: 0.3125,
         maxCsiFeature: {
@@ -170,51 +285,82 @@ describe('Task E (Step 13 Part 2): Dashboard Trend, Recommendations, P-value & B
           status: 'CRITICAL',
         },
       });
+      expect(retrainRes.nextSteps).toEqual([
+        'เตรียมวางแผนพัฒนาแบบจำลองใหม่ (Retrain Model): พบสัญญาณโมเดลเสื่อมสภาพอย่างมีนัยสำคัญ (พบ CSI สูงสุดที่ตัวแปร อัตราใช้วงเงิน = 0.4120) เกินกว่าที่จะแก้ไขด้วยการปรับเฉพาะเส้นตัดคะแนน',
+        'รวบรวมข้อมูลพอร์ตสินเชื่อและตัวแปรในงวดล่าสุด เพื่อวิเคราะห์ความสัมพันธ์และโครงสร้าง Scorecard ใหม่',
+        'กำหนดช่วงเวลาทดสอบโมเดลใหม่แบบคู่ขนาน (Parallel / Shadow Run) และประเมินทรัพยากรที่ต้องใช้',
+      ]);
 
-      expect(res.action).toBe('CONSIDER_RETRAIN');
-      const fullText = res.nextSteps.join(' ');
-      expect(fullText.toLowerCase()).toContain('retrain');
-      expect(fullText).toContain('อัตราใช้วงเงิน');
-      expect(fullText).toContain('0.4120');
-    });
-
-    it('generates INVESTIGATE_DATA advice with rejected row count and NEVER advises retrain', () => {
-      const res = buildActionStrategyRecommendations({
+      const dataRes = buildActionStrategyRecommendations({
         action: 'INVESTIGATE_DATA',
         rejectedRows: 45,
         rejectedPct: 3.5,
         issueTypes: ['ค่าว่างในข้อมูล', 'ค่านอกช่วงที่กำหนด'],
       });
+      expect(dataRes.nextSteps).toEqual([
+        'ตรวจสอบคุณภาพข้อมูลจากระบบต้นทาง (Data Pipeline / Source Systems): พบความผิดปกติของข้อมูลในงวดนี้ (พบแถวที่ถูกตัด 45 แถว หรือ 3.5%) ประเภทปัญหาหลัก: ค่าว่างในข้อมูล, ค่านอกช่วงที่กำหนด',
+        'ประสานงานทีมวิศวกรรมข้อมูลเพื่อตรวจสอบว่ามีการเปลี่ยนแปลงโครงสร้างคอลัมน์ ค่าว่าง หรือระบบต้นทาง Core Banking หรือไม่',
+        'ระงับการนำผล Drift ในงวดนี้ไปปรับนโยบายสินเชื่อ จนกว่าจะแก้ไขข้อมูลต้นทางและประมวลผลใหม่อีกครั้ง',
+      ]);
+      expect(dataRes.nextSteps.join(' ').toLowerCase()).not.toContain('retrain');
 
-      expect(res.action).toBe('INVESTIGATE_DATA');
-      const fullText = res.nextSteps.join(' ');
-      expect(fullText).toContain('45 แถว');
-      expect(fullText).toContain('3.5%');
-      expect(fullText.toLowerCase()).not.toContain('retrain');
-    });
+      const driftRes = buildActionStrategyRecommendations({
+        action: 'INVESTIGATE_DRIFT',
+        psiVal: 0.2103,
+        maxCsiFeature: {
+          key: 'feat_inquiries',
+          displayName: 'จำนวนครั้งสืบค้นเครดิต',
+          value: 0.338,
+          status: 'CRITICAL',
+        },
+      });
+      expect(driftRes.nextSteps).toEqual([
+        'ตรวจสอบสาเหตุการเปลี่ยนแปลงการกระจายของข้อมูลลูกค้า (Covariate Drift): พบการเปลี่ยนแปลงระดับสูงในงวดนี้ (พบ CSI สูงสุดที่ตัวแปร จำนวนครั้งสืบค้นเครดิต = 0.3380) ควรตรวจสอบว่าเกิดจากแคมเปญการตลาด ช่องทางการสมัคร หรือเกณฑ์รับลูกค้าที่เปลี่ยนไป',
+        'เปรียบเทียบสัดส่วนประชากรรายช่วง (Bin Overlay) ของตัวแปรที่มีค่า CSI สูง เพื่อระบุกลุ่มลูกค้าที่เปลี่ยนแปลงชัดเจนที่สุด',
+        'ติดตามผลในรอบถัดไปอย่างใกล้ชิด หากยังพบการเปลี่ยนแปลงระดับวิกฤตต่อเนื่องตามเกณฑ์ของชุดกฎ จึงค่อยยกระดับการทบทวนในรอบถัดไป',
+      ]);
+      expect(driftRes.nextSteps.join(' ').toLowerCase()).not.toContain('retrain');
 
-    it('generates MONITOR_CLOSELY advice without advising retrain', () => {
-      const res = buildActionStrategyRecommendations({
+      const monitorRes = buildActionStrategyRecommendations({
         action: 'MONITOR_CLOSELY',
         psiVal: 0.145,
       });
+      expect(monitorRes.nextSteps).toEqual([
+        'ติดตามผลในรอบถัดไปอย่างใกล้ชิด (Monitor Closely): พบสัญญาณเตือนระดับเฝ้าระวัง (PSI: 0.1450) แต่ยังไม่เข้าสู่ระดับวิกฤต จึงยังไม่ต้องปรับเปลี่ยนโมเดลในงวดนี้',
+        'ตรวจสอบพฤติกรรมของกลุ่มลูกค้างวดนี้เป็นพิเศษ เช่น แหล่งที่มาของลูกค้าหรือช่องทางการสมัคร (Channel Shift)',
+        'หากพบสัญญาณเตือนต่อเนื่องกันในรอบเดือนถัดไป ให้เตรียมยกระดับการทบทวนตามนโยบายบริหารความเสี่ยง',
+      ]);
+      expect(monitorRes.nextSteps.join(' ').toLowerCase()).not.toContain('retrain');
 
-      expect(res.action).toBe('MONITOR_CLOSELY');
-      const fullText = res.nextSteps.join(' ');
-      expect(fullText).toContain('0.1450');
-      expect(fullText.toLowerCase()).not.toContain('retrain');
-    });
-
-    it('generates CONTINUE advice without advising retrain', () => {
-      const res = buildActionStrategyRecommendations({
+      const continueRes = buildActionStrategyRecommendations({
         action: 'CONTINUE',
         psiVal: 0.021,
       });
+      expect(continueRes.nextSteps).toEqual([
+        'ใช้งานแบบจำลองต่อไปได้ตามปกติ (Continue Operation): ตัวชี้วัดเสถียรภาพและคุณภาพข้อมูลทั้งหมดอยู่ในเกณฑ์ปกติ (PSI รวม: 0.0210)',
+        'บันทึกผลการตรวจสอบรอบนี้ลงในประวัติการเฝ้าระวังประจำงวด และติดตามรอบถัดไปตามรอบเวลาปกติ',
+      ]);
+      expect(continueRes.nextSteps.join(' ').toLowerCase()).not.toContain('retrain');
 
-      expect(res.action).toBe('CONTINUE');
-      const fullText = res.nextSteps.join(' ');
-      expect(fullText).toContain('0.0210');
-      expect(fullText.toLowerCase()).not.toContain('retrain');
+      const blockedRes = buildActionStrategyRecommendations({
+        action: 'BLOCKED_INVALID_DATA',
+        rejectedRows: 100,
+        totalRows: 100,
+      });
+      expect(blockedRes.nextSteps).toEqual([
+        'ระงับการใช้ผลการตรวจสอบ: ข้อมูลไม่ผ่านเกณฑ์การตรวจสอบความถูกต้อง (ถูกปฏิเสธ 100/100 แถว)',
+        'ตรวจสอบไฟล์ข้อมูลต้นทางและแก้ไขข้อผิดพลาด ก่อนนำเข้าข้อมูลซ้ำด้วยตัวเลือก replace',
+      ]);
+      expect(blockedRes.nextSteps.join(' ').toLowerCase()).not.toContain('retrain');
+
+      // Verify zero double spaces or missing space after "แต่" across all actions
+      const allActions = [retrainRes, dataRes, driftRes, monitorRes, continueRes, blockedRes];
+      for (const res of allActions) {
+        for (const line of res.nextSteps) {
+          expect(line).not.toMatch(/  +/);
+          expect(line).not.toMatch(/แต่[A-Za-z0-9]/);
+        }
+      }
     });
   });
 

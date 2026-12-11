@@ -153,6 +153,7 @@ const TRIGGER_ACTION_THAI: Record<string, string> = {
   RECALIBRATE: 'พิจารณาปรับจูนคะแนนหรือจุดตัด (Recalibrate / Adjust Cut-off)',
   CONSIDER_RETRAIN: 'เตรียมวางแผนพัฒนาแบบจำลองใหม่ (Consider Retrain)',
   INVESTIGATE_DATA: 'ตรวจสอบคุณภาพข้อมูลจากระบบต้นทาง (Investigate Data Quality)',
+  INVESTIGATE_DRIFT: 'ตรวจสอบสาเหตุการเปลี่ยนแปลงของข้อมูลลูกค้า (Investigate Drift)',
   BLOCKED_INVALID_DATA: 'ระงับการใช้ผลเนื่องจากข้อมูลไม่ผ่านเกณฑ์ (Blocked - Invalid Data)',
 };
 
@@ -664,7 +665,12 @@ export function buildRunReport(
   let actionTone: 'emerald' | 'amber' | 'rose' | 'slate' = 'emerald';
   if (triggerAction === 'BLOCKED_INVALID_DATA' || triggerAction === 'CONSIDER_RETRAIN') {
     actionTone = 'rose';
-  } else if (triggerAction === 'INVESTIGATE_DATA' || triggerAction === 'RECALIBRATE' || triggerAction === 'MONITOR_CLOSELY') {
+  } else if (
+    triggerAction === 'INVESTIGATE_DATA' ||
+    triggerAction === 'INVESTIGATE_DRIFT' ||
+    triggerAction === 'RECALIBRATE' ||
+    triggerAction === 'MONITOR_CLOSELY'
+  ) {
     actionTone = 'amber';
   }
 
@@ -684,6 +690,13 @@ export function buildRunReport(
       ? labelMetrics.relativeChange * 100
       : null;
 
+  const resolvedAucThreshold =
+    typeof run.ruleSetConfig?.auc_min === 'number'
+      ? run.ruleSetConfig.auc_min
+      : typeof aucMin === 'number'
+      ? aucMin
+      : null;
+
   const strategy = buildActionStrategyRecommendations({
     action: triggerAction,
     psiVal,
@@ -692,6 +705,7 @@ export function buildRunReport(
     actualBadRate: labelMetrics?.actualBadRate ?? null,
     referenceBadRate: labelMetrics?.referenceBadRate ?? null,
     auc: aucVal,
+    aucThreshold: resolvedAucThreshold,
     gini: giniVal,
     rejectedRows: run.validation.rejectedRows,
     rejectedPct: run.validation.rejectedPct,

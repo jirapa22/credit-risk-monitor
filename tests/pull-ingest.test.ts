@@ -19,8 +19,8 @@ import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { createMemoryStore, setStore } from '../lib/storage/store';
 import { createMemoryBlobStore, setBlobStore } from '../lib/storage/blob';
-import { MemoryIncomingBlobAdapter } from '../lib/storage/incomingBlobAdapter';
-import { executePullIngest, listPullHistory } from '../lib/pullIngest';
+import { MemoryIncomingBlobAdapter, computeBlobFileKey } from '../lib/storage/incomingBlobAdapter';
+import { executePullIngest, listPullHistory, getProcessedBlobKeys, saveProcessedBlobKeys } from '../lib/pullIngest';
 import { GET as cronHandler } from '../app/api/cron/pull-ingest/route';
 import { POST as runNowHandler } from '../app/api/pull-ingest/run-now/route';
 import { POST as referencesHandler } from '../app/api/registry/references/route';
@@ -405,5 +405,61 @@ describe('Automated Pull Ingestion & Run Now (งาน C)', () => {
     const history = await listPullHistory(modelId, 50);
     expect(history.length).toBeGreaterThan(0);
     expect(history[0].operator).toBe('ทีมผู้ตรวจสอบ');
+  });
+
+  it('6h) 3 already-processed files + 2 new files in folder -> filters processed first, then processes both 2 new files', async () => {
+    const adapter = new MemoryIncomingBlobAdapter();
+    const m01Base = readFileSync(join(root, 'samples/cashloan_v2/m01_v2_2025-07_ปกติ.csv'), 'utf8');
+
+    // Create 3 files that are ALREADY marked as processed in KV
+    const old1 = adapter.putFile(
+      `incoming/${modelId}/already_done_1.csv`,
+      m01Base.replace(/2025-07/g, '2026-03'),
+      '2026-03-01T01:00:00.000Z',
+    );
+    const old2 = adapter.putFile(
+      `incoming/${modelId}/already_done_2.csv`,
+      m01Base.replace(/2025-07/g, '2026-04'),
+      '2026-03-01T02:00:00.000Z',
+    );
+    const old3 = adapter.putFile(
+      `incoming/${modelId}/already_done_3.csv`,
+      m01Base.replace(/2025-07/g, '2026-05'),
+      '2026-03-01T03:00:00.000Z',
+    );
+
+    const existingProcessed = await getProcessedBlobKeys(modelId);
+    existingProcessed.add(computeBlobFileKey(old1));
+    existingProcessed.add(computeBlobFileKey(old2));
+    existingProcessed.add(computeBlobFileKey(old3));
+    await saveProcessedBlobKeys(modelId, existingProcessed);
+
+    // Add 2 brand-new files (4th and 5th chronologically in the folder)
+    adapter.putFile(
+      `incoming/${modelId}/brand_new_4.csv`,
+      m01Base.replace(/2025-07/g, '2026-06'),
+      '2026-03-01T04:00:00.000Z',
+    );
+    adapter.putFile(
+      `incoming/${modelId}/brand_new_5.csv`,
+      m01Base.replace(/2025-07/g, '2026-07'),
+      '2026-03-01T05:00:00.000Z',
+    );
+
+    // Single execution with default maxFiles = 3 MUST process BOTH new files
+    const res = await executePullIngest({
+      trigger: 'scheduled',
+      modelId,
+      adapter,
+    });
+
+    expect(res.ok).toBe(true);
+    expect(res.historyEntry.summary.totalFound).toBe(5);
+    expect(res.historyEntry.summary.skippedAlreadyProcessed).toBe(3);
+    expect(res.historyEntry.summary.processedSuccess).toBe(2);
+    expect(res.historyEntry.runIds).toHaveLength(2);
+
+    const succeeded = res.historyEntry.files.filter(f => f.status === 'SUCCESS');
+    expect(succeeded.map(f => f.fileName)).toEqual(['brand_new_4.csv', 'brand_new_5.csv']);
   });
 });

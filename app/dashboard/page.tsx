@@ -104,9 +104,13 @@ interface MonitorLog {
   ruleSetName?: string | null;
   ruleSetRevision?: number | null;
   ruleSetConfig?: {
+    psi_warning?: number;
+    psi_critical?: number;
+    auc_min?: number;
     thresholds?: {
       psi_warning?: number;
       psi_critical?: number;
+      auc_min?: number;
     };
   } | null;
   thresholdsSnapshot?: {

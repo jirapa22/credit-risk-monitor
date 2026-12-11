@@ -299,21 +299,27 @@ export async function initializeDefaultRuleSets(
   await store.set(getRuleSetsKey(modelId, version), ruleSets);
   await store.set(getActivePointerKey(modelId, version), activePointer);
 
-  const initialAudit: RuleSetAuditEntry = {
-    id: `audit_rs_${Date.now()}_init`,
+  const baseTs = Date.now();
+  const initialAudits: RuleSetAuditEntry[] = ruleSets.map((rs, idx) => ({
+    id: `audit_rs_${baseTs}_init_${rs.templateId || idx}`,
     timestamp: now,
     modelId,
     modelVersion: version,
-    setId: 'ruleset_standard',
-    setName: 'มาตรฐาน',
+    setId: rs.id,
+    setName: rs.name,
     revision: 1,
     action: 'CREATE',
     author: 'ระบบ',
-    reason: 'ตั้งต้นชุดกฎมาตรฐานสำหรับโมเดลเวอร์ชันนี้ (ค่าเริ่มต้นของระบบ)',
+    reason:
+      rs.id === 'ruleset_standard'
+        ? 'ตั้งต้นชุดกฎมาตรฐานสำหรับโมเดลเวอร์ชันนี้ (ค่าเริ่มต้นของระบบ)'
+        : `ตั้งต้นชุดกฎเทมเพลต "${rs.name}" สำหรับโมเดลเวอร์ชันนี้`,
     diffs: [],
-  };
+  }));
 
-  await store.set(getAuditLogsKey(modelId, version), [initialAudit]);
+  const auditKey = getAuditLogsKey(modelId, version);
+  const existingAudits = (await store.get<RuleSetAuditEntry[]>(auditKey)) || [];
+  await store.set(auditKey, [...initialAudits, ...existingAudits].slice(0, 500));
 
   return { ruleSets, activePointer };
 }

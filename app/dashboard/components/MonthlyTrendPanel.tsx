@@ -57,6 +57,11 @@ function MonthlyTrendTooltip({ active, payload, activeTab }: CustomTooltipProps)
       <div className="text-[11px] text-slate-300 truncate" title={pt.fileName}>
         📁 {pt.fileName}
       </div>
+      {pt.totalRoundsInPeriod > 1 && (
+        <div className="text-[10px] text-indigo-300">
+          แสดงรอบล่าสุด (จากทั้งหมด {pt.totalRoundsInPeriod} รอบในงวดนี้)
+        </div>
+      )}
 
       {pt.isBlocked ? (
         <div className="text-[11px] text-fuchsia-300 bg-fuchsia-950/30 p-2 rounded border border-fuchsia-500/20">
@@ -206,6 +211,10 @@ export default function MonthlyTrendPanel({ logs, modelId }: MonthlyTrendPanelPr
             <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
             <XAxis
               dataKey="period"
+              interval={trendData.length <= 12 ? 0 : 'preserveStartEnd'}
+              angle={trendData.some(d => d.period.length > 10) ? -15 : 0}
+              textAnchor={trendData.some(d => d.period.length > 10) ? 'end' : 'middle'}
+              height={trendData.some(d => d.period.length > 10) ? 45 : 30}
               tick={{ fontSize: 10, fill: '#94a3b8' }}
             />
             <YAxis

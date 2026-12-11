@@ -19,6 +19,7 @@ export interface StrategyEvidenceContext {
   actualBadRate?: number | null;
   referenceBadRate?: number | null;
   auc?: number | null;
+  aucThreshold?: number | null;
   gini?: number | null;
   rejectedRows?: number;
   rejectedPct?: number;
@@ -40,6 +41,7 @@ const ACTION_TITLES: Record<string, string> = {
   RECALIBRATE: 'พิจารณาปรับเทียบจุดตัดคะแนน (Recalibrate / Adjust Cut-off)',
   CONSIDER_RETRAIN: 'เตรียมวางแผนพัฒนาแบบจำลองใหม่ (Consider Retrain)',
   INVESTIGATE_DATA: 'ตรวจสอบคุณภาพข้อมูลจากระบบต้นทาง (Investigate Data Quality)',
+  INVESTIGATE_DRIFT: 'ตรวจสอบสาเหตุการเปลี่ยนแปลงของข้อมูลลูกค้า (Investigate Drift)',
   BLOCKED_INVALID_DATA: 'ระงับการใช้ผลเนื่องจากข้อมูลไม่ผ่านเกณฑ์ (Blocked - Invalid Data)',
 };
 
@@ -49,6 +51,7 @@ const ACTION_TONES: Record<string, 'emerald' | 'amber' | 'rose' | 'slate'> = {
   RECALIBRATE: 'amber',
   CONSIDER_RETRAIN: 'rose',
   INVESTIGATE_DATA: 'amber',
+  INVESTIGATE_DRIFT: 'amber',
   BLOCKED_INVALID_DATA: 'rose',
 };
 
@@ -77,20 +80,34 @@ export function buildActionStrategyRecommendations(
         ctx.actualBadRate !== undefined && ctx.actualBadRate !== null
           ? `${(ctx.actualBadRate * 100).toFixed(2)}%`
           : null;
-      const aucText =
-        ctx.auc !== undefined && ctx.auc !== null
-          ? `AUC: ${ctx.auc.toFixed(4)}`
-          : 'ความสามารถจัดอันดับของโมเดลยังดี';
 
-      if (relChgText && refText && actText) {
-        steps.push(
-          `พิจารณาปรับจูนคะแนนหรือเส้นตัดคะแนน (Cut-off Score): อัตราหนี้เสียจริงเปลี่ยนไป ${relChgText} (จากเดิม ${refText} เป็น ${actText}) แต่${aucText} จึงควรพิจารณาปรับ Cut-off ให้สอดคล้องกับอัตราหนี้เสียใหม่`,
-        );
+      const badRateClause =
+        relChgText && refText && actText
+          ? `อัตราหนี้เสียจริงเปลี่ยนไป ${relChgText} (จากเดิม ${refText} เป็น ${actText})`
+          : 'อัตราหนี้เสียเปลี่ยนแปลง';
+
+      const aucNum =
+        typeof ctx.auc === 'number' && Number.isFinite(ctx.auc) ? ctx.auc : null;
+      const aucThresholdNum =
+        typeof ctx.aucThreshold === 'number' && Number.isFinite(ctx.aucThreshold)
+          ? ctx.aucThreshold
+          : null;
+
+      let aucAndActionClause: string;
+      if (aucNum !== null && aucThresholdNum !== null && aucNum >= aucThresholdNum) {
+        aucAndActionClause = `แต่ความสามารถจัดอันดับยังอยู่เหนือเกณฑ์ (AUC = ${aucNum.toFixed(4)} เทียบเกณฑ์ขั้นต่ำ ${aucThresholdNum.toFixed(2)}) จึงควรพิจารณาปรับ Cut-off ให้สอดคล้องกับอัตราหนี้เสียใหม่`;
+      } else if (aucNum !== null && aucThresholdNum !== null) {
+        aucAndActionClause = `โดยค่าความสามารถจัดอันดับต่ำกว่าเกณฑ์ (AUC = ${aucNum.toFixed(4)} ต่ำกว่าเกณฑ์ขั้นต่ำ ${aucThresholdNum.toFixed(2)}) ควรทบทวนประสิทธิภาพของแบบจำลองร่วมกับการปรับ Cut-off`;
+      } else if (aucNum !== null) {
+        aucAndActionClause = `โดยมีค่า AUC = ${aucNum.toFixed(4)} (ไม่ได้บันทึกเกณฑ์ขั้นต่ำในรอบนี้) ควรพิจารณาปรับ Cut-off และตรวจเทียบกับเกณฑ์ความสามารถจัดอันดับควบคู่กัน`;
       } else {
-        steps.push(
-          `พิจารณาปรับจูนคะแนนหรือเส้นตัดคะแนน (Cut-off Score): อัตราหนี้เสียเปลี่ยนแต่${aucText} ควรปรับเส้นตัดคะแนนแทนการเปลี่ยนแบบจำลอง`,
-        );
+        aucAndActionClause =
+          'แต่ไม่มีข้อมูลค่า AUC ในรอบนี้ จึงควรตรวจสอบความสามารถจัดอันดับของแบบจำลองควบคู่กับการปรับ Cut-off';
       }
+
+      steps.push(
+        `พิจารณาปรับจูนคะแนนหรือเส้นตัดคะแนน (Cut-off Score): ${badRateClause} ${aucAndActionClause}`,
+      );
 
       steps.push(
         'ทดสอบผลกระทบจำลองต่ออัตราการอนุมัติ (Approval Rate) และความเสี่ยงพอร์ต ก่อนนำจุดตัดคะแนนใหม่ไปบังคับใช้จริง',
@@ -122,7 +139,7 @@ export function buildActionStrategyRecommendations(
         `เตรียมวางแผนพัฒนาแบบจำลองใหม่ (Retrain Model): พบสัญญาณโมเดลเสื่อมสภาพอย่างมีนัยสำคัญ${evidenceMsg} เกินกว่าที่จะแก้ไขด้วยการปรับเฉพาะเส้นตัดคะแนน`,
       );
       steps.push(
-        'รวบรวมข้อมูลพอร์ตสินเชื่อและตัวแปรในงวดล่าสุดเพื่อวิเคราะห์ความสัมพันธ์และโครงสร้าง Scorecard ใหม่',
+        'รวบรวมข้อมูลพอร์ตสินเชื่อและตัวแปรในงวดล่าสุด เพื่อวิเคราะห์ความสัมพันธ์และโครงสร้าง Scorecard ใหม่',
       );
       steps.push(
         'กำหนดช่วงเวลาทดสอบโมเดลใหม่แบบคู่ขนาน (Parallel / Shadow Run) และประเมินทรัพยากรที่ต้องใช้',
@@ -149,7 +166,30 @@ export function buildActionStrategyRecommendations(
         'ประสานงานทีมวิศวกรรมข้อมูลเพื่อตรวจสอบว่ามีการเปลี่ยนแปลงโครงสร้างคอลัมน์ ค่าว่าง หรือระบบต้นทาง Core Banking หรือไม่',
       );
       steps.push(
-        'ระงับการนำผล Drift ในงวดนี้ไปปรับนโยบายสินเชื่อจนกว่าจะแก้ไขข้อมูลต้นทางและประมวลผลใหม่อีกครั้ง',
+        'ระงับการนำผล Drift ในงวดนี้ไปปรับนโยบายสินเชื่อ จนกว่าจะแก้ไขข้อมูลต้นทางและประมวลผลใหม่อีกครั้ง',
+      );
+      break;
+    }
+
+    case 'INVESTIGATE_DRIFT': {
+      let evidenceText = '';
+      if (
+        ctx.maxCsiFeature &&
+        (ctx.maxCsiFeature.status === 'WARNING' || ctx.maxCsiFeature.status === 'CRITICAL')
+      ) {
+        evidenceText = ` (พบ CSI สูงสุดที่ตัวแปร ${ctx.maxCsiFeature.displayName} = ${ctx.maxCsiFeature.value.toFixed(4)})`;
+      } else if (ctx.psiVal !== undefined && ctx.psiVal !== null) {
+        evidenceText = ` (ค่า PSI รวม: ${ctx.psiVal.toFixed(4)})`;
+      }
+
+      steps.push(
+        `ตรวจสอบสาเหตุการเปลี่ยนแปลงการกระจายของข้อมูลลูกค้า (Covariate Drift): พบการเปลี่ยนแปลงระดับสูงในงวดนี้${evidenceText} ควรตรวจสอบว่าเกิดจากแคมเปญการตลาด ช่องทางการสมัคร หรือเกณฑ์รับลูกค้าที่เปลี่ยนไป`,
+      );
+      steps.push(
+        'เปรียบเทียบสัดส่วนประชากรรายช่วง (Bin Overlay) ของตัวแปรที่มีค่า CSI สูง เพื่อระบุกลุ่มลูกค้าที่เปลี่ยนแปลงชัดเจนที่สุด',
+      );
+      steps.push(
+        'ติดตามผลในรอบถัดไปอย่างใกล้ชิด หากยังพบการเปลี่ยนแปลงระดับวิกฤตต่อเนื่องตามเกณฑ์ของชุดกฎ จึงค่อยยกระดับการทบทวนในรอบถัดไป',
       );
       break;
     }
@@ -198,7 +238,7 @@ export function buildActionStrategyRecommendations(
         `ระงับการใช้ผลการตรวจสอบ: ข้อมูลไม่ผ่านเกณฑ์การตรวจสอบความถูกต้อง${rejText}`,
       );
       steps.push(
-        'ตรวจสอบไฟล์ข้อมูลต้นทางและแก้ไขข้อผิดพลาดก่อนนำเข้าข้อมูลซ้ำด้วยตัวเลือก replace',
+        'ตรวจสอบไฟล์ข้อมูลต้นทางและแก้ไขข้อผิดพลาด ก่อนนำเข้าข้อมูลซ้ำด้วยตัวเลือก replace',
       );
       break;
     }
@@ -212,4 +252,3 @@ export function buildActionStrategyRecommendations(
     disclaimer: STRATEGY_DISCLAIMER,
   };
 }
-

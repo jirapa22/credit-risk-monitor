@@ -56,6 +56,7 @@ import {
 import { classify, resolveCsiFeatures, runDriftDetection } from './drift';
 import { getNearestSize } from './calibration';
 import { calculateAScore } from './scoring';
+import { formatPValue } from './format';
 import {
   assessMetricReliability,
   calculateAUC,
@@ -1083,10 +1084,12 @@ export function buildDriftReport(
     const lStatus: DriftStatus = thresholdMode === 'calibrated' ? lStatusCalibrated : lStatusFixed;
 
     const relPctStr = relativeChange !== null ? `${(relativeChange * 100).toFixed(1)}%` : 'N/A';
+    const pFmt = formatPValue(pValue);
+    const pLabel = pFmt.startsWith('<') ? `p ${pFmt}` : `p = ${pFmt}`;
     const lReason =
       lStatus !== 'STABLE'
-        ? `อัตราผิดนัดชำระหนี้ (Bad Rate) เปลี่ยนแปลงอย่างมีนัยสำคัญ: Reference ${(refBadRate * 100).toFixed(2)}% → ใหม่ ${(actBadRate * 100).toFixed(2)}% (เปลี่ยนแปลง ${relPctStr}, p=${pValue.toFixed(4)})`
-        : `อัตราผิดนัดชำระหนี้ (Bad Rate) อยู่ในเกณฑ์ปกติ: Reference ${(refBadRate * 100).toFixed(2)}% → ใหม่ ${(actBadRate * 100).toFixed(2)}% (เปลี่ยนแปลง ${relPctStr}, p=${pValue.toFixed(4)})`;
+        ? `อัตราผิดนัดชำระหนี้ (Bad Rate) เปลี่ยนแปลงอย่างมีนัยสำคัญ: Reference ${(refBadRate * 100).toFixed(2)}% → ใหม่ ${(actBadRate * 100).toFixed(2)}% (เปลี่ยนแปลง ${relPctStr}, ${pLabel})`
+        : `อัตราผิดนัดชำระหนี้ (Bad Rate) อยู่ในเกณฑ์ปกติ: Reference ${(refBadRate * 100).toFixed(2)}% → ใหม่ ${(actBadRate * 100).toFixed(2)}% (เปลี่ยนแปลง ${relPctStr}, ${pLabel})`;
 
     // ── Score-adjusted expected bad rate (display only) ──
     let scoreAdjusted: any = undefined;
@@ -1147,9 +1150,11 @@ export function buildDriftReport(
 
       const diffPctStr = ((actBadRate - expBR) * 100).toFixed(2);
       const diffPrefix = (actBadRate - expBR) >= 0 ? '+' : '';
+      const adjPFmt = formatPValue(adjustedPValue);
+      const adjPLabel = adjPFmt.startsWith('<') ? `p ${adjPFmt}` : `p = ${adjPFmt}`;
       scoreAdjustmentReason = explainableByScoreShift
-        ? `ไม่พบความต่างอย่างมีนัยสำคัญจากค่าคาดหมายตามช่วงคะแนน (Actual ${(actBadRate * 100).toFixed(2)}% vs Expected ${(expBR * 100).toFixed(2)}%, ผลต่าง ${diffPrefix}${diffPctStr}%pts, p=${adjustedPValue.toFixed(4)}) [คำนวณจากสัดส่วนคะแนนจริง × อัตราผิดนัด Baseline รายช่วงคะแนน รวมความคลาดเคลื่อนทั้งสองฝั่ง]`
-        : `พบความต่างจากค่าคาดหมายตามช่วงคะแนนอย่างมีนัยสำคัญ (Actual ${(actBadRate * 100).toFixed(2)}% vs Expected ${(expBR * 100).toFixed(2)}%, ผลต่าง ${diffPrefix}${diffPctStr}%pts, p=${adjustedPValue.toFixed(4)}) [คำนวณจากสัดส่วนคะแนนจริง × อัตราผิดนัด Baseline รายช่วงคะแนน รวมความคลาดเคลื่อนทั้งสองฝั่ง]`;
+        ? `ไม่พบความต่างอย่างมีนัยสำคัญจากค่าคาดหมายตามช่วงคะแนน (Actual ${(actBadRate * 100).toFixed(2)}% vs Expected ${(expBR * 100).toFixed(2)}%, ผลต่าง ${diffPrefix}${diffPctStr}%pts, ${adjPLabel}) [คำนวณจากสัดส่วนคะแนนจริง × อัตราผิดนัด Baseline รายช่วงคะแนน รวมความคลาดเคลื่อนทั้งสองฝั่ง]`
+        : `พบความต่างจากค่าคาดหมายตามช่วงคะแนนอย่างมีนัยสำคัญ (Actual ${(actBadRate * 100).toFixed(2)}% vs Expected ${(expBR * 100).toFixed(2)}%, ผลต่าง ${diffPrefix}${diffPctStr}%pts, ${adjPLabel}) [คำนวณจากสัดส่วนคะแนนจริง × อัตราผิดนัด Baseline รายช่วงคะแนน รวมความคลาดเคลื่อนทั้งสองฝั่ง]`;
 
       scoreAdjusted = {
         expectedBadRate,

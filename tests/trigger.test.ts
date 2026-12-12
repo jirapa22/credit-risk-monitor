@@ -22,7 +22,7 @@ import { mulberry32 } from '../lib/random';
 import { createMemoryStore, setStore } from '../lib/storage/store';
 import { GET as getTriggersRoute } from '../app/api/triggers/route';
 import { POST as reviewTriggerRoute } from '../app/api/triggers/[eventId]/review/route';
-import type { FeatureDefinition, ScoringConfig, TriggerDecision } from '../lib/types';
+import type { FeatureDefinition, MonitoringRun, ScoringConfig, TriggerDecision } from '../lib/types';
 
 const baseModel = (modelConfig as any).models.ascore_v1;
 const refData = getReferenceRows(baseModel.referenceDatasetId);
@@ -188,7 +188,9 @@ describe('Step 9 — Trigger Rules & Review Workflow (tests/trigger.test.ts)', (
     expect(run.driftReport?.concept.status).toBe('STABLE');
     expect(decision.action).toBe('RECALIBRATE');
     expect(decision.matchedRuleId).toBe('R5');
-    expect(decision.reasons.some(r => r.includes('< 0.0001'))).toBe(true);
+    expect(decision.reasons.some(r => r.startsWith('[R5]') && r.includes('p < 0.0001'))).toBe(true);
+    expect(decision.reasons.some(r => r.startsWith('Label Drift = CRITICAL') && r.includes('p < 0.0001'))).toBe(true);
+    expect(decision.reasons.some(r => /\(\s*< 0\.0001|,\s*< 0\.0001/.test(r))).toBe(false);
     expect(decision.reasons.some(r => r.includes('p=0.0000'))).toBe(false);
   });
 
@@ -463,6 +465,96 @@ describe('Step 9 — Trigger Rules & Review Workflow (tests/trigger.test.ts)', (
       { params: Promise.resolve({ eventId }) },
     );
     expect(postRes2.status).toBe(409);
+  });
+
+  it('(11) R5 and Label Drift trigger reasons prefix p-value with "p < 0.0001" or "p = x.xxxx" (never bare "(< 0.0001")', () => {
+    // Build a clean baseline run once and clone for controlled p-value tests (no `as any`)
+    const { run: templateRun } = runMonitoring({
+      model: baseModel,
+      fileName: 'clean_template.csv',
+      rows: refData.rows,
+      history: [],
+    });
+
+    const baseLabel = templateRun.driftReport!.label;
+    const baseLabelMetrics = baseLabel.metrics!;
+
+    // Case A: p < 0.0001 (0.00002) with legacy "p=0.0000" in label reason
+    const runTinyP: MonitoringRun = {
+      ...templateRun,
+      driftReport: {
+        ...templateRun.driftReport!,
+        concept: {
+          ...templateRun.driftReport!.concept,
+          status: 'STABLE',
+        },
+        label: {
+          ...baseLabel,
+          status: 'CRITICAL',
+          reason:
+            'อัตราผิดนัดชำระหนี้ (Bad Rate) เปลี่ยนแปลงอย่างมีนัยสำคัญ: Reference 12.46% → ใหม่ 18.85% (เปลี่ยนแปลง 51.3%, p=0.0000)',
+          metrics: {
+            ...baseLabelMetrics,
+            referenceBadRate: 0.1246,
+            actualBadRate: 0.1885,
+            relativeChange: 0.5128,
+            pValue: 0.00002,
+            threshold: {
+              ...baseLabelMetrics.threshold,
+              pValueThreshold: 0.05,
+            },
+          },
+        },
+      },
+    };
+
+    const decTiny = evaluateTrigger(runTinyP, baseModel, []);
+    expect(decTiny.matchedRuleId).toBe('R5');
+    const r5Tiny = decTiny.reasons.find(r => r.startsWith('[R5]'))!;
+    const labelTiny = decTiny.reasons.find(r => r.startsWith('Label Drift = CRITICAL'))!;
+    expect(r5Tiny).toContain('(p < 0.0001 เทียบเกณฑ์ 0.05)');
+    expect(labelTiny).toContain(', p < 0.0001)');
+    for (const r of decTiny.reasons) {
+      expect(r).not.toMatch(/\(\s*< 0\.0001/);
+      expect(r).not.toMatch(/,\s*< 0\.0001/);
+      expect(r).not.toContain('p=0.0000');
+    }
+
+    // Case B: normal p-value = 0.0123 on R5 (Label Drift = CRITICAL)
+    const runNormalP: MonitoringRun = {
+      ...templateRun,
+      driftReport: {
+        ...templateRun.driftReport!,
+        concept: {
+          ...templateRun.driftReport!.concept,
+          status: 'STABLE',
+        },
+        label: {
+          ...baseLabel,
+          status: 'CRITICAL',
+          reason:
+            'อัตราผิดนัดชำระหนี้ (Bad Rate) เปลี่ยนแปลงอย่างมีนัยสำคัญ: Reference 12.46% → ใหม่ 18.85% (เปลี่ยนแปลง 51.3%, p=0.0123)',
+          metrics: {
+            ...baseLabelMetrics,
+            referenceBadRate: 0.1246,
+            actualBadRate: 0.1885,
+            relativeChange: 0.5128,
+            pValue: 0.0123,
+            threshold: {
+              ...baseLabelMetrics.threshold,
+              pValueThreshold: 0.05,
+            },
+          },
+        },
+      },
+    };
+
+    const decNormal = evaluateTrigger(runNormalP, baseModel, []);
+    expect(decNormal.matchedRuleId).toBe('R5');
+    const r5Normal = decNormal.reasons.find(r => r.startsWith('[R5]'))!;
+    const labelNormal = decNormal.reasons.find(r => r.startsWith('Label Drift = CRITICAL'))!;
+    expect(r5Normal).toContain('(p = 0.0123 เทียบเกณฑ์ 0.05)');
+    expect(labelNormal).toContain(', p = 0.0123)');
   });
 });
 

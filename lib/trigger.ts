@@ -20,6 +20,7 @@ import type {
   TriggerSectionName,
 } from './types';
 import { getReferenceMeta } from './reference';
+import { formatPValue } from './format';
 
 const STATUS_RANK: Record<DriftStatus, number> = {
   STABLE: 0,
@@ -316,12 +317,16 @@ function sectionMeetsAtLeast(
   return STATUS_RANK[status] >= STATUS_RANK[atLeast];
 }
 
-function formatTriggerPValue(pVal: number | null | undefined): string | null {
-  if (pVal === undefined || pVal === null) return null;
-  if (pVal < 0.0001 || +pVal.toFixed(4) === 0) {
-    return '< 0.0001';
-  }
-  return `p=${pVal.toFixed(4)}`;
+function labelPValue(pVal: number | string | null | undefined): string | null {
+  const formatted = formatPValue(pVal);
+  if (formatted === 'N/A') return null;
+  return formatted.startsWith('<') ? `p ${formatted}` : `p = ${formatted}`;
+}
+
+function normalizeReasonPValues(reason: string): string {
+  return reason.replace(/\bp\s*=\s*([0-9]+(?:\.[0-9]+)?)\b/g, (match, rawNum: string) => {
+    return labelPValue(rawNum) ?? match;
+  });
 }
 
 function describeSectionEvidence(run: MonitoringRun, section: TriggerSectionName): string {
@@ -338,7 +343,7 @@ function describeSectionEvidence(run: MonitoringRun, section: TriggerSectionName
     case 'missing':
       return `Missing Drift = ${dr.missing.status}: ${dr.missing.reason}`;
     case 'label':
-      return `Label Drift = ${dr.label.status}: ${dr.label.reason.replace(/p=0\.0000\b/g, '< 0.0001')}`;
+      return `Label Drift = ${dr.label.status}: ${normalizeReasonPValues(dr.label.reason)}`;
     case 'concept':
       return `Concept Drift = ${dr.concept.status}: ${dr.concept.reason}`;
     case 'overall': {
@@ -347,9 +352,9 @@ function describeSectionEvidence(run: MonitoringRun, section: TriggerSectionName
         const pVal = dr.label.metrics?.pValue;
         const pThr = dr.label.metrics?.threshold?.pValueThreshold;
         const pThrStr = pThr !== undefined && pThr !== null ? ` เทียบเกณฑ์ ${pThr}` : '';
-        const pFmt = formatTriggerPValue(pVal);
-        const pStr = pFmt !== null ? ` (${pFmt}${pThrStr})` : '';
-        const cleanReason = dr.label.reason.replace(/p=0\.0000\b/g, '< 0.0001');
+        const pLabel = labelPValue(pVal);
+        const pStr = pLabel !== null ? ` (${pLabel}${pThrStr})` : '';
+        const cleanReason = normalizeReasonPValues(dr.label.reason);
         extra = ` · สัญญาณ Label Drift: ${cleanReason}${pStr}`;
       }
       return `Overall Drift = ${dr.summary.overallStatus}: ${dr.summary.reason}${extra}`;
@@ -656,14 +661,14 @@ export function evaluateTrigger(
             continue;
           }
 
-          const pFmt = formatTriggerPValue(scoreAdj.pValue);
-          const pStr = pFmt !== null ? ` (p=${pFmt} ≥ ${pThr})` : '';
+          const pLabel = labelPValue(scoreAdj.pValue);
+          const pStr = pLabel !== null ? ` (${pLabel} ≥ ${pThr})` : '';
           const r5bMessage = `อัตราหนี้เสียเปลี่ยนตามกลุ่มประชากร แต่ยังสอดคล้องกับค่าคาดหมายตามช่วงคะแนนของโมเดล${pStr} — ประชากรเปลี่ยน ไม่ใช่ความสัมพันธ์ของโมเดลเปลี่ยน แนะนำติดตามผลอย่างใกล้ชิด`;
 
           const reasons: string[] = [
             `[R5b] ${r5bMessage}`,
             ...evals.map(e => e.reason),
-            ...(scoreAdj.reason ? [scoreAdj.reason] : []),
+            ...(scoreAdj.reason ? [normalizeReasonPValues(scoreAdj.reason)] : []),
           ];
 
           return {
@@ -704,8 +709,8 @@ export function evaluateTrigger(
         const relStr = m.relativeChange !== null && m.relativeChange !== undefined ? `${(m.relativeChange * 100).toFixed(1)}%` : 'N/A';
         const pThr = m.threshold?.pValueThreshold;
         const pThrStr = pThr !== undefined && pThr !== null ? ` เทียบเกณฑ์ ${pThr}` : '';
-        const pFmt = formatTriggerPValue(m.pValue);
-        const pStr = pFmt !== null ? ` (${pFmt}${pThrStr})` : '';
+        const pLabel = labelPValue(m.pValue);
+        const pStr = pLabel !== null ? ` (${pLabel}${pThrStr})` : '';
         const refStr = m.referenceBadRate !== undefined && m.referenceBadRate !== null ? `${(m.referenceBadRate * 100).toFixed(2)}%` : 'N/A';
         const actStr = m.actualBadRate !== undefined && m.actualBadRate !== null ? `${(m.actualBadRate * 100).toFixed(2)}%` : 'N/A';
         ruleMessage = `อัตราหนี้เสียเปลี่ยนแต่ความสามารถจัดอันดับยังดี (Bad Rate: Reference ${refStr} → ใหม่ ${actStr}, เปลี่ยนแปลง ${relStr}${pStr}) — พิจารณาปรับ cut-off หรือ calibration แทนการ retrain`;
@@ -713,8 +718,8 @@ export function evaluateTrigger(
         const m = run.driftReport.label.metrics;
         const pThr = m?.threshold?.pValueThreshold;
         const pThrStr = pThr !== undefined && pThr !== null ? ` เทียบเกณฑ์ ${pThr}` : '';
-        const pFmt = formatTriggerPValue(m?.pValue);
-        const pStr = pFmt !== null ? ` (${pFmt}${pThrStr})` : '';
+        const pLabel = labelPValue(m?.pValue);
+        const pStr = pLabel !== null ? ` (${pLabel}${pThrStr})` : '';
         const relStr = m?.relativeChange !== null && m?.relativeChange !== undefined ? `เปลี่ยนแปลง ${(m.relativeChange * 100).toFixed(1)}%` : '';
         const refStr = m?.referenceBadRate !== undefined && m?.referenceBadRate !== null ? `${(m.referenceBadRate * 100).toFixed(2)}%` : 'N/A';
         const actStr = m?.actualBadRate !== undefined && m?.actualBadRate !== null ? `${(m.actualBadRate * 100).toFixed(2)}%` : 'N/A';

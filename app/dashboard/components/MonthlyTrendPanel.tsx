@@ -128,6 +128,10 @@ export default function MonthlyTrendPanel({ logs, modelId }: MonthlyTrendPanelPr
   const [activeTab, setActiveTab] = useState<TrendMetricTab>('psi');
 
   const trendData = useMemo(() => buildMonthlyTrendData(logs), [logs]);
+  const hasLongPeriodLabel = useMemo(
+    () => trendData.some(d => d.period.length > 10),
+    [trendData],
+  );
 
   if (trendData.length === 0) {
     return null;
@@ -191,11 +195,16 @@ export default function MonthlyTrendPanel({ logs, modelId }: MonthlyTrendPanelPr
         </div>
       </div>
 
-      <div className="w-full h-[270px]">
+      <div className="w-full h-[290px]">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart
             data={trendData}
-            margin={{ top: 10, right: 20, bottom: 20, left: 0 }}
+            margin={{
+              top: 10,
+              right: 24,
+              bottom: hasLongPeriodLabel ? 28 : 20,
+              left: hasLongPeriodLabel ? 40 : 8,
+            }}
             onClick={(state) => {
               const idx = typeof state?.activeTooltipIndex === 'number'
                 ? state.activeTooltipIndex
@@ -212,10 +221,12 @@ export default function MonthlyTrendPanel({ logs, modelId }: MonthlyTrendPanelPr
             <XAxis
               dataKey="period"
               interval={trendData.length <= 12 ? 0 : 'preserveStartEnd'}
-              angle={trendData.some(d => d.period.length > 10) ? -15 : 0}
-              textAnchor={trendData.some(d => d.period.length > 10) ? 'end' : 'middle'}
-              height={trendData.some(d => d.period.length > 10) ? 45 : 30}
+              angle={hasLongPeriodLabel ? -15 : 0}
+              textAnchor={hasLongPeriodLabel ? 'end' : 'middle'}
+              height={hasLongPeriodLabel ? 52 : 30}
+              padding={{ left: hasLongPeriodLabel ? 36 : 16, right: 16 }}
               tick={{ fontSize: 10, fill: '#94a3b8' }}
+              dy={hasLongPeriodLabel ? 6 : 0}
             />
             <YAxis
               tick={{ fontSize: 10, fill: '#94a3b8' }}

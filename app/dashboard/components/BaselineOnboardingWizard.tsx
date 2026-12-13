@@ -785,44 +785,44 @@ export default function BaselineOnboardingWizard({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-indigo-50/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white border border-indigo-200 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="border-b border-slate-800 px-6 py-4 flex items-center justify-between bg-slate-900/90">
+        <div className="border-b border-indigo-200 px-6 py-4 flex items-center justify-between bg-white">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xl">🗂</span>
-              <h2 className="text-sm font-bold text-slate-100">
+              <h2 className="text-sm font-bold text-slate-900">
                 ลงทะเบียน Baseline โมเดลใหม่ (Baseline Onboarding Wizard)
               </h2>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               เตรียมไฟล์ข้อมูลพัฒนาโมเดล + คะแนน → ตรวจสอบการแนะนำ → ยืนยันและเปิดใช้งาน
             </p>
           </div>
           <div className="flex items-center gap-3">
             {aiAvailable ? (
-              <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-700/60 text-emerald-300 text-xs shadow-sm">
-                <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs shadow-sm">
+                <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>🤖 AI พร้อมใช้ ({aiModel})</span>
-                <label className="flex items-center gap-1 cursor-pointer pl-2 border-l border-emerald-800 text-[11px] text-slate-300">
+                <label className="flex items-center gap-1 cursor-pointer pl-2 border-l border-emerald-300 text-[11px] text-slate-700">
                   <input
                     type="checkbox"
                     checked={aiEnabled}
                     onChange={e => setAiEnabled(e.target.checked)}
-                    className="rounded border-emerald-700 bg-slate-900"
+                    className="rounded border-emerald-300 bg-white"
                   />
                   <span>เปิดใช้ AI</span>
                 </label>
               </div>
             ) : (
-              <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950 border border-slate-700 text-slate-400 text-xs">
+              <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50/70 border border-indigo-200 text-slate-600 text-xs">
                 <span>🤖 AI ไม่ได้ตั้งค่า (ใช้ระบบกฎแทน)</span>
               </div>
             )}
             <button
               onClick={onClose}
-              className="text-slate-400 hover:text-slate-200 text-lg p-1 transition"
+              className="text-slate-600 hover:text-slate-900 text-lg p-1 transition"
             >
               ✕
             </button>
@@ -830,7 +830,7 @@ export default function BaselineOnboardingWizard({
         </div>
 
         {/* Step Bar */}
-        <div className="border-b border-slate-800 bg-slate-950/60 px-6 py-3">
+        <div className="border-b border-indigo-200 bg-indigo-50/60 px-6 py-3">
           <div className="grid grid-cols-5 gap-2 text-center text-xs">
             {[
               { s: 1, title: '1. อัปโหลดไฟล์' },
@@ -853,12 +853,12 @@ export default function BaselineOnboardingWizard({
                   title={canClick ? `ไปที่ขั้นที่ ${s}` : 'กรุณาอัปโหลดไฟล์ในขั้นที่ 1 ก่อน'}
                   className={`py-1.5 px-2 rounded-lg border text-xs font-semibold transition-all text-left ${
                     isActive
-                      ? 'bg-indigo-600/20 border-indigo-500/60 text-indigo-300 shadow-sm'
+                      ? 'bg-indigo-100 border-indigo-400 text-indigo-700 shadow-sm'
                       : isPast
-                      ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/5 hover:border-emerald-400 cursor-pointer'
+                      ? 'border-emerald-300 text-emerald-700 bg-emerald-50/70 hover:border-emerald-500 cursor-pointer'
                       : canClick
-                      ? 'border-slate-700 text-slate-300 hover:border-indigo-400 hover:text-indigo-200 cursor-pointer'
-                      : 'border-slate-800 text-slate-600 cursor-not-allowed opacity-50'
+                      ? 'border-indigo-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-900 cursor-pointer'
+                      : 'border-indigo-200 text-slate-600 cursor-not-allowed opacity-50'
                   }`}
                 >
                   {title}
@@ -876,12 +876,12 @@ export default function BaselineOnboardingWizard({
           {step === 1 && (
             <div className="space-y-6">
               {upstreamChangeWarning && (
-                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 text-xs flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span>⚠️</span>
                     <span>{upstreamChangeWarning}</span>
                   </div>
-                  <button type="button" onClick={() => setUpstreamChangeWarning('')} className="text-amber-400 hover:text-amber-200 text-xs ml-2">✕</button>
+                  <button type="button" onClick={() => setUpstreamChangeWarning('')} className="text-amber-800 hover:text-amber-950 text-xs ml-2">✕</button>
                 </div>
               )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -890,15 +890,15 @@ export default function BaselineOnboardingWizard({
                   onClick={() => setMode('score_column')}
                   className={`p-4 rounded-xl border cursor-pointer transition ${
                     mode === 'score_column'
-                      ? 'border-indigo-500 bg-indigo-500/10'
-                      : 'border-slate-800 hover:border-slate-700 bg-slate-950/40'
+                      ? 'border-indigo-500 bg-indigo-50'
+                      : 'border-indigo-200 hover:border-indigo-300 bg-indigo-50/50'
                   }`}
                 >
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-base">📊</span>
-                    <h3 className="text-xs font-bold text-slate-200">External Score (มีคอลัมน์คะแนน)</h3>
+                    <h3 className="text-xs font-bold text-slate-900">External Score (มีคอลัมน์คะแนน)</h3>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <p className="text-[11px] text-slate-600 leading-relaxed">
                     โมเดล Machine Learning สมัยใหม่ (GBM, XGBoost, Neural Net) ที่คำนวณคะแนนมาจากภายนอกและมีคอลัมน์คะแนนระบุอยู่ในไฟล์
                   </p>
                 </div>
@@ -907,15 +907,15 @@ export default function BaselineOnboardingWizard({
                   onClick={() => setMode('scorecard')}
                   className={`p-4 rounded-xl border cursor-pointer transition ${
                     mode === 'scorecard'
-                      ? 'border-indigo-500 bg-indigo-500/10'
-                      : 'border-slate-800 hover:border-slate-700 bg-slate-950/40'
+                      ? 'border-indigo-500 bg-indigo-50'
+                      : 'border-indigo-200 hover:border-indigo-300 bg-indigo-50/50'
                   }`}
                 >
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-base">📋</span>
-                    <h3 className="text-xs font-bold text-slate-200">Scorecard (มีตารางคะแนน)</h3>
+                    <h3 className="text-xs font-bold text-slate-900">Scorecard (มีตารางคะแนน)</h3>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <p className="text-[11px] text-slate-600 leading-relaxed">
                     โมเดล Credit Scorecard แบบดั้งเดิม (Logistic Regression + WOE bins) ที่ระบบเป็นผู้คำนวณคะแนนเองตามตาราง Scorecard
                   </p>
                 </div>
@@ -928,13 +928,13 @@ export default function BaselineOnboardingWizard({
                   e.preventDefault();
                   if (e.dataTransfer.files?.[0]) handleFileChange(e.dataTransfer.files[0]);
                 }}
-                className="border-2 border-dashed border-slate-700 hover:border-indigo-500 rounded-2xl p-8 text-center bg-slate-950/30 transition"
+                className="border-2 border-dashed border-indigo-200 hover:border-indigo-500 rounded-2xl p-8 text-center bg-indigo-50/40 transition"
               >
                 <div className="text-4xl mb-3">📁</div>
-                <h4 className="text-sm font-semibold text-slate-200 mb-1">
+                <h4 className="text-sm font-semibold text-slate-900 mb-1">
                   ลากไฟล์ CSV หรือ .xlsx มาวางที่นี่
                 </h4>
-                <p className="text-xs text-slate-500 mb-4">
+                <p className="text-xs text-slate-600 mb-4">
                   ขนาดไฟล์ไม่เกิน 4 MB (ระบบแนะนำ: samples/baseline_ext_model.csv)
                 </p>
                 <label className="inline-block px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl cursor-pointer transition">
@@ -949,7 +949,7 @@ export default function BaselineOnboardingWizard({
                   />
                 </label>
                 {fileName && (
-                  <p className="text-xs text-indigo-400 font-mono mt-3">
+                  <p className="text-xs text-indigo-600 font-mono mt-3">
                     ไฟล์ที่เลือก: {fileName}
                   </p>
                 )}
@@ -957,17 +957,17 @@ export default function BaselineOnboardingWizard({
 
               {/* Quick file preview */}
               {filePreview.headers.length > 0 && (
-                <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-2">
+                <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-300">ตัวอย่างข้อมูล 5 แถวแรก</span>
-                    <span className="text-slate-500 font-mono">
+                    <span className="font-semibold text-slate-700">ตัวอย่างข้อมูล 5 แถวแรก</span>
+                    <span className="text-slate-600 font-mono">
                       {filePreview.headers.length} คอลัมน์
                     </span>
                   </div>
                   <div className="overflow-x-auto max-h-48">
                     <table className="w-full text-[10px]">
                       <thead>
-                        <tr className="border-b border-slate-800 text-slate-400">
+                        <tr className="border-b border-indigo-200 text-slate-600">
                           {filePreview.headers.map((h, i) => (
                             <th key={i} className="pb-1 text-left px-2 font-mono whitespace-nowrap">{h}</th>
                           ))}
@@ -975,7 +975,7 @@ export default function BaselineOnboardingWizard({
                       </thead>
                       <tbody>
                         {filePreview.rows.map((r, ri) => (
-                          <tr key={ri} className="border-b border-slate-800/40 text-slate-300">
+                          <tr key={ri} className="border-b border-indigo-100 text-slate-700">
                             {r.map((cell, ci) => (
                               <td key={ci} className="py-1 px-2 font-mono whitespace-nowrap">{cell}</td>
                             ))}
@@ -988,7 +988,7 @@ export default function BaselineOnboardingWizard({
               )}
 
               {uploadError && (
-                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs">
                   ❌ {uploadError}
                 </div>
               )}
@@ -997,7 +997,7 @@ export default function BaselineOnboardingWizard({
                 <button
                   onClick={analyzeAndSuggest}
                   disabled={!file || isUploading || isSuggesting}
-                  className="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-xl text-xs shadow-lg shadow-indigo-500/20 transition disabled:opacity-50"
+                  className="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-indigo-600 hover:from-indigo-500 hover:to-indigo-500 text-white font-bold rounded-xl text-xs shadow-lg shadow-indigo-500/20 transition disabled:opacity-50"
                 >
                   {isSuggesting ? '🤖 กำลังวิเคราะห์ข้อมูล...' : '🤖 วิเคราะห์และแนะนำอัตโนมัติ →'}
                 </button>
@@ -1012,19 +1012,19 @@ export default function BaselineOnboardingWizard({
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xs font-bold text-slate-200">ตรวจสอบและยืนยันบทบาทของคอลัมน์</h3>
-                  <p className="text-[11px] text-slate-400">
+                  <h3 className="text-xs font-bold text-slate-900">ตรวจสอบและยืนยันบทบาทของคอลัมน์</h3>
+                  <p className="text-[11px] text-slate-600">
                     ระบบวิเคราะห์ด้วย Heuristic Provider และเดาบทบาทให้ล่วงหน้า สามารถปรับเปลี่ยนได้
                   </p>
                 </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-indigo-500/40 text-indigo-300 bg-indigo-500/10">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-indigo-300 text-indigo-700 bg-indigo-50">
                   Provider: heuristic (regex + stats + AUC)
                 </span>
               </div>
 
               {/* Warnings / Conflicts */}
               {mappingWarnings.length > 0 && (
-                <div className="space-y-1 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs">
+                <div className="space-y-1 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 text-xs">
                   {mappingWarnings.map((w, i) => (
                     <div key={i} className="flex items-center gap-1.5">
                       <span>⚠️</span>
@@ -1035,10 +1035,10 @@ export default function BaselineOnboardingWizard({
               )}
 
               {/* Column Mapping Table */}
-              <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-950/40">
+              <div className="border border-indigo-200 rounded-xl overflow-hidden bg-indigo-50/50">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800 text-slate-400 bg-slate-900/60 text-left">
+                    <tr className="border-b border-indigo-200 text-slate-600 bg-white text-left">
                       <th className="py-2.5 px-3">ชื่อคอลัมน์</th>
                       <th className="py-2.5 px-3">ชนิดที่ตรวจพบ</th>
                       <th className="py-2.5 px-3">บทบาท (Role)</th>
@@ -1051,18 +1051,18 @@ export default function BaselineOnboardingWizard({
                       const conf = sug?.confidence ?? 0.5;
                       const confColor =
                         conf >= 0.8
-                          ? 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10'
-                          : 'border-amber-500/40 text-amber-300 bg-amber-500/10';
+                          ? 'border-emerald-300 text-emerald-700 bg-emerald-50'
+                          : 'border-amber-300 text-amber-800 bg-amber-50';
 
                       return (
-                        <tr key={col} className="border-b border-slate-800/40 hover:bg-slate-800/20">
-                          <td className="py-2.5 px-3 font-mono font-bold text-slate-200">{col}</td>
-                          <td className="py-2.5 px-3 text-slate-400 font-mono text-[11px]">{mapping.type}</td>
+                        <tr key={col} className="border-b border-indigo-100 hover:bg-indigo-50/50">
+                          <td className="py-2.5 px-3 font-mono font-bold text-slate-900">{col}</td>
+                          <td className="py-2.5 px-3 text-slate-600 font-mono text-[11px]">{mapping.type}</td>
                           <td className="py-2.5 px-3">
                             <select
                               value={mapping.role}
                               onChange={e => setColRole(col, e.target.value as ColumnRole)}
-                              className="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200 focus:border-indigo-500 outline-none"
+                              className="bg-white border border-indigo-200 rounded-lg px-2 py-1 text-xs text-slate-900 focus:border-indigo-500 outline-none"
                             >
                               {ROLES.map(r => (
                                 <option key={r.role} value={r.role}>
@@ -1078,27 +1078,27 @@ export default function BaselineOnboardingWizard({
                                   {(conf * 100).toFixed(0)}%
                                 </span>
                                 {sug?.agreement === 'agree' && (
-                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-700/60">
+                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
                                     🤖 AI + กฎ ตรงกัน
                                   </span>
                                 )}
                                 {sug?.agreement === 'disagree' && (
-                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-700/60">
+                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">
                                     ⚠️ AI ว่า {sug.aiProposal?.role} / กฎว่า {sug.heuristicProposal?.role}
                                   </span>
                                 )}
                                 {sug?.agreement === 'ai_only' && (
-                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-purple-950/60 text-purple-300 border border-purple-700/60">
+                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 border border-indigo-300">
                                     🤖 AI
                                   </span>
                                 )}
                                 {sug?.agreement === 'heuristic_only' && (
-                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-slate-700 border border-indigo-200">
                                     กฎ
                                   </span>
                                 )}
                               </div>
-                              <span className="text-[11px] text-slate-400" title={sug?.reason}>
+                              <span className="text-[11px] text-slate-600" title={sug?.reason}>
                                 {sug?.reason || 'กำหนดโดยผู้ใช้'}
                               </span>
                             </div>
@@ -1113,7 +1113,7 @@ export default function BaselineOnboardingWizard({
               <div className="flex justify-between pt-2">
                 <button
                   onClick={() => setStep(1)}
-                  className="px-4 py-2 border border-slate-700 hover:bg-slate-800 text-slate-300 font-semibold rounded-xl text-xs transition"
+                  className="px-4 py-2 border border-indigo-200 hover:bg-indigo-100 text-slate-700 font-semibold rounded-xl text-xs transition"
                 >
                   ← ย้อนกลับ
                 </button>
@@ -1136,79 +1136,79 @@ export default function BaselineOnboardingWizard({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs text-slate-400 font-semibold">
+                    <label className="text-xs text-slate-600 font-semibold">
                       Model ID (รหัสภายในระบบ)
                     </label>
-                    <span className="text-[10px] text-slate-500 font-mono">คงค่าอัตโนมัติ</span>
+                    <span className="text-[10px] text-slate-600 font-mono">คงค่าอัตโนมัติ</span>
                   </div>
                   <input
                     type="text"
                     value={modelId}
                     readOnly
-                    className="w-full bg-slate-900/60 border border-slate-800 rounded-xl px-3 py-2 text-xs font-mono text-slate-400 cursor-not-allowed select-all"
+                    className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-600 cursor-not-allowed select-all"
                   />
-                  <p className="text-[10px] text-slate-500">
+                  <p className="text-[10px] text-slate-600">
                     รหัสภายในที่ระบบสร้างขึ้นอัตโนมัติสำหรับอ้างอิงไฟล์และ API
                   </p>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs text-slate-400 font-semibold">เวอร์ชัน Baseline (Semver)</label>
+                  <label className="text-xs text-slate-600 font-semibold">เวอร์ชัน Baseline (Semver)</label>
                   <input
                     type="text"
                     value={version}
                     onChange={e => setVersion(e.target.value)}
                     placeholder="1.0.0"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-200 outline-none focus:border-indigo-500"
+                    className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-900 outline-none focus:border-indigo-500"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs text-slate-400 font-semibold">ชื่อที่อ่านง่าย (Display Name)</label>
+                  <label className="text-xs text-slate-600 font-semibold">ชื่อที่อ่านง่าย (Display Name)</label>
                   <input
                     type="text"
                     value={modelName}
                     onChange={e => setModelName(e.target.value)}
                     placeholder={`เช่น โมเดล ${modelId || 'สินเชื่อ'}`}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500"
+                    className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                   />
-                  <p className="text-[10px] text-slate-500">
+                  <p className="text-[10px] text-slate-600">
                     ชื่อสำหรับแสดงผลบน Dashboard (หากไม่ระบุจะใช้ชื่ออัตโนมัติ)
                   </p>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs text-slate-400 font-semibold">คำอธิบายแบบจำลอง (Description)</label>
+                  <label className="text-xs text-slate-600 font-semibold">คำอธิบายแบบจำลอง (Description)</label>
                   <input
                     type="text"
                     value={description}
                     onChange={e => setDescription(e.target.value)}
                     placeholder="คำอธิบายโมเดลและที่มาของชุดข้อมูลพัฒนา (ไม่บังคับ)"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500"
+                    className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                   />
                 </div>
               </div>
 
               {/* Score Direction Card */}
-              <div className="p-4 rounded-xl border border-slate-800 bg-slate-950/40 space-y-3">
+              <div className="p-4 rounded-xl border border-indigo-200 bg-indigo-50/50 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="text-sm">🎯</span>
-                    <h4 className="text-xs font-bold text-slate-200">ทิศทางของคะแนน (Score Direction)</h4>
+                    <h4 className="text-xs font-bold text-slate-900">ทิศทางของคะแนน (Score Direction)</h4>
                   </div>
                   {scoreDirSuggestion && (
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-emerald-500/40 text-emerald-300 bg-emerald-500/10">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-emerald-300 text-emerald-800 bg-emerald-50">
                       AUC = {scoreDirSuggestion.auc.toFixed(3)} ({scoreDirSuggestion.auc >= 0.65 ? 'แนะนำ' : 'ควรตรวจ'})
                     </span>
                   )}
                 </div>
 
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-600">
                   {scoreDirSuggestion?.reason || 'เลือกทิศทางคะแนนตามธรรมชาติของโมเดล (คะแนนสูง = เสี่ยงต่ำ หรือคะแนนสูง = เสี่ยงสูง)'}
                 </p>
 
                 <div className="flex gap-3">
-                  <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
                     <input
                       type="radio"
                       name="scoreDirection"
@@ -1217,7 +1217,7 @@ export default function BaselineOnboardingWizard({
                     />
                     <span>คะแนนสูง = เสี่ยงต่ำ (higher_is_safer) เช่น Credit Score 300–850</span>
                   </label>
-                  <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
                     <input
                       type="radio"
                       name="scoreDirection"
@@ -1231,16 +1231,16 @@ export default function BaselineOnboardingWizard({
 
               {/* Scorecard Import (only if mode === 'scorecard') */}
               {mode === 'scorecard' && (
-                <div className="p-4 rounded-xl border border-indigo-500/30 bg-indigo-500/5 space-y-3">
+                <div className="p-4 rounded-xl border border-indigo-200 bg-indigo-50/70 space-y-3">
                   <div className="flex items-center gap-2">
                     <span className="text-sm">📥</span>
-                    <h4 className="text-xs font-bold text-indigo-300">อัปโหลดตารางคะแนน Scorecard (CSV / .xlsx)</h4>
+                    <h4 className="text-xs font-bold text-indigo-700">อัปโหลดตารางคะแนน Scorecard (CSV / .xlsx)</h4>
                   </div>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-600">
                     อัปโหลดไฟล์ Scorecard ที่มีคอลัมน์ variable, upper_bound, points, bin_label
                   </p>
                   <div className="flex items-center gap-3 flex-wrap">
-                    <label className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-lg cursor-pointer transition">
+                    <label className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-slate-900 text-xs font-semibold rounded-lg cursor-pointer transition">
                       เลือกไฟล์ Scorecard (CSV)
                       <input
                         type="file"
@@ -1253,19 +1253,19 @@ export default function BaselineOnboardingWizard({
                       type="button"
                       onClick={handleAiExtractScorecard}
                       disabled={isExtractingScorecard}
-                      className="px-3 py-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold rounded-lg text-xs flex items-center gap-1.5 shadow transition disabled:opacity-50"
+                      className="px-3 py-1.5 bg-gradient-to-r from-indigo-600 to-indigo-600 hover:from-indigo-500 hover:to-indigo-500 text-white font-bold rounded-lg text-xs flex items-center gap-1.5 shadow transition disabled:opacity-50"
                     >
                       <span>{isExtractingScorecard ? '🤖 กำลังอ่านตารางโมเดล...' : '🤖 ให้ AI อ่านรายงานโมเดล (.xlsx)'}</span>
                     </button>
                     {scorecardFileName && (
-                      <span className="text-xs font-mono text-slate-300">{scorecardFileName}</span>
+                      <span className="text-xs font-mono text-slate-700">{scorecardFileName}</span>
                     )}
                     {isImportingScorecard && (
-                      <span className="text-xs text-indigo-400 animate-pulse">กำลังตรวจสอบตารางคะแนน...</span>
+                      <span className="text-xs text-indigo-600 animate-pulse">กำลังตรวจสอบตารางคะแนน...</span>
                     )}
                   </div>
                   {scorecardImportReport && (
-                    <div className="text-xs text-slate-300 font-mono bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                    <div className="text-xs text-slate-700 font-mono bg-indigo-50/70 p-2.5 rounded-lg border border-indigo-200">
                       {scorecardImportReport}
                     </div>
                   )}
@@ -1274,16 +1274,16 @@ export default function BaselineOnboardingWizard({
 
               {/* Model Table Import (optional for score_column mode) */}
               {mode === 'score_column' && (
-                <div className="p-4 rounded-xl border border-indigo-500/30 bg-indigo-500/5 space-y-3">
+                <div className="p-4 rounded-xl border border-indigo-200 bg-indigo-50/70 space-y-3">
                   <div className="flex items-center gap-2">
                     <span className="text-sm">📊</span>
-                    <h4 className="text-xs font-bold text-indigo-300">แนบตารางโมเดล / Model Table (CSV / JSON, ไม่บังคับ)</h4>
+                    <h4 className="text-xs font-bold text-indigo-700">แนบตารางโมเดล / Model Table (CSV / JSON, ไม่บังคับ)</h4>
                   </div>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-600">
                     แนบตารางกลุ่มตัวแปร (variable, type, pool_id, lower, upper, categories, points) เพื่อใช้เป็น CSI Bins ("pool ของโมเดล") และระบุตัวแปรที่ใช้ในโมเดลอัตโนมัติ
                   </p>
                   <div className="flex items-center gap-3 flex-wrap">
-                    <label className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-lg cursor-pointer transition">
+                    <label className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-slate-900 text-xs font-semibold rounded-lg cursor-pointer transition">
                       เลือกไฟล์ตารางโมเดล (CSV / JSON)
                       <input
                         type="file"
@@ -1293,14 +1293,14 @@ export default function BaselineOnboardingWizard({
                       />
                     </label>
                     {modelTableFileName && (
-                      <span className="text-xs font-mono text-slate-300">{modelTableFileName}</span>
+                      <span className="text-xs font-mono text-slate-700">{modelTableFileName}</span>
                     )}
                     {isImportingModelTable && (
-                      <span className="text-xs text-indigo-400 animate-pulse">กำลังตรวจสอบตารางโมเดล...</span>
+                      <span className="text-xs text-indigo-600 animate-pulse">กำลังตรวจสอบตารางโมเดล...</span>
                     )}
                   </div>
                   {modelTableImportReport && (
-                    <div className="text-xs text-slate-300 font-mono bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                    <div className="text-xs text-slate-700 font-mono bg-indigo-50/70 p-2.5 rounded-lg border border-indigo-200">
                       {modelTableImportReport}
                     </div>
                   )}
@@ -1310,7 +1310,7 @@ export default function BaselineOnboardingWizard({
               <div className="flex justify-between pt-2">
                 <button
                   onClick={() => setStep(2)}
-                  className="px-4 py-2 border border-slate-700 hover:bg-slate-800 text-slate-300 font-semibold rounded-xl text-xs transition"
+                  className="px-4 py-2 border border-indigo-200 hover:bg-indigo-100 text-slate-700 font-semibold rounded-xl text-xs transition"
                 >
                   ← ย้อนกลับ
                 </button>
@@ -1331,28 +1331,28 @@ export default function BaselineOnboardingWizard({
           {step === 4 && (
             <div className="space-y-4">
               <div>
-                <h3 className="text-xs font-bold text-slate-200">ตั้งค่าเกณฑ์ตรวจจับรายตัวแปร (Feature Settings)</h3>
-                <p className="text-[11px] text-slate-400">
+                <h3 className="text-xs font-bold text-slate-900">ตั้งค่าเกณฑ์ตรวจจับรายตัวแปร (Feature Settings)</h3>
+                <p className="text-[11px] text-slate-600">
                   ระบบเสนอค่าขอบเขต Min/Max ที่ปัดเศษสวยงาม และกลยุทธ์ค่าว่าง สามารถแก้ไขได้ทุกตัว
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 space-y-2">
+              <div className="p-3.5 rounded-xl border border-indigo-200 bg-white space-y-2">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-bold text-slate-200">โหมดเกณฑ์ตรวจจับ Drift (Threshold Mode)</h4>
-                    <p className="text-[11px] text-slate-400">
+                    <h4 className="text-xs font-bold text-slate-900">โหมดเกณฑ์ตรวจจับ Drift (Threshold Mode)</h4>
+                    <p className="text-[11px] text-slate-600">
                       เลือกเกณฑ์มาตรฐานอุตสาหกรรม (Fixed) หรือเกณฑ์ที่ปรับตามขนาดชุดข้อมูลด้วย Null Bootstrap (Calibrated)
                     </p>
                   </div>
-                  <div className="flex items-center gap-2 bg-slate-950 border border-slate-800 p-1 rounded-lg">
+                  <div className="flex items-center gap-2 bg-indigo-50/70 border border-indigo-200 p-1 rounded-lg">
                     <button
                       type="button"
                       onClick={() => setThresholdMode('fixed')}
                       className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
                         thresholdMode === 'fixed'
                           ? 'bg-indigo-600 text-white shadow-sm'
-                          : 'text-slate-400 hover:text-slate-200'
+                          : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       Fixed (มาตรฐานอุตสาหกรรม)
@@ -1363,7 +1363,7 @@ export default function BaselineOnboardingWizard({
                       className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
                         thresholdMode === 'calibrated'
                           ? 'bg-indigo-600 text-white shadow-sm'
-                          : 'text-slate-400 hover:text-slate-200'
+                          : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       Calibrated (Null Bootstrap)
@@ -1374,16 +1374,16 @@ export default function BaselineOnboardingWizard({
 
               <div className="space-y-3">
                 {Object.entries(featureDefs).map(([col, def]) => (
-                  <div key={col} className="p-3.5 rounded-xl border border-slate-800 bg-slate-950/40 space-y-2.5">
+                  <div key={col} className="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/50 space-y-2.5">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-slate-200">{col}</span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-slate-700 text-slate-400">
+                        <span className="font-mono text-xs font-bold text-slate-900">{col}</span>
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-indigo-200 text-slate-600">
                           {def.dataType}
                         </span>
                       </div>
                       <div className="flex items-center gap-2 text-xs">
-                        <span className="text-slate-500">ชื่อแสดงผล:</span>
+                        <span className="text-slate-600">ชื่อแสดงผล:</span>
                         <input
                           type="text"
                           value={def.displayName}
@@ -1394,10 +1394,10 @@ export default function BaselineOnboardingWizard({
                               [col]: { ...prev[col], displayName: val },
                             }));
                           }}
-                          className="bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-xs text-slate-300 w-36 outline-none focus:border-indigo-500"
+                          className="bg-white border border-indigo-200 rounded px-2 py-0.5 text-xs text-slate-700 w-36 outline-none focus:border-indigo-500"
                         />
                       </div>
-                      <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-slate-300 ml-auto">
+                      <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-slate-700 ml-auto">
                         <input
                           type="checkbox"
                           checked={(def as any).usedInModel !== false}
@@ -1408,9 +1408,9 @@ export default function BaselineOnboardingWizard({
                               [col]: { ...prev[col], usedInModel: checked },
                             }));
                           }}
-                          className="rounded border-slate-700 bg-slate-900 text-indigo-600 focus:ring-0"
+                          className="rounded border-indigo-200 bg-white text-indigo-600 focus:ring-0"
                         />
-                        <span className={(def as any).usedInModel !== false ? 'text-indigo-400 font-semibold' : 'text-slate-500'}>
+                        <span className={(def as any).usedInModel !== false ? 'text-indigo-600 font-semibold' : 'text-slate-600'}>
                           {(def as any).usedInModel !== false ? 'In-Model' : 'Out-of-Model'}
                         </span>
                       </label>
@@ -1421,9 +1421,9 @@ export default function BaselineOnboardingWizard({
                       <div className="grid grid-cols-4 gap-3 text-xs">
                         <div>
                           <div className="flex items-center justify-between mb-0.5">
-                            <label className="text-[10px] text-slate-500 block">Min (ขอบล่าง)</label>
+                            <label className="text-[10px] text-slate-600 block">Min (ขอบล่าง)</label>
                             {def.minValue !== undefined && (
-                              <span className={`text-[9px] px-1 py-0.2 rounded font-mono ${def.rangeSource === 'auto' ? 'text-indigo-400 bg-indigo-500/10' : 'text-slate-400 bg-slate-800'}`}>
+                              <span className={`text-[9px] px-1 py-0.2 rounded font-mono ${def.rangeSource === 'auto' ? 'text-indigo-600 bg-indigo-50' : 'text-slate-600 bg-indigo-50'}`}>
                                 {def.rangeSource === 'auto' ? 'auto' : 'user'}
                               </span>
                             )}
@@ -1438,14 +1438,14 @@ export default function BaselineOnboardingWizard({
                                 [col]: { ...prev[col], minValue: v, rangeSource: 'user' },
                               }));
                             }}
-                            className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs font-mono text-emerald-400 outline-none focus:border-indigo-500"
+                            className="w-full bg-white border border-indigo-200 rounded px-2 py-1 text-xs font-mono text-emerald-700 outline-none focus:border-indigo-500"
                           />
                         </div>
                         <div>
                           <div className="flex items-center justify-between mb-0.5">
-                            <label className="text-[10px] text-slate-500 block">Max (ขอบบน)</label>
+                            <label className="text-[10px] text-slate-600 block">Max (ขอบบน)</label>
                             {def.maxValue !== undefined && (
-                              <span className={`text-[9px] px-1 py-0.2 rounded font-mono ${def.rangeSource === 'auto' ? 'text-indigo-400 bg-indigo-500/10' : 'text-slate-400 bg-slate-800'}`}>
+                              <span className={`text-[9px] px-1 py-0.2 rounded font-mono ${def.rangeSource === 'auto' ? 'text-indigo-600 bg-indigo-50' : 'text-slate-600 bg-indigo-50'}`}>
                                 {def.rangeSource === 'auto' ? 'auto' : 'user'}
                               </span>
                             )}
@@ -1460,11 +1460,11 @@ export default function BaselineOnboardingWizard({
                                 [col]: { ...prev[col], maxValue: v, rangeSource: 'user' },
                               }));
                             }}
-                            className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs font-mono text-emerald-400 outline-none focus:border-indigo-500"
+                            className="w-full bg-white border border-indigo-200 rounded px-2 py-1 text-xs font-mono text-emerald-700 outline-none focus:border-indigo-500"
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] text-slate-500 block mb-0.5">Missing Strategy</label>
+                          <label className="text-[10px] text-slate-600 block mb-0.5">Missing Strategy</label>
                           <select
                             value={def.missingStrategy}
                             onChange={e => {
@@ -1474,7 +1474,7 @@ export default function BaselineOnboardingWizard({
                                 [col]: { ...prev[col], missingStrategy: v },
                               }));
                             }}
-                            className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-slate-300 outline-none focus:border-indigo-500"
+                            className="w-full bg-white border border-indigo-200 rounded px-2 py-1 text-xs text-slate-700 outline-none focus:border-indigo-500"
                           >
                             <option value="reject">ตัดแถว (Reject)</option>
                             <option value="median">เติมค่ากลาง (Median)</option>
@@ -1483,19 +1483,19 @@ export default function BaselineOnboardingWizard({
                             <option value="ignore">เก็บไว้และเตือนอย่างเดียว (Warning)</option>
                           </select>
                           {def.missingStrategy === 'reject' && (
-                            <p className="text-[9px] text-slate-400 mt-1">ตัดแถวที่ค่าว่างออก (Error)</p>
+                            <p className="text-[9px] text-slate-600 mt-1">ตัดแถวที่ค่าว่างออก (Error)</p>
                           )}
                           {def.missingStrategy === 'median' && (
-                            <p className="text-[9px] text-amber-400/90 mt-1">แทนค่าว่างด้วยมัธยฐานจาก Baseline (Warning)</p>
+                            <p className="text-[9px] text-amber-800 mt-1">แทนค่าว่างด้วยมัธยฐานจาก Baseline (Warning)</p>
                           )}
                           {def.missingStrategy === 'mean' && (
-                            <p className="text-[9px] text-amber-400/90 mt-1">แทนค่าว่างด้วยค่าเฉลี่ยจาก Baseline (Warning)</p>
+                            <p className="text-[9px] text-amber-800 mt-1">แทนค่าว่างด้วยค่าเฉลี่ยจาก Baseline (Warning)</p>
                           )}
                           {def.missingStrategy === 'mode' && (
-                            <p className="text-[9px] text-amber-400/90 mt-1">แทนค่าว่างด้วยฐานนิยมจาก Baseline (Warning)</p>
+                            <p className="text-[9px] text-amber-800 mt-1">แทนค่าว่างด้วยฐานนิยมจาก Baseline (Warning)</p>
                           )}
                           {def.missingStrategy === 'ignore' && (
-                            <p className="text-[9px] text-amber-400/90 mt-1">
+                            <p className="text-[9px] text-amber-800 mt-1">
                               {(def as any).usedInModel !== false
                                 ? '⚠️ ในโมเดล: หากเก็บค่าว่างไว้ จะไม่สามารถคำนวณคะแนนตามตารางได้ (ได้ 0 pt หรือเกิดข้อผิดพลาด)'
                                 : 'เก็บแถวไว้และแจ้งเตือน (Warning) โดยไม่ตัดแถว'}
@@ -1503,7 +1503,7 @@ export default function BaselineOnboardingWizard({
                           )}
                         </div>
                         <div>
-                          <label className="text-[10px] text-slate-500 block mb-0.5">Transform</label>
+                          <label className="text-[10px] text-slate-600 block mb-0.5">Transform</label>
                           <select
                             value={def.anomalyTransform ?? 'none'}
                             onChange={e => {
@@ -1513,7 +1513,7 @@ export default function BaselineOnboardingWizard({
                                 [col]: { ...prev[col], anomalyTransform: v },
                               }));
                             }}
-                            className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-slate-300 outline-none focus:border-indigo-500"
+                            className="w-full bg-white border border-indigo-200 rounded px-2 py-1 text-xs text-slate-700 outline-none focus:border-indigo-500"
                           >
                             <option value="none">None (เส้นตรง)</option>
                             <option value="log1p">Log1p (เบ้ขวามาก)</option>
@@ -1527,7 +1527,7 @@ export default function BaselineOnboardingWizard({
                       <div className="space-y-2 text-xs">
                         <div className="flex flex-wrap items-center gap-3">
                           <div className="flex items-center gap-2">
-                            <span className="text-slate-500 text-[10px]">Missing Strategy:</span>
+                            <span className="text-slate-600 text-[10px]">Missing Strategy:</span>
                             <select
                               value={def.missingStrategy}
                               onChange={e => {
@@ -1537,7 +1537,7 @@ export default function BaselineOnboardingWizard({
                                   [col]: { ...prev[col], missingStrategy: v },
                                 }));
                               }}
-                              className="bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-xs text-slate-300 outline-none focus:border-indigo-500"
+                              className="bg-white border border-indigo-200 rounded px-2 py-0.5 text-xs text-slate-700 outline-none focus:border-indigo-500"
                             >
                               <option value="reject">ตัดแถว (Reject)</option>
                               <option value="mode">เติมฐานนิยม (Mode)</option>
@@ -1545,13 +1545,13 @@ export default function BaselineOnboardingWizard({
                             </select>
                           </div>
                           {def.missingStrategy === 'reject' && (
-                            <span className="text-[9px] text-slate-400">ตัดแถวที่ค่าว่างออก (Error)</span>
+                            <span className="text-[9px] text-slate-600">ตัดแถวที่ค่าว่างออก (Error)</span>
                           )}
                           {def.missingStrategy === 'mode' && (
-                            <span className="text-[9px] text-amber-400/90">แทนค่าว่างด้วยฐานนิยมจาก Baseline (Warning)</span>
+                            <span className="text-[9px] text-amber-800">แทนค่าว่างด้วยฐานนิยมจาก Baseline (Warning)</span>
                           )}
                           {def.missingStrategy === 'ignore' && (
-                            <span className="text-[9px] text-amber-400/90">
+                            <span className="text-[9px] text-amber-800">
                               {(def as any).usedInModel !== false
                                 ? '⚠️ ในโมเดล: หากเก็บค่าว่างไว้ จะไม่สามารถคำนวณคะแนนตามตารางได้ (ได้ 0 pt หรือเกิดข้อผิดพลาด)'
                                 : 'เก็บแถวไว้และแจ้งเตือน (Warning) โดยไม่ตัดแถว'}
@@ -1559,7 +1559,7 @@ export default function BaselineOnboardingWizard({
                           )}
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className="text-slate-500 text-[10px]">เกณฑ์หมวดหายาก (Rare Threshold):</span>
+                          <span className="text-slate-600 text-[10px]">เกณฑ์หมวดหายาก (Rare Threshold):</span>
                           <input
                             type="number"
                             step="0.005"
@@ -1571,17 +1571,17 @@ export default function BaselineOnboardingWizard({
                                 [col]: { ...prev[col], rareCategoryThreshold: v },
                               }));
                             }}
-                            className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-xs font-mono text-slate-200 outline-none focus:border-indigo-500"
+                            className="w-20 bg-white border border-indigo-200 rounded px-2 py-0.5 text-xs font-mono text-slate-900 outline-none focus:border-indigo-500"
                           />
-                          <span className="text-slate-500 text-[10px]">
+                          <span className="text-slate-600 text-[10px]">
                             (หมวดที่พบน้อยกว่านี้จะรวมเป็น __OTHER__)
                           </span>
                         </div>
                         <div>
-                          <span className="text-slate-500 text-[10px] block mb-1">หมวดหมู่ที่พบใน Reference:</span>
+                          <span className="text-slate-600 text-[10px] block mb-1">หมวดหมู่ที่พบใน Reference:</span>
                           <div className="flex flex-wrap gap-1">
                             {def.allowedCategories.map(cat => (
-                              <span key={cat} className="text-[10px] font-mono px-2 py-0.5 rounded border border-slate-700 text-slate-300 bg-slate-900">
+                              <span key={cat} className="text-[10px] font-mono px-2 py-0.5 rounded border border-indigo-200 text-slate-700 bg-white">
                                 {cat}
                               </span>
                             ))}
@@ -1591,9 +1591,9 @@ export default function BaselineOnboardingWizard({
                     )}
 
                     {/* Data Dictionary & Out of Bounds Alert */}
-                    <div className="pt-1.5 border-t border-slate-800/60 space-y-1">
+                    <div className="pt-1.5 border-t border-indigo-100 space-y-1">
                       <div className="flex items-center gap-2">
-                        <label className="text-[10px] text-slate-400 font-semibold whitespace-nowrap">
+                        <label className="text-[10px] text-slate-600 font-semibold whitespace-nowrap">
                           คำอธิบายตัวแปร (Data Dictionary):
                         </label>
                         <input
@@ -1607,11 +1607,11 @@ export default function BaselineOnboardingWizard({
                             }));
                           }}
                           placeholder="ระบุคำอธิบายทางธุรกิจของตัวแปรนี้..."
-                          className="w-full bg-slate-900 border border-slate-700/80 rounded px-2.5 py-1 text-xs text-slate-300 outline-none focus:border-indigo-500"
+                          className="w-full bg-white border border-indigo-200 rounded px-2.5 py-1 text-xs text-slate-700 outline-none focus:border-indigo-500"
                         />
                       </div>
                       {def.outOfBoundCount !== undefined && def.outOfBoundCount > 0 && (
-                        <p className="text-[10px] text-amber-400 flex items-center gap-1">
+                        <p className="text-[10px] text-amber-800 flex items-center gap-1">
                           <span>⚠️</span>
                           <span>พบข้อมูลใน Reference อยู่นอกช่วงที่เสนอ {def.outOfBoundCount} รายการ — โปรดตรวจทานขอบเขต Min/Max</span>
                         </p>
@@ -1624,7 +1624,7 @@ export default function BaselineOnboardingWizard({
               <div className="flex justify-between pt-2">
                 <button
                   onClick={() => setStep(3)}
-                  className="px-4 py-2 border border-slate-700 hover:bg-slate-800 text-slate-300 font-semibold rounded-xl text-xs transition"
+                  className="px-4 py-2 border border-indigo-200 hover:bg-indigo-100 text-slate-700 font-semibold rounded-xl text-xs transition"
                 >
                   ← ย้อนกลับ
                 </button>
@@ -1649,44 +1649,44 @@ export default function BaselineOnboardingWizard({
             <div className="space-y-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xs font-bold text-slate-200">ตรวจสอบความถูกต้องของ Baseline (Validation)</h3>
-                  <p className="text-[11px] text-slate-400">
+                  <h3 className="text-xs font-bold text-slate-900">ตรวจสอบความถูกต้องของ Baseline (Validation)</h3>
+                  <p className="text-[11px] text-slate-600">
                     ทดสอบคำนวณสถิติ, ขอบเขต Decile และประสิทธิภาพบนชุดข้อมูลพัฒนา
                   </p>
                 </div>
                 <button
                   onClick={handleValidate}
                   disabled={isValidating || isActivating}
-                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 border border-slate-700 text-slate-200 rounded-lg text-xs font-semibold transition"
+                  className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 disabled:opacity-50 border border-indigo-200 text-slate-900 rounded-lg text-xs font-semibold transition"
                 >
                   {isValidating ? `⏳ กำลังตรวจสอบ... (${validationElapsed}s)` : '🔍 ตรวจสอบซ้ำ (Re-validate)'}
                 </button>
               </div>
 
               {isValidating && (
-                <div className="p-3.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs flex items-center justify-between animate-pulse">
+                <div className="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 text-xs flex items-center justify-between animate-pulse">
                   <div className="flex items-center gap-2">
                     <span className="text-base">⏳</span>
                     <span className="font-semibold">
                       กำลังตรวจสอบความถูกต้องของ Baseline (Validation)...
                     </span>
                   </div>
-                  <span className="font-mono text-xs px-2 py-0.5 rounded bg-indigo-950/60 border border-indigo-800/60">
+                  <span className="font-mono text-xs px-2 py-0.5 rounded bg-indigo-100 border border-indigo-300">
                     {Math.floor(validationElapsed / 60)}:{String(validationElapsed % 60).padStart(2, '0')} นาที
                   </span>
                 </div>
               )}
 
               {validationError && (
-                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs">
                   ❌ {validationError}
                 </div>
               )}
 
               {!validationReport && !isValidating && (
-                <div className="p-6 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs space-y-3 text-center">
+                <div className="p-6 rounded-xl border border-amber-300 bg-amber-50 text-amber-800 text-xs space-y-3 text-center">
                   <div className="text-base font-bold">⚠️ ยังไม่มีผลการตรวจสอบ Baseline หรือผลตรวจสอบเดิมถูกยกเลิกเนื่องจากมีการแก้ไขข้อมูลต้นน้ำ</div>
-                  <p className="text-slate-400 max-w-lg mx-auto">
+                  <p className="text-slate-600 max-w-lg mx-auto">
                     ระบบป้องกันการเปิดใช้งาน Baseline ที่มีผลตรวจสอบล้าสมัย กรุณากดปุ่มด้านล่างเพื่อเริ่มการตรวจสอบ Baseline (Validation) อีกครั้ง
                   </p>
                   <button
@@ -1706,8 +1706,8 @@ export default function BaselineOnboardingWizard({
                   <div
                     className={`p-3.5 rounded-xl border flex items-center justify-between ${
                       validationReport.ok
-                        ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                        : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                        : 'bg-rose-50 border-rose-300 text-rose-800'
                     }`}
                   >
                     <div className="flex items-center gap-2">
@@ -1725,28 +1725,28 @@ export default function BaselineOnboardingWizard({
 
                   {/* AI Grounded Validation Summary */}
                   {(isExplaining || aiExplanation) && (
-                    <div className="bg-gradient-to-br from-indigo-950/40 to-slate-950/70 border border-indigo-500/30 rounded-xl p-4 space-y-2">
+                    <div className="bg-gradient-to-br from-indigo-50 to-white border border-indigo-200 rounded-xl p-4 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <span className="text-[11px] font-bold text-indigo-600 uppercase tracking-wider flex items-center gap-1.5">
                           🤖 AI สรุปรายงานตรวจ Baseline
                         </span>
                         {aiExplanationGrounded && (
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-700/60">
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
                             ✓ ผ่านการตรวจ Number Grounding (ทุกตัวเลขตรงกับรายงาน)
                           </span>
                         )}
                       </div>
                       {isExplaining ? (
-                        <p className="text-xs text-indigo-300/80 animate-pulse">กำลังสรุปรายงานด้วย AI...</p>
+                        <p className="text-xs text-indigo-700 animate-pulse">กำลังสรุปรายงานด้วย AI...</p>
                       ) : (
-                        <p className="text-xs text-slate-300 leading-relaxed">{aiExplanation}</p>
+                        <p className="text-xs text-slate-700 leading-relaxed">{aiExplanation}</p>
                       )}
                     </div>
                   )}
 
                   {/* Errors / Warnings */}
                   {validationReport.errors.length > 0 && (
-                    <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs space-y-1">
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs space-y-1">
                       <span className="font-bold block">ข้อผิดพลาดที่ต้องแก้ไข:</span>
                       {validationReport.errors.map((e, i) => (
                         <p key={i}>• {e.message}</p>
@@ -1755,7 +1755,7 @@ export default function BaselineOnboardingWizard({
                   )}
 
                   {validationReport.warnings.length > 0 && (
-                    <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs space-y-1">
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 text-xs space-y-1">
                       <span className="font-bold block">ข้อสังเกต / คำเตือน:</span>
                       {validationReport.warnings.map((w, i) => (
                         <p key={i}>• {w.message}</p>
@@ -1765,26 +1765,26 @@ export default function BaselineOnboardingWizard({
 
                   {/* Summary Performance */}
                   {validationReport.computed.performance && (
-                    <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-2">
-                      <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">
+                    <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 space-y-2">
+                      <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">
                         📈 Baseline Performance (บน Reference)
                       </span>
                       <div className="grid grid-cols-3 gap-3">
-                        <div className="bg-slate-900 rounded-lg p-2 text-center">
-                          <p className="text-[9px] text-slate-500">AUC</p>
-                          <p className="text-sm font-bold font-mono text-emerald-400">
+                        <div className="bg-white rounded-lg p-2 text-center">
+                          <p className="text-[9px] text-slate-600">AUC</p>
+                          <p className="text-sm font-bold font-mono text-emerald-700">
                             {validationReport.computed.performance.auc.toFixed(3)}
                           </p>
                         </div>
-                        <div className="bg-slate-900 rounded-lg p-2 text-center">
-                          <p className="text-[9px] text-slate-500">KS</p>
-                          <p className="text-sm font-bold font-mono text-emerald-400">
+                        <div className="bg-white rounded-lg p-2 text-center">
+                          <p className="text-[9px] text-slate-600">KS</p>
+                          <p className="text-sm font-bold font-mono text-emerald-700">
                             {validationReport.computed.performance.ks.toFixed(3)}
                           </p>
                         </div>
-                        <div className="bg-slate-900 rounded-lg p-2 text-center">
-                          <p className="text-[9px] text-slate-500">Gini</p>
-                          <p className="text-sm font-bold font-mono text-emerald-400">
+                        <div className="bg-white rounded-lg p-2 text-center">
+                          <p className="text-[9px] text-slate-600">Gini</p>
+                          <p className="text-sm font-bold font-mono text-emerald-700">
                             {validationReport.computed.performance.gini.toFixed(3)}
                           </p>
                         </div>
@@ -1795,8 +1795,8 @@ export default function BaselineOnboardingWizard({
                   {/* Score Decile Boundaries */}
                   {((validationReport.computed.scoreDeciles?.boundaries?.length ?? 0) > 0 ||
                     (validationReport.computed.autoGeneratedBins?.score?.boundaries?.length ?? 0) > 0) && (
-                    <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-2">
-                      <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider">
+                    <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 space-y-2">
+                      <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">
                         📊 Score Decile Boundaries (10 ช่วง)
                       </span>
                       <div className="flex flex-wrap gap-1.5 pt-1">
@@ -1805,7 +1805,7 @@ export default function BaselineOnboardingWizard({
                           validationReport.computed.autoGeneratedBins?.score?.boundaries ??
                           []
                         ).map((b, bi) => (
-                          <span key={bi} className="text-[10px] font-mono px-2 py-0.5 rounded border border-indigo-500/30 text-indigo-300 bg-indigo-500/10">
+                          <span key={bi} className="text-[10px] font-mono px-2 py-0.5 rounded border border-indigo-200 text-indigo-700 bg-indigo-50">
                             p{(bi + 1) * 10}: {b.toFixed(2)}
                           </span>
                         ))}
@@ -1815,31 +1815,31 @@ export default function BaselineOnboardingWizard({
 
                   {/* Model Table Consistency Comparison */}
                   {validationReport.computed.modelTableComparison && (
-                    <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-2">
+                    <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider">
+                        <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">
                           📊 ความสอดคล้องกับตารางโมเดล (Model Table Consistency)
                         </span>
                         <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
                           validationReport.computed.modelTableComparison.matchWithinHalfPointPct >= 95
-                            ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/60'
-                            : 'bg-amber-950/60 text-amber-400 border border-amber-800/60'
+                            ? 'bg-emerald-100 text-emerald-700 border border-emerald-300'
+                            : 'bg-amber-100 text-amber-800 border border-amber-300'
                         }`}>
                           ตรงกัน {validationReport.computed.modelTableComparison.matchWithinHalfPointPct}%
                         </span>
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-center text-xs pt-1">
-                        <div className="p-2 rounded bg-slate-900 border border-slate-800">
-                          <span className="text-[10px] text-slate-500 block">จำนวนแถวที่เทียบ</span>
-                          <span className="font-mono text-slate-200 font-bold">{validationReport.computed.modelTableComparison.comparedRows.toLocaleString()}</span>
+                        <div className="p-2 rounded bg-white border border-indigo-200">
+                          <span className="text-[10px] text-slate-600 block">จำนวนแถวที่เทียบ</span>
+                          <span className="font-mono text-slate-900 font-bold">{validationReport.computed.modelTableComparison.comparedRows.toLocaleString()}</span>
                         </div>
-                        <div className="p-2 rounded bg-slate-900 border border-slate-800">
-                          <span className="text-[10px] text-slate-500 block">ตรงกัน (ต่าง ≤ 0.5)</span>
-                          <span className="font-mono text-emerald-400 font-bold">{validationReport.computed.modelTableComparison.matchedWithinHalfPointCount.toLocaleString()}</span>
+                        <div className="p-2 rounded bg-white border border-indigo-200">
+                          <span className="text-[10px] text-slate-600 block">ตรงกัน (ต่าง ≤ 0.5)</span>
+                          <span className="font-mono text-emerald-700 font-bold">{validationReport.computed.modelTableComparison.matchedWithinHalfPointCount.toLocaleString()}</span>
                         </div>
-                        <div className="p-2 rounded bg-slate-900 border border-slate-800">
-                          <span className="text-[10px] text-slate-500 block">ความต่างสูงสุด</span>
-                          <span className="font-mono text-amber-400 font-bold">{validationReport.computed.modelTableComparison.maxAbsDiff} pt</span>
+                        <div className="p-2 rounded bg-white border border-indigo-200">
+                          <span className="text-[10px] text-slate-600 block">ความต่างสูงสุด</span>
+                          <span className="font-mono text-amber-800 font-bold">{validationReport.computed.modelTableComparison.maxAbsDiff} pt</span>
                         </div>
                       </div>
                     </div>
@@ -1852,40 +1852,40 @@ export default function BaselineOnboardingWizard({
                     const overheadMs = clientMs !== null ? Math.max(0, clientMs - timings.totalMs) : null;
 
                     return (
-                      <details className="group rounded-xl bg-slate-950/40 border border-slate-800 text-xs p-3">
-                        <summary className="font-bold text-slate-300 cursor-pointer flex items-center justify-between text-[11px] select-none">
+                      <details className="group rounded-xl bg-indigo-50/50 border border-indigo-200 text-xs p-3">
+                        <summary className="font-bold text-slate-700 cursor-pointer flex items-center justify-between text-[11px] select-none">
                           <span className="flex items-center gap-1.5 flex-wrap">
                             ⏱️ สถิติเวลาประมวลผล (Performance Timings)
-                            <span className="font-mono text-[10px] text-cyan-400 font-normal">
+                            <span className="font-mono text-[10px] text-cyan-700 font-normal">
                               (เซิร์ฟเวอร์: {timings.totalMs} ms{clientMs !== null ? ` · เบราว์เซอร์: ${clientMs} ms · นอกฟังก์ชัน: ${overheadMs} ms` : ''})
                             </span>
                           </span>
-                          <span className="text-[10px] text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+                          <span className="text-[10px] text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                         </summary>
-                        <div className="mt-2.5 pt-2 border-t border-slate-800/60 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
-                          <div className="p-2 rounded bg-slate-900/60 border border-slate-800">
-                            <span className="text-[10px] text-slate-500 block font-sans">อ่าน Blob</span>
-                            <span className="text-slate-200">{timings.blobReadMs} ms</span>
-                            <span className="text-[9px] text-slate-500 block font-sans">({timings.blobReadCount} ครั้ง)</span>
+                        <div className="mt-2.5 pt-2 border-t border-indigo-100 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
+                          <div className="p-2 rounded bg-white border border-indigo-200">
+                            <span className="text-[10px] text-slate-600 block font-sans">อ่าน Blob</span>
+                            <span className="text-slate-900">{timings.blobReadMs} ms</span>
+                            <span className="text-[9px] text-slate-600 block font-sans">({timings.blobReadCount} ครั้ง)</span>
                           </div>
-                          <div className="p-2 rounded bg-slate-900/60 border border-slate-800">
-                            <span className="text-[10px] text-slate-500 block font-sans">ตรวจ Baseline</span>
-                            <span className="text-slate-200">{timings.validateMs} ms</span>
+                          <div className="p-2 rounded bg-white border border-indigo-200">
+                            <span className="text-[10px] text-slate-600 block font-sans">ตรวจ Baseline</span>
+                            <span className="text-slate-900">{timings.validateMs} ms</span>
                           </div>
-                          <div className="p-2 rounded bg-slate-900/60 border border-slate-800">
-                            <span className="text-[10px] text-slate-500 block font-sans">Calibrate เกณฑ์</span>
-                            <span className="text-slate-200">{timings.calibrateMs} ms</span>
+                          <div className="p-2 rounded bg-white border border-indigo-200">
+                            <span className="text-[10px] text-slate-600 block font-sans">Calibrate เกณฑ์</span>
+                            <span className="text-slate-900">{timings.calibrateMs} ms</span>
                           </div>
-                          <div className="p-2 rounded bg-slate-900/60 border border-slate-800">
-                            <span className="text-[10px] text-slate-500 block font-sans">บันทึก Store</span>
-                            <span className="text-slate-200">{timings.storeWriteMs} ms</span>
-                            <span className="text-[9px] text-slate-500 block font-sans">(อ่าน {timings.storeReadCount} ครั้ง)</span>
+                          <div className="p-2 rounded bg-white border border-indigo-200">
+                            <span className="text-[10px] text-slate-600 block font-sans">บันทึก Store</span>
+                            <span className="text-slate-900">{timings.storeWriteMs} ms</span>
+                            <span className="text-[9px] text-slate-600 block font-sans">(อ่าน {timings.storeReadCount} ครั้ง)</span>
                           </div>
                         </div>
                         {clientMs !== null && (
-                          <div className="mt-2 pt-1.5 border-t border-slate-800/40 text-[10px] text-slate-400 flex items-center justify-between">
-                            <span>เวลาฝั่งเบราว์เซอร์ (Client Elapsed): <strong className="text-slate-200 font-mono">{clientMs} ms</strong></span>
-                            <span>เวลานอกเซิร์ฟเวอร์ (Network / Cold Start): <strong className="text-amber-400 font-mono">{overheadMs} ms</strong></span>
+                          <div className="mt-2 pt-1.5 border-t border-indigo-100 text-[10px] text-slate-600 flex items-center justify-between">
+                            <span>เวลาฝั่งเบราว์เซอร์ (Client Elapsed): <strong className="text-slate-900 font-mono">{clientMs} ms</strong></span>
+                            <span>เวลานอกเซิร์ฟเวอร์ (Network / Cold Start): <strong className="text-amber-800 font-mono">{overheadMs} ms</strong></span>
                           </div>
                         )}
                       </details>
@@ -1893,12 +1893,12 @@ export default function BaselineOnboardingWizard({
                   })()}
 
                   {/* Option to monitor immediately */}
-                  <label className="flex items-center gap-2 text-xs text-slate-300 pt-2 cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs text-slate-700 pt-2 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={openMonitoringImmediately}
                       onChange={e => setOpenMonitoringImmediately(e.target.checked)}
-                      className="rounded border-slate-700 bg-slate-900"
+                      className="rounded border-indigo-200 bg-white"
                     />
                     <span>เปิดแท็บ Monitoring ทันทีหลังเปิดใช้งานโมเดลนี้</span>
                   </label>
@@ -1909,7 +1909,7 @@ export default function BaselineOnboardingWizard({
                 <button
                   onClick={() => setStep(4)}
                   disabled={isValidating || isActivating}
-                  className="px-4 py-2 border border-slate-700 hover:bg-slate-800 disabled:opacity-50 text-slate-300 font-semibold rounded-xl text-xs transition"
+                  className="px-4 py-2 border border-indigo-200 hover:bg-indigo-100 disabled:opacity-50 text-slate-700 font-semibold rounded-xl text-xs transition"
                 >
                   ← ย้อนกลับ
                 </button>
@@ -1921,7 +1921,7 @@ export default function BaselineOnboardingWizard({
                       onSuccess(cleanModelId, cleanVersion, false);
                     }}
                     disabled={isValidating || isActivating}
-                    className="px-4 py-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 border border-slate-700 text-slate-300 font-bold rounded-xl text-xs transition"
+                    className="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 disabled:opacity-50 border border-indigo-200 text-slate-700 font-bold rounded-xl text-xs transition"
                   >
                     💾 บันทึกเป็น DRAFT
                   </button>

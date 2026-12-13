@@ -36,10 +36,10 @@ interface BaselineRegistryPanelProps {
 }
 
 const STATUS_STYLE: Record<BaselineStatus, string> = {
-  ACTIVE: 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10',
-  VALIDATED: 'border-blue-500/40 text-blue-400 bg-blue-500/10',
-  DRAFT: 'border-amber-500/40 text-amber-300 bg-amber-500/10',
-  ARCHIVED: 'border-slate-700 text-slate-500 bg-slate-900',
+  ACTIVE: 'border-emerald-300 text-emerald-700 bg-emerald-50',
+  VALIDATED: 'border-blue-300 text-blue-700 bg-blue-50',
+  DRAFT: 'border-amber-300 text-amber-800 bg-amber-50',
+  ARCHIVED: 'border-indigo-200 text-slate-600 bg-white',
 };
 
 export default function BaselineRegistryPanel({
@@ -647,12 +647,12 @@ export default function BaselineRegistryPanel({
   return (
     <div className="space-y-6">
       {/* Top Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-indigo-200 rounded-2xl p-4">
         <div>
-          <h2 className="text-sm font-bold text-slate-100 flex items-center gap-2">
+          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
             <span>🗂</span> Baseline Model Registry
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             ศูนย์รวมและติดตามเวอร์ชันแบบจำลอง (MLOps Model Registry & Baseline Store)
           </p>
         </div>
@@ -666,7 +666,7 @@ export default function BaselineRegistryPanel({
           {activeModel && (
             <button
               onClick={openNewVersionWizard}
-              className="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold rounded-xl text-xs transition flex items-center gap-1.5"
+              className="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-slate-900 font-semibold rounded-xl text-xs transition flex items-center gap-1.5"
             >
               <span>+</span> สร้าง Baseline เวอร์ชันใหม่ของโมเดลนี้
             </button>
@@ -675,20 +675,20 @@ export default function BaselineRegistryPanel({
       </div>
 
       {error && (
-        <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+        <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs">
           ❌ {error}
         </div>
       )}
 
       {loading ? (
-        <div className="py-16 text-center text-slate-400 text-xs animate-pulse">
+        <div className="py-16 text-center text-slate-600 text-xs animate-pulse">
           กำลังโหลดรายการแบบจำลองใน Registry...
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left: Model List */}
           <div className="lg:col-span-1 space-y-3">
-            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider px-1">
+            <h3 className="text-xs font-bold text-slate-600 uppercase tracking-wider px-1">
               แบบจำลองในระบบ ({models.length})
             </h3>
             <div className="space-y-2">
@@ -708,31 +708,31 @@ export default function BaselineRegistryPanel({
                     }}
                     className={`p-3.5 rounded-xl border cursor-pointer transition ${
                       isSelected
-                        ? 'border-indigo-500/60 bg-indigo-500/10 shadow-lg shadow-indigo-500/10'
-                        : 'border-slate-800 hover:border-slate-700 bg-slate-900/40'
+                        ? 'border-indigo-400 bg-indigo-50 shadow-lg shadow-indigo-500/10'
+                        : 'border-indigo-200 hover:border-indigo-300 bg-white'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2 mb-1">
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-xs font-bold text-slate-100">{m.modelId}</span>
+                          <span className="font-mono text-xs font-bold text-slate-900">{m.modelId}</span>
                           {isDef && (
-                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 border border-amber-300">
                               DEFAULT
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-slate-300 mt-0.5">{m.name}</p>
+                        <p className="text-[11px] text-slate-700 mt-0.5">{m.name}</p>
                       </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-slate-700 text-slate-400">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-indigo-200 text-slate-600">
                         {m.mode}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-[10px] text-slate-500 pt-2 border-t border-slate-800/60">
+                    <div className="flex items-center justify-between text-[10px] text-slate-600 pt-2 border-t border-indigo-100">
                       <span>{m.versions?.length ?? 0} เวอร์ชัน</span>
                       {activeVer && (
-                        <span className="text-emerald-400 font-mono">
+                        <span className="text-emerald-700 font-mono">
                           v{activeVer.version} · ACTIVE
                         </span>
                       )}
@@ -748,26 +748,26 @@ export default function BaselineRegistryPanel({
             {activeModel ? (
               <>
                 {/* Model Header Card */}
-                <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-3">
+                <div className="bg-white border border-indigo-200 rounded-2xl p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-base font-bold text-slate-100">{activeModel.name}</h3>
-                        <span className="text-xs font-mono px-2 py-0.5 rounded border border-indigo-500/40 text-indigo-300 bg-indigo-500/10">
+                        <h3 className="text-base font-bold text-slate-900">{activeModel.name}</h3>
+                        <span className="text-xs font-mono px-2 py-0.5 rounded border border-indigo-300 text-indigo-700 bg-indigo-50">
                           {activeModel.modelId}
                         </span>
-                        <span className="text-xs font-mono px-2 py-0.5 rounded border border-slate-700 text-slate-400">
+                        <span className="text-xs font-mono px-2 py-0.5 rounded border border-indigo-200 text-slate-600">
                           {activeModel.mode}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-400 mt-1">{activeModel.description || 'ไม่มีคำอธิบาย'}</p>
+                      <p className="text-xs text-slate-600 mt-1">{activeModel.description || 'ไม่มีคำอธิบาย'}</p>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => handleSetDefault(activeModel.modelId)}
                         disabled={isSettingDefault || activeModel.modelId === defaultModelId}
-                        className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition disabled:opacity-40"
+                        className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-slate-900 text-xs font-semibold rounded-xl transition disabled:opacity-40"
                       >
                         {activeModel.modelId === defaultModelId ? '⭐ เป็นค่าเริ่มต้นอยู่แล้ว' : '⭐ ตั้งเป็นค่าเริ่มต้น'}
                       </button>
@@ -775,7 +775,7 @@ export default function BaselineRegistryPanel({
                         <button
                           onClick={() => openDeleteModelModal(activeModel)}
                           title="ลบโมเดลทั้งหมดออกจาก Registry"
-                          className="px-3 py-1.5 hover:bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-semibold rounded-xl transition"
+                          className="px-3 py-1.5 hover:bg-rose-100 border border-rose-300 text-rose-800 text-xs font-semibold rounded-xl transition"
                         >
                           🗑️ ลบโมเดล
                         </button>
@@ -785,15 +785,15 @@ export default function BaselineRegistryPanel({
                 </div>
 
                 {/* Versions Table */}
-                <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-4">
-                  <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                <div className="bg-white border border-indigo-200 rounded-2xl p-5 space-y-4">
+                  <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                     เวอร์ชัน Baseline ({activeModel.versions?.length ?? 0})
                   </h4>
 
-                  <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-950/40">
+                  <div className="border border-indigo-200 rounded-xl overflow-hidden bg-indigo-50/50">
                     <table className="w-full text-xs">
                       <thead>
-                        <tr className="border-b border-slate-800 text-slate-400 bg-slate-900/60 text-left">
+                        <tr className="border-b border-indigo-200 text-slate-600 bg-white text-left">
                           <th className="py-2.5 px-3">เวอร์ชัน</th>
                           <th className="py-2.5 px-3">สถานะ</th>
                           <th className="py-2.5 px-3">Reference Dataset</th>
@@ -808,11 +808,11 @@ export default function BaselineRegistryPanel({
                             <tr
                               key={v.version}
                               onClick={() => setSelectedVersion(v)}
-                              className={`border-b border-slate-800/40 cursor-pointer transition ${
-                                isSelVer ? 'bg-indigo-500/10' : 'hover:bg-slate-800/20'
+                              className={`border-b border-indigo-100 cursor-pointer transition ${
+                                isSelVer ? 'bg-indigo-50' : 'hover:bg-indigo-50/50'
                               }`}
                             >
-                              <td className="py-2.5 px-3 font-mono font-bold text-slate-200">
+                              <td className="py-2.5 px-3 font-mono font-bold text-slate-900">
                                 v{v.version}
                               </td>
                               <td className="py-2.5 px-3">
@@ -820,15 +820,15 @@ export default function BaselineRegistryPanel({
                                   {v.status}
                                 </span>
                                 {v.status === 'VALIDATED' && v.statusHistory?.some(h => h.from === 'ARCHIVED' && h.to === 'VALIDATED') && (
-                                  <span className="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded border bg-amber-500/20 text-amber-300 border-amber-500/40">
+                                  <span className="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded border bg-amber-100 text-amber-800 border-amber-300">
                                     ⚠️ ค้างระหว่างเปิดใช้งาน
                                   </span>
                                 )}
                               </td>
-                              <td className="py-2.5 px-3 font-mono text-[11px] text-slate-400">
+                              <td className="py-2.5 px-3 font-mono text-[11px] text-slate-600">
                                 {v.referenceDatasetId}
                               </td>
-                              <td className="py-2.5 px-3 text-[11px] text-slate-500">
+                              <td className="py-2.5 px-3 text-[11px] text-slate-600">
                                 {formatAppDateTime(v.createdAt, { dateOnly: true })}
                               </td>
                               <td className="py-2.5 px-3 text-right">
@@ -837,7 +837,7 @@ export default function BaselineRegistryPanel({
                                   {v.status === 'DRAFT' && (
                                     <button
                                       onClick={() => handleTransition('validate', v)}
-                                      className="px-2 py-0.5 bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 rounded text-[10px] font-semibold transition"
+                                      className="px-2 py-0.5 bg-blue-100 hover:bg-blue-200 border border-blue-300 text-blue-800 rounded text-[10px] font-semibold transition"
                                     >
                                       Validate
                                     </button>
@@ -847,7 +847,7 @@ export default function BaselineRegistryPanel({
                                       onClick={() => handleReactivate(v)}
                                       disabled={isReactivating !== null}
                                       title="ลองเปิดใช้งานใหม่อีกครั้ง"
-                                      className="px-2 py-0.5 bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 rounded text-[10px] font-semibold transition flex items-center gap-1 disabled:opacity-50"
+                                      className="px-2 py-0.5 bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-800 rounded text-[10px] font-semibold transition flex items-center gap-1 disabled:opacity-50"
                                     >
                                       {isReactivating === v.version
                                         ? `⏳ กำลังเปิดใช้งานใหม่... (${reactivateElapsed}s)`
@@ -856,7 +856,7 @@ export default function BaselineRegistryPanel({
                                   ) : v.status === 'VALIDATED' ? (
                                     <button
                                       onClick={() => handleTransition('activate', v)}
-                                      className="px-2 py-0.5 bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 rounded text-[10px] font-semibold transition"
+                                      className="px-2 py-0.5 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-emerald-800 rounded text-[10px] font-semibold transition"
                                     >
                                       Activate
                                     </button>
@@ -866,7 +866,7 @@ export default function BaselineRegistryPanel({
                                       onClick={() => handleReactivate(v)}
                                       disabled={isReactivating !== null}
                                       title="ตรวจสอบและเรียกกลับมาเปิดใช้งาน (ACTIVE)"
-                                      className="px-2 py-0.5 bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 rounded text-[10px] font-semibold transition flex items-center gap-1 disabled:opacity-50"
+                                      className="px-2 py-0.5 bg-indigo-100 hover:bg-indigo-200 border border-indigo-300 text-indigo-700 rounded text-[10px] font-semibold transition flex items-center gap-1 disabled:opacity-50"
                                     >
                                       {isReactivating === v.version
                                         ? `⏳ กำลังตรวจสอบและเปิดใช้งาน... (${reactivateElapsed}s)`
@@ -876,7 +876,7 @@ export default function BaselineRegistryPanel({
                                   <button
                                     onClick={() => handleExportJson(v)}
                                     title="Export JSON"
-                                    className="px-2 py-0.5 hover:bg-slate-800 border border-slate-700 text-slate-300 rounded text-[10px] transition"
+                                    className="px-2 py-0.5 hover:bg-indigo-100 border border-indigo-200 text-slate-700 rounded text-[10px] transition"
                                   >
                                     JSON
                                   </button>
@@ -884,7 +884,7 @@ export default function BaselineRegistryPanel({
                                     <button
                                       onClick={() => handleExportScorecardCsv(v)}
                                       title="Export Scorecard CSV"
-                                      className="px-2 py-0.5 hover:bg-slate-800 border border-slate-700 text-slate-300 rounded text-[10px] transition"
+                                      className="px-2 py-0.5 hover:bg-indigo-100 border border-indigo-200 text-slate-700 rounded text-[10px] transition"
                                     >
                                       CSV
                                     </button>
@@ -893,7 +893,7 @@ export default function BaselineRegistryPanel({
                                     <button
                                       onClick={() => openEditModal(v)}
                                       title="แก้ไขชื่อและคำอธิบาย Baseline"
-                                      className="px-2 py-0.5 hover:bg-slate-800 border border-slate-700 text-slate-300 rounded text-[10px] transition"
+                                      className="px-2 py-0.5 hover:bg-indigo-100 border border-indigo-200 text-slate-700 rounded text-[10px] transition"
                                     >
                                       แก้ไข
                                     </button>
@@ -901,7 +901,7 @@ export default function BaselineRegistryPanel({
 
                                   {/* Danger Actions Divider */}
                                   {!v.builtIn && (
-                                    <span className="w-px h-3.5 bg-slate-800 mx-1" />
+                                    <span className="w-px h-3.5 bg-indigo-50 mx-1" />
                                   )}
 
                                   {/* Danger Actions: Archive & Delete (Separated & Styled as Danger) */}
@@ -909,7 +909,7 @@ export default function BaselineRegistryPanel({
                                     <button
                                       onClick={() => openArchiveModal(v)}
                                       title="เก็บถาวรเวอร์ชันนี้ (ต้องยืนยัน)"
-                                      className="px-2 py-0.5 border border-amber-500/40 text-amber-300 hover:bg-amber-500/10 rounded text-[10px] font-medium transition"
+                                      className="px-2 py-0.5 border border-amber-300 text-amber-800 hover:bg-amber-100 rounded text-[10px] font-medium transition"
                                     >
                                       📦 Archive
                                     </button>
@@ -918,7 +918,7 @@ export default function BaselineRegistryPanel({
                                     <button
                                       onClick={() => openDeleteModal(v)}
                                       title="ลบ Baseline"
-                                      className="px-2 py-0.5 border border-rose-500/40 text-rose-300 hover:bg-rose-500/20 rounded text-[10px] font-medium transition ml-1"
+                                      className="px-2 py-0.5 border border-rose-300 text-rose-800 hover:bg-rose-100 rounded text-[10px] font-medium transition ml-1"
                                     >
                                       🗑️ ลบ
                                     </button>
@@ -935,13 +935,13 @@ export default function BaselineRegistryPanel({
 
                 {/* Selected Version Detail: Status History Timeline & Columns */}
                 {selectedVersion && (
-                  <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-4">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                  <div className="bg-white border border-indigo-200 rounded-2xl p-5 space-y-4">
+                    <div className="flex items-center justify-between border-b border-indigo-200 pb-3">
                       <div>
-                        <h4 className="text-xs font-bold text-slate-200">
+                        <h4 className="text-xs font-bold text-slate-900">
                           รายละเอียดเวอร์ชัน v{selectedVersion.version} · {selectedVersion.name}
                         </h4>
-                        <p className="text-[11px] text-slate-500 mt-0.5">
+                        <p className="text-[11px] text-slate-600 mt-0.5">
                           สร้างโดย: {selectedVersion.createdBy} ({formatAppDateTime(selectedVersion.createdAt)})
                         </p>
                       </div>
@@ -952,25 +952,25 @@ export default function BaselineRegistryPanel({
 
                     {/* Columns & Features summary */}
                     <div className="grid grid-cols-2 gap-4 text-xs">
-                      <div className="space-y-1.5 p-3 rounded-xl bg-slate-950/40 border border-slate-800">
-                        <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider block mb-1">
+                      <div className="space-y-1.5 p-3 rounded-xl bg-indigo-50/50 border border-indigo-200">
+                        <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider block mb-1">
                           โครงสร้างคอลัมน์ (Columns)
                         </span>
                         <div className="space-y-1 text-[11px] font-mono">
-                          <p><span className="text-slate-500">ID:</span> <span className="text-slate-200">{selectedVersion.columns?.idColumn || '—'}</span></p>
-                          <p><span className="text-slate-500">Date:</span> <span className="text-slate-200">{selectedVersion.columns?.dateColumn || '—'}</span></p>
-                          <p><span className="text-slate-500">Label:</span> <span className="text-slate-200">{selectedVersion.columns?.labelColumn || '—'}</span></p>
-                          <p><span className="text-slate-500">Score:</span> <span className="text-slate-200">{selectedVersion.columns?.scoreColumn || '—'}</span></p>
+                          <p><span className="text-slate-600">ID:</span> <span className="text-slate-900">{selectedVersion.columns?.idColumn || '—'}</span></p>
+                          <p><span className="text-slate-600">Date:</span> <span className="text-slate-900">{selectedVersion.columns?.dateColumn || '—'}</span></p>
+                          <p><span className="text-slate-600">Label:</span> <span className="text-slate-900">{selectedVersion.columns?.labelColumn || '—'}</span></p>
+                          <p><span className="text-slate-600">Score:</span> <span className="text-slate-900">{selectedVersion.columns?.scoreColumn || '—'}</span></p>
                         </div>
                       </div>
 
-                      <div className="space-y-1.5 p-3 rounded-xl bg-slate-950/40 border border-slate-800">
-                        <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block mb-1">
+                      <div className="space-y-1.5 p-3 rounded-xl bg-indigo-50/50 border border-indigo-200">
+                        <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block mb-1">
                           ตัวแปร (Features: {Object.keys(selectedVersion.featureRegistry ?? {}).length})
                         </span>
                         <div className="flex flex-wrap gap-1">
                           {Object.keys(selectedVersion.featureRegistry ?? {}).map(f => (
-                            <span key={f} className="text-[10px] font-mono px-2 py-0.5 rounded border border-slate-800 text-slate-300 bg-slate-900">
+                            <span key={f} className="text-[10px] font-mono px-2 py-0.5 rounded border border-indigo-200 text-slate-700 bg-white">
                               {f}
                             </span>
                           ))}
@@ -980,18 +980,18 @@ export default function BaselineRegistryPanel({
 
                     {/* Model Card Section */}
                     {selectedVersion.modelCard && (
-                      <div className="space-y-2 p-3.5 rounded-xl bg-slate-950/40 border border-slate-800 text-xs">
-                        <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider block">
+                      <div className="space-y-2 p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-200 text-xs">
+                        <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider block">
                           📋 ข้อมูลโมเดล (Model Card)
                         </span>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-[11px]">
-                          <div><span className="text-slate-500">ผู้พัฒนา:</span> <span className="text-slate-200">{selectedVersion.modelCard.developer || '—'}</span></div>
-                          <div><span className="text-slate-500">ช่วงพัฒนา:</span> <span className="text-slate-200">{selectedVersion.modelCard.devPeriodStart || '—'} ถึง {selectedVersion.modelCard.devPeriodEnd || '—'}</span></div>
-                          <div><span className="text-slate-500">ขนาดตัวอย่าง:</span> <span className="text-slate-200">{selectedVersion.modelCard.sampleSize ? `${selectedVersion.modelCard.sampleSize.toLocaleString()} แถว` : '—'}</span></div>
-                          <div><span className="text-slate-500">Cutoff:</span> <span className="text-slate-200 font-mono">{selectedVersion.modelCard.cutoff ?? '—'}</span></div>
+                          <div><span className="text-slate-600">ผู้พัฒนา:</span> <span className="text-slate-900">{selectedVersion.modelCard.developer || '—'}</span></div>
+                          <div><span className="text-slate-600">ช่วงพัฒนา:</span> <span className="text-slate-900">{selectedVersion.modelCard.devPeriodStart || '—'} ถึง {selectedVersion.modelCard.devPeriodEnd || '—'}</span></div>
+                          <div><span className="text-slate-600">ขนาดตัวอย่าง:</span> <span className="text-slate-900">{selectedVersion.modelCard.sampleSize ? `${selectedVersion.modelCard.sampleSize.toLocaleString()} แถว` : '—'}</span></div>
+                          <div><span className="text-slate-600">Cutoff:</span> <span className="text-slate-900 font-mono">{selectedVersion.modelCard.cutoff ?? '—'}</span></div>
                         </div>
                         {selectedVersion.modelCard.notes && (
-                          <p className="text-[11px] text-slate-400 italic pt-1 border-t border-slate-900">
+                          <p className="text-[11px] text-slate-600 italic pt-1 border-t border-indigo-200">
                             หมายเหตุ: {selectedVersion.modelCard.notes}
                           </p>
                         )}
@@ -999,19 +999,19 @@ export default function BaselineRegistryPanel({
                     )}
 
                     {/* Model Structure Table */}
-                    <div className="space-y-2 p-3.5 rounded-xl bg-slate-950/40 border border-slate-800 text-xs">
+                    <div className="space-y-2 p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-200 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-sky-400 uppercase tracking-wider">
+                        <span className="text-[10px] font-bold text-sky-700 uppercase tracking-wider">
                           🧬 โครงสร้างตัวแปรในโมเดลและการแบ่ง Pool (Model Structure)
                         </span>
-                        <span className="text-[10px] text-slate-400">
+                        <span className="text-[10px] text-slate-600">
                           In-Model: {Object.values(selectedVersion.featureRegistry ?? {}).filter(f => f.usedInModel !== false).length} / ทั้งหมด {Object.keys(selectedVersion.featureRegistry ?? {}).length}
                         </span>
                       </div>
                       <div className="overflow-x-auto">
                         <table className="w-full text-left text-[11px]">
                           <thead>
-                            <tr className="border-b border-slate-800 text-slate-400 text-[10px] uppercase">
+                            <tr className="border-b border-indigo-200 text-slate-600 text-[10px] uppercase">
                               <th className="py-1.5 px-2">ตัวแปร</th>
                               <th className="py-1.5 px-2">ชนิด</th>
                               <th className="py-1.5 px-2">บทบาท</th>
@@ -1020,7 +1020,7 @@ export default function BaselineRegistryPanel({
                               <th className="py-1.5 px-2">คะแนน Pool (Points)</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-800/40">
+                          <tbody className="divide-y divide-indigo-100">
                             {Object.entries(selectedVersion.featureRegistry ?? {}).map(([key, def]) => {
                               const t = selectedVersion.thresholds?.csi_features?.[key];
                               const isCategorical = def.dataType === 'categorical';
@@ -1032,30 +1032,30 @@ export default function BaselineRegistryPanel({
                               const pointsStr = def.poolPoints && def.poolPoints.length > 0 ? def.poolPoints.join(', ') : '—';
 
                               return (
-                                <tr key={key} className="hover:bg-slate-900/40 transition">
-                                  <td className="py-1.5 px-2 font-mono text-slate-200">
+                                <tr key={key} className="hover:bg-indigo-50/70 transition">
+                                  <td className="py-1.5 px-2 font-mono text-slate-900">
                                     {def.displayName || key}
                                     {def.displayName && def.displayName !== key && (
-                                      <span className="text-slate-500 text-[10px] block font-sans">{key}</span>
+                                      <span className="text-slate-600 text-[10px] block font-sans">{key}</span>
                                     )}
                                   </td>
                                   <td className="py-1.5 px-2">
-                                    <span className={`text-[10px] px-1.5 py-0.2 rounded border ${isCategorical ? 'bg-amber-950/40 text-amber-300 border-amber-800/40' : 'bg-blue-950/40 text-blue-300 border-blue-800/40'}`}>
+                                    <span className={`text-[10px] px-1.5 py-0.2 rounded border ${isCategorical ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-blue-100 text-blue-800 border-blue-300'}`}>
                                       {def.dataType}
                                     </span>
                                   </td>
                                   <td className="py-1.5 px-2">
-                                    <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold border ${isInModel ? 'bg-indigo-950/60 text-indigo-300 border-indigo-700/60' : 'bg-slate-800 text-slate-400 border-slate-700'}`}>
+                                    <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold border ${isInModel ? 'bg-indigo-100 text-indigo-700 border-indigo-300' : 'bg-indigo-50 text-slate-600 border-indigo-200'}`}>
                                       {isInModel ? 'In-Model' : 'Out-of-Model'}
                                     </span>
                                   </td>
-                                  <td className="py-1.5 px-2 text-slate-300 text-[10px]">
+                                  <td className="py-1.5 px-2 text-slate-700 text-[10px]">
                                     {binSource}
                                   </td>
-                                  <td className="py-1.5 px-2 font-mono text-slate-300">
+                                  <td className="py-1.5 px-2 font-mono text-slate-700">
                                     {poolCount}
                                   </td>
-                                  <td className="py-1.5 px-2 font-mono text-slate-400 max-w-[200px] truncate" title={pointsStr}>
+                                  <td className="py-1.5 px-2 font-mono text-slate-600 max-w-[200px] truncate" title={pointsStr}>
                                     {pointsStr}
                                   </td>
                                 </tr>
@@ -1068,22 +1068,22 @@ export default function BaselineRegistryPanel({
 
                     {/* Development Statistics & Performance Comparison */}
                     {(selectedVersion.developmentStats?.reported || selectedVersion.validationReport?.computed?.performance || selectedVersion.validationReport?.computed?.modelTableComparison) && (
-                      <div className="space-y-2 p-3.5 rounded-xl bg-slate-950/40 border border-slate-800 text-xs">
-                        <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">
+                      <div className="space-y-2 p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-200 text-xs">
+                        <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wider block">
                           📊 สถิติช่วงพัฒนาและผลการตรวจสอบ (Development & Validation Statistics)
                         </span>
 
                         {/* Model Table Consistency if attached */}
                         {selectedVersion.validationReport?.computed?.modelTableComparison && (
-                          <div className="p-2.5 rounded bg-slate-900/60 border border-slate-800 text-[11px] flex items-center justify-between">
-                            <span className="text-slate-300 font-medium">ความสอดคล้องกับตารางโมเดล (Model Table Consistency):</span>
+                          <div className="p-2.5 rounded bg-white border border-indigo-200 text-[11px] flex items-center justify-between">
+                            <span className="text-slate-700 font-medium">ความสอดคล้องกับตารางโมเดล (Model Table Consistency):</span>
                             <div className="flex items-center gap-3">
-                              <span className="text-slate-400">เทียบ {selectedVersion.validationReport.computed.modelTableComparison.comparedRows.toLocaleString()} แถว</span>
-                              <span className="font-mono text-amber-400">ต่างสูงสุด {selectedVersion.validationReport.computed.modelTableComparison.maxAbsDiff} pt</span>
+                              <span className="text-slate-600">เทียบ {selectedVersion.validationReport.computed.modelTableComparison.comparedRows.toLocaleString()} แถว</span>
+                              <span className="font-mono text-amber-800">ต่างสูงสุด {selectedVersion.validationReport.computed.modelTableComparison.maxAbsDiff} pt</span>
                               <span className={`font-mono px-2 py-0.5 rounded font-bold border ${
                                 selectedVersion.validationReport.computed.modelTableComparison.matchWithinHalfPointPct >= 95
-                                  ? 'bg-emerald-950/60 text-emerald-400 border-emerald-800/60'
-                                  : 'bg-amber-950/60 text-amber-400 border-amber-800/60'
+                                  ? 'bg-emerald-100 text-emerald-700 border-emerald-300'
+                                  : 'bg-amber-100 text-amber-800 border-amber-300'
                               }`}>
                                 ตรงกัน {selectedVersion.validationReport.computed.modelTableComparison.matchWithinHalfPointPct}%
                               </span>
@@ -1095,7 +1095,7 @@ export default function BaselineRegistryPanel({
                         <div className="overflow-x-auto">
                           <table className="w-full text-left text-[11px]">
                             <thead>
-                              <tr className="border-b border-slate-800 text-slate-400 text-[10px] uppercase">
+                              <tr className="border-b border-indigo-200 text-slate-600 text-[10px] uppercase">
                                 <th className="py-1 px-2">ชุดข้อมูล (Split / Dataset)</th>
                                 <th className="py-1 px-2">AUC</th>
                                 <th className="py-1 px-2">KS</th>
@@ -1104,10 +1104,10 @@ export default function BaselineRegistryPanel({
                                 <th className="py-1 px-2">จำนวนแถว (n)</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-800/40 font-mono text-slate-300">
+                            <tbody className="divide-y divide-indigo-100 font-mono text-slate-700">
                               {selectedVersion.developmentStats?.reported?.train && (
                                 <tr>
-                                  <td className="py-1 px-2 font-sans text-slate-400">Train (รายงานช่วงพัฒนา)</td>
+                                  <td className="py-1 px-2 font-sans text-slate-600">Train (รายงานช่วงพัฒนา)</td>
                                   <td className="py-1 px-2">{selectedVersion.developmentStats.reported.train.auc?.toFixed(4) ?? '—'}</td>
                                   <td className="py-1 px-2">{selectedVersion.developmentStats.reported.train.ks?.toFixed(4) ?? '—'}</td>
                                   <td className="py-1 px-2">{selectedVersion.developmentStats.reported.train.gini?.toFixed(4) ?? '—'}</td>
@@ -1117,7 +1117,7 @@ export default function BaselineRegistryPanel({
                               )}
                               {selectedVersion.developmentStats?.reported?.test && (
                                 <tr>
-                                  <td className="py-1 px-2 font-sans text-slate-400">Test (รายงานช่วงพัฒนา)</td>
+                                  <td className="py-1 px-2 font-sans text-slate-600">Test (รายงานช่วงพัฒนา)</td>
                                   <td className="py-1 px-2">{selectedVersion.developmentStats.reported.test.auc?.toFixed(4) ?? '—'}</td>
                                   <td className="py-1 px-2">{selectedVersion.developmentStats.reported.test.ks?.toFixed(4) ?? '—'}</td>
                                   <td className="py-1 px-2">{selectedVersion.developmentStats.reported.test.gini?.toFixed(4) ?? '—'}</td>
@@ -1126,11 +1126,11 @@ export default function BaselineRegistryPanel({
                                 </tr>
                               )}
                               {selectedVersion.validationReport?.computed?.performance && (
-                                <tr className="bg-indigo-950/20">
-                                  <td className="py-1 px-2 font-sans font-bold text-indigo-300">Reference Dataset (คำนวณจริง)</td>
-                                  <td className="py-1 px-2 font-bold text-emerald-400">{selectedVersion.validationReport.computed.performance.auc.toFixed(4)}</td>
-                                  <td className="py-1 px-2 font-bold text-emerald-400">{selectedVersion.validationReport.computed.performance.ks.toFixed(4)}</td>
-                                  <td className="py-1 px-2 font-bold text-emerald-400">{selectedVersion.validationReport.computed.performance.gini.toFixed(4)}</td>
+                                <tr className="bg-indigo-50">
+                                  <td className="py-1 px-2 font-sans font-bold text-indigo-700">Reference Dataset (คำนวณจริง)</td>
+                                  <td className="py-1 px-2 font-bold text-emerald-700">{selectedVersion.validationReport.computed.performance.auc.toFixed(4)}</td>
+                                  <td className="py-1 px-2 font-bold text-emerald-700">{selectedVersion.validationReport.computed.performance.ks.toFixed(4)}</td>
+                                  <td className="py-1 px-2 font-bold text-emerald-700">{selectedVersion.validationReport.computed.performance.gini.toFixed(4)}</td>
                                   <td className="py-1 px-2">{selectedVersion.validationReport.computed.badRate ? `${(selectedVersion.validationReport.computed.badRate * 100).toFixed(2)}%` : '—'}</td>
                                   <td className="py-1 px-2">{selectedVersion.validationReport.computed.rowCount.toLocaleString()}</td>
                                 </tr>
@@ -1143,24 +1143,24 @@ export default function BaselineRegistryPanel({
 
                     {/* Status History Timeline */}
                     <div className="space-y-2 pt-2">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                      <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">
                         🕒 เส้นเวลาประวัติสถานะ (Status History Timeline)
                       </span>
-                      <div className="space-y-2 border-l-2 border-slate-800 pl-3 ml-1">
+                      <div className="space-y-2 border-l-2 border-indigo-200 pl-3 ml-1">
                         {(selectedVersion.statusHistory ?? []).map((sh, idx) => (
                           <div key={idx} className="text-[11px] space-y-0.5">
                             <div className="flex items-center gap-2">
-                              <span className="font-bold text-slate-300">
+                              <span className="font-bold text-slate-700">
                                 {sh.from ? `${sh.from} → ${sh.to}` : sh.to}
                               </span>
-                              <span className="text-slate-500 font-mono text-[10px]">
+                              <span className="text-slate-600 font-mono text-[10px]">
                                 {formatAppDateTime(sh.at)}
                               </span>
-                              <span className="text-slate-400 text-[10px] px-1.5 py-0.2 rounded bg-slate-800">
+                              <span className="text-slate-600 text-[10px] px-1.5 py-0.2 rounded bg-indigo-50">
                                 by {sh.by}
                               </span>
                             </div>
-                            {sh.note && <p className="text-slate-400 italic text-[10px]">{sh.note}</p>}
+                            {sh.note && <p className="text-slate-600 italic text-[10px]">{sh.note}</p>}
                           </div>
                         ))}
                       </div>
@@ -1173,40 +1173,40 @@ export default function BaselineRegistryPanel({
                       const overheadMs = clientMs !== null ? Math.max(0, clientMs - timings.totalMs) : null;
 
                       return (
-                        <details className="group rounded-xl bg-slate-950/40 border border-slate-800 text-xs p-3">
-                          <summary className="font-bold text-slate-300 cursor-pointer flex items-center justify-between text-[11px] select-none">
+                        <details className="group rounded-xl bg-indigo-50/50 border border-indigo-200 text-xs p-3">
+                          <summary className="font-bold text-slate-700 cursor-pointer flex items-center justify-between text-[11px] select-none">
                             <span className="flex items-center gap-1.5 flex-wrap">
                               ⏱️ สถิติเวลาประมวลผล (Performance Timings)
-                              <span className="font-mono text-[10px] text-cyan-400 font-normal">
+                              <span className="font-mono text-[10px] text-cyan-700 font-normal">
                                 (เซิร์ฟเวอร์: {timings.totalMs} ms{clientMs !== null ? ` · เบราว์เซอร์: ${clientMs} ms · นอกฟังก์ชัน: ${overheadMs} ms` : ''})
                               </span>
                             </span>
-                            <span className="text-[10px] text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+                            <span className="text-[10px] text-slate-600 group-open:rotate-180 transition-transform">▼</span>
                           </summary>
-                          <div className="mt-2.5 pt-2 border-t border-slate-800/60 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
-                            <div className="p-2 rounded bg-slate-900/60 border border-slate-800">
-                              <span className="text-[10px] text-slate-500 block font-sans">อ่าน Blob</span>
-                              <span className="text-slate-200">{timings.blobReadMs} ms</span>
-                              <span className="text-[9px] text-slate-500 block font-sans">({timings.blobReadCount} ครั้ง)</span>
+                          <div className="mt-2.5 pt-2 border-t border-indigo-100 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
+                            <div className="p-2 rounded bg-white border border-indigo-200">
+                              <span className="text-[10px] text-slate-600 block font-sans">อ่าน Blob</span>
+                              <span className="text-slate-900">{timings.blobReadMs} ms</span>
+                              <span className="text-[9px] text-slate-600 block font-sans">({timings.blobReadCount} ครั้ง)</span>
                             </div>
-                            <div className="p-2 rounded bg-slate-900/60 border border-slate-800">
-                              <span className="text-[10px] text-slate-500 block font-sans">ตรวจ Baseline</span>
-                              <span className="text-slate-200">{timings.validateMs} ms</span>
+                            <div className="p-2 rounded bg-white border border-indigo-200">
+                              <span className="text-[10px] text-slate-600 block font-sans">ตรวจ Baseline</span>
+                              <span className="text-slate-900">{timings.validateMs} ms</span>
                             </div>
-                            <div className="p-2 rounded bg-slate-900/60 border border-slate-800">
-                              <span className="text-[10px] text-slate-500 block font-sans">Calibrate เกณฑ์</span>
-                              <span className="text-slate-200">{timings.calibrateMs} ms</span>
+                            <div className="p-2 rounded bg-white border border-indigo-200">
+                              <span className="text-[10px] text-slate-600 block font-sans">Calibrate เกณฑ์</span>
+                              <span className="text-slate-900">{timings.calibrateMs} ms</span>
                             </div>
-                            <div className="p-2 rounded bg-slate-900/60 border border-slate-800">
-                              <span className="text-[10px] text-slate-500 block font-sans">บันทึก Store</span>
-                              <span className="text-slate-200">{timings.storeWriteMs} ms</span>
-                              <span className="text-[9px] text-slate-500 block font-sans">(อ่าน {timings.storeReadCount} ครั้ง)</span>
+                            <div className="p-2 rounded bg-white border border-indigo-200">
+                              <span className="text-[10px] text-slate-600 block font-sans">บันทึก Store</span>
+                              <span className="text-slate-900">{timings.storeWriteMs} ms</span>
+                              <span className="text-[9px] text-slate-600 block font-sans">(อ่าน {timings.storeReadCount} ครั้ง)</span>
                             </div>
                           </div>
                           {clientMs !== null && (
-                            <div className="mt-2 pt-1.5 border-t border-slate-800/40 text-[10px] text-slate-400 flex items-center justify-between">
-                              <span>เวลาฝั่งเบราว์เซอร์ (Client Elapsed): <strong className="text-slate-200 font-mono">{clientMs} ms</strong></span>
-                              <span>เวลานอกเซิร์ฟเวอร์ (Network / Cold Start): <strong className="text-amber-400 font-mono">{overheadMs} ms</strong></span>
+                            <div className="mt-2 pt-1.5 border-t border-indigo-100 text-[10px] text-slate-600 flex items-center justify-between">
+                              <span>เวลาฝั่งเบราว์เซอร์ (Client Elapsed): <strong className="text-slate-900 font-mono">{clientMs} ms</strong></span>
+                              <span>เวลานอกเซิร์ฟเวอร์ (Network / Cold Start): <strong className="text-amber-800 font-mono">{overheadMs} ms</strong></span>
                             </div>
                           )}
                         </details>
@@ -1216,7 +1216,7 @@ export default function BaselineRegistryPanel({
                 )}
               </>
             ) : (
-              <div className="p-12 text-center text-slate-500 text-xs bg-slate-900/40 border border-slate-800 rounded-2xl">
+              <div className="p-12 text-center text-slate-600 text-xs bg-white border border-indigo-200 rounded-2xl">
                 เลือกแบบจำลองจากฝั่งซ้ายเพื่อดูรายละเอียด
               </div>
             )}
@@ -1244,62 +1244,62 @@ export default function BaselineRegistryPanel({
           deleteModal.confirmInput.trim() === v.version;
 
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col space-y-4 p-6">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
+            <div className="bg-white border border-indigo-200 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col space-y-4 p-6">
               {/* Header */}
-              <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+              <div className="flex items-start justify-between gap-3 border-b border-indigo-200 pb-3">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">🗑️</span>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-100">
+                    <h3 className="text-sm font-bold text-slate-900">
                       ยืนยันการลบ Baseline: v{v.version}
                     </h3>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
-                      โมเดล: <span className="font-mono text-indigo-300">{v.modelId}</span> · {v.name}
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      โมเดล: <span className="font-mono text-indigo-700">{v.modelId}</span> · {v.name}
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={closeDeleteModal}
                   disabled={deleteModal.isProcessing}
-                  className="text-slate-400 hover:text-slate-200 text-lg leading-none"
+                  className="text-slate-600 hover:text-slate-900 text-lg leading-none"
                 >
                   ✕
                 </button>
               </div>
 
               {deleteModal.errorMessage && (
-                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs">
                   ❌ {deleteModal.errorMessage}
                 </div>
               )}
 
               {deleteModal.loading ? (
-                <div className="py-8 text-center text-slate-400 text-xs animate-pulse">
+                <div className="py-8 text-center text-slate-600 text-xs animate-pulse">
                   กำลังตรวจสอบประวัติและผลกระทบของ Baseline...
                 </div>
               ) : isActive ? (
                 /* Rule: ACTIVE cannot be deleted directly */
                 <div className="space-y-4">
-                  <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs space-y-2">
-                    <p className="font-bold text-amber-300 flex items-center gap-1.5">
+                  <div className="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs space-y-2">
+                    <p className="font-bold text-amber-800 flex items-center gap-1.5">
                       <span>⚠️</span> ไม่สามารถลบเวอร์ชันที่เป็น ACTIVE ได้โดยตรง
                     </p>
-                    <p className="text-[11px] text-amber-200/90 leading-relaxed">
+                    <p className="text-[11px] text-amber-900 leading-relaxed">
                       ตามนโยบาย MLOps Governance: เวอร์ชันที่มีสถานะ ACTIVE กำลังเปิดใช้งานสำหรับติดตามผล (Monitoring) อยู่ในระบบ เพื่อป้องกันระบบขัดข้อง กรุณาเปลี่ยนสถานะเป็น ARCHIVED ก่อน หรือเปิดใช้งานเวอร์ชันอื่นแทนจึงจะสามารถลบได้
                     </p>
                     {(activeModel?.versions || []).filter(item => item.status === 'ACTIVE').length <= 1 && (
-                      <p className="text-[11px] text-rose-300 font-semibold pt-1 border-t border-amber-500/20">
+                      <p className="text-[11px] text-rose-800 font-semibold pt-1 border-t border-amber-200">
                         ⚠️ คำเตือนสำคัญ: นี่คือเวอร์ชัน ACTIVE เพียงตัวเดียวของโมเดลนี้ — หากเก็บถาวร (Archive) Monitoring ของโมเดลนี้จะใช้ไม่ได้จนกว่าจะเปิดใช้งานเวอร์ชันใหม่
                       </p>
                     )}
                   </div>
 
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-indigo-200">
                     <button
                       onClick={closeDeleteModal}
                       disabled={deleteModal.isProcessing}
-                      className="px-4 py-2 border border-slate-700 hover:bg-slate-800 text-slate-300 rounded-xl text-xs transition"
+                      className="px-4 py-2 border border-indigo-200 hover:bg-indigo-100 text-slate-700 rounded-xl text-xs transition"
                     >
                       ปิด
                     </button>
@@ -1317,11 +1317,11 @@ export default function BaselineRegistryPanel({
                 <div className="space-y-4">
                   {impact && impact.totalImpactCount > 0 ? (
                     <div className="space-y-3">
-                      <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-200 text-xs space-y-2">
-                        <p className="font-bold text-rose-300 flex items-center gap-1.5">
+                      <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs space-y-2">
+                        <p className="font-bold text-rose-800 flex items-center gap-1.5">
                           <span>⚠️</span> ตรวจพบประวัติที่ผูกกับ Baseline เวอร์ชันนี้ ({impact.totalImpactCount} รายการ)
                         </p>
-                        <ul className="list-disc list-inside text-[11px] text-rose-200/90 space-y-1">
+                        <ul className="list-disc list-inside text-[11px] text-rose-900 space-y-1">
                           <li>ประวัติการรัน Monitoring: {impact.monitoringRunsCount} รายการ</li>
                           <li>ประวัติการทดลอง Sandbox: {impact.sandboxRunsCount} รายการ</li>
                           <li>รายการ Trigger Alert & Event: {impact.eventsCount} รายการ (มีบันทึกตรวจทาน {impact.reviewsCount} รายการ)</li>
@@ -1331,18 +1331,18 @@ export default function BaselineRegistryPanel({
                         </ul>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-2">
-                        <p className="font-semibold text-slate-300 text-[11px]">ทางเลือกการจัดการ:</p>
+                      <div className="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs space-y-2">
+                        <p className="font-semibold text-slate-700 text-[11px]">ทางเลือกการจัดการ:</p>
                         <div className="grid grid-cols-2 gap-2 text-[11px]">
-                          <div className="p-2.5 rounded-lg border border-slate-700 bg-slate-900/60 space-y-1">
-                            <p className="font-bold text-slate-200">1. เก็บถาวร (Archive)</p>
-                            <p className="text-[10px] text-slate-400">
+                          <div className="p-2.5 rounded-lg border border-indigo-200 bg-white space-y-1">
+                            <p className="font-bold text-slate-900">1. เก็บถาวร (Archive)</p>
+                            <p className="text-[10px] text-slate-600">
                               หยุดการใช้งาน แต่ยังคงเก็บประวัติและ audit trail ไว้ตรวจสอบย้อนหลังได้
                             </p>
                           </div>
-                          <div className="p-2.5 rounded-lg border border-rose-500/30 bg-rose-500/5 space-y-1">
-                            <p className="font-bold text-rose-300">2. ลบถาวร (Delete)</p>
-                            <p className="text-[10px] text-slate-400">
+                          <div className="p-2.5 rounded-lg border border-rose-300 bg-rose-50/70 space-y-1">
+                            <p className="font-bold text-rose-800">2. ลบถาวร (Delete)</p>
+                            <p className="text-[10px] text-slate-600">
                               ลบทั้งข้อมูลใน KV และไฟล์ Reference ใน Blob ออกโดยสมบูรณ์
                             </p>
                           </div>
@@ -1350,8 +1350,8 @@ export default function BaselineRegistryPanel({
                       </div>
                     </div>
                   ) : (
-                    <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-xs space-y-1.5">
-                      <p className="text-[11px] text-slate-300">
+                    <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-slate-700 text-xs space-y-1.5">
+                      <p className="text-[11px] text-slate-700">
                         ไม่พบประวัติการรันที่ผูกอยู่ ระบบจะลบเวอร์ชันนี้และไฟล์ Reference ใน Blob Storage (หากไม่ได้ถูกใช้งานโดยเวอร์ชันอื่น)
                       </p>
                     </div>
@@ -1359,8 +1359,8 @@ export default function BaselineRegistryPanel({
 
                   {/* Confirmation text input */}
                   <div className="space-y-1.5 pt-1">
-                    <label className="text-xs text-slate-300 font-semibold block">
-                      พิมพ์ชื่อ Baseline <span className="font-mono text-amber-300 font-bold select-all">"{expectedConfirm}"</span> เพื่อยืนยันการลบ:
+                    <label className="text-xs text-slate-700 font-semibold block">
+                      พิมพ์ชื่อ Baseline <span className="font-mono text-amber-800 font-bold select-all">"{expectedConfirm}"</span> เพื่อยืนยันการลบ:
                     </label>
                     <input
                       type="text"
@@ -1368,28 +1368,28 @@ export default function BaselineRegistryPanel({
                       onChange={e => setDeleteModal(prev => ({ ...prev, confirmInput: e.target.value }))}
                       placeholder={`พิมพ์ "${expectedConfirm}"`}
                       disabled={deleteModal.isProcessing}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-200 outline-none focus:border-rose-500"
+                      className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-900 outline-none focus:border-rose-500"
                     />
                   </div>
 
                   {activeModel && activeModel.versions?.length === 1 && !isBuiltInModel(activeModel.modelId) && (
-                    <label className="flex items-center gap-2 text-xs text-amber-300 bg-amber-500/10 p-2.5 rounded-xl border border-amber-500/20 cursor-pointer">
+                    <label className="flex items-center gap-2 text-xs text-amber-800 bg-amber-50 p-2.5 rounded-xl border border-amber-200 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={deleteModelIfEmpty}
                         onChange={e => setDeleteModelIfEmpty(e.target.checked)}
-                        className="rounded bg-slate-900 border-slate-700 text-indigo-600 focus:ring-0"
+                        className="rounded bg-white border-indigo-200 text-indigo-600 focus:ring-0"
                       />
                       <span>ลบโมเดล <strong>{activeModel.name} ({activeModel.modelId})</strong> ออกด้วยเนื่องจากเป็นเวอร์ชันสุดท้าย</span>
                     </label>
                   )}
 
                   {/* Modal Action buttons */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-indigo-200">
                     <button
                       onClick={closeDeleteModal}
                       disabled={deleteModal.isProcessing}
-                      className="px-4 py-2 border border-slate-700 hover:bg-slate-800 text-slate-300 rounded-xl text-xs transition"
+                      className="px-4 py-2 border border-indigo-200 hover:bg-indigo-100 text-slate-700 rounded-xl text-xs transition"
                     >
                       ยกเลิก
                     </button>
@@ -1398,7 +1398,7 @@ export default function BaselineRegistryPanel({
                         <button
                           onClick={() => handleDeleteSubmit('archive')}
                           disabled={deleteModal.isProcessing}
-                          className="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 rounded-xl text-xs font-semibold transition"
+                          className="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-slate-900 rounded-xl text-xs font-semibold transition"
                         >
                           📦 เก็บถาวร (Archive)
                         </button>
@@ -1421,14 +1421,14 @@ export default function BaselineRegistryPanel({
 
       {/* ── Archive Baseline Modal ── */}
       {archiveModal.isOpen && archiveModal.version && activeModel && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+          <div className="bg-white border border-indigo-200 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-indigo-200">
               <div className="flex items-center gap-2">
                 <span className="text-xl">📦</span>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-100">ยืนยันการเก็บถาวร (Archive Baseline)</h3>
-                  <p className="text-[11px] text-slate-400 font-mono">
+                  <h3 className="text-sm font-bold text-slate-900">ยืนยันการเก็บถาวร (Archive Baseline)</h3>
+                  <p className="text-[11px] text-slate-600 font-mono">
                     {activeModel.name} ({activeModel.modelId}) · v{archiveModal.version.version}
                   </p>
                 </div>
@@ -1436,29 +1436,29 @@ export default function BaselineRegistryPanel({
               <button
                 onClick={closeArchiveModal}
                 disabled={archiveModal.isProcessing}
-                className="text-slate-400 hover:text-slate-200 text-lg leading-none"
+                className="text-slate-600 hover:text-slate-900 text-lg leading-none"
               >
                 ✕
               </button>
             </div>
 
             {archiveModal.errorMessage && (
-              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs">
                 ❌ {archiveModal.errorMessage}
               </div>
             )}
 
             <div className="space-y-3">
-              <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 text-xs space-y-1">
-                <div className="flex justify-between text-slate-400">
+              <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 text-xs space-y-1">
+                <div className="flex justify-between text-slate-600">
                   <span>โมเดล:</span>
-                  <span className="text-slate-200 font-medium">{activeModel.name} ({activeModel.modelId})</span>
+                  <span className="text-slate-900 font-medium">{activeModel.name} ({activeModel.modelId})</span>
                 </div>
-                <div className="flex justify-between text-slate-400">
+                <div className="flex justify-between text-slate-600">
                   <span>เวอร์ชัน:</span>
-                  <span className="text-slate-200 font-mono">v{archiveModal.version.version}</span>
+                  <span className="text-slate-900 font-mono">v{archiveModal.version.version}</span>
                 </div>
-                <div className="flex justify-between text-slate-400">
+                <div className="flex justify-between text-slate-600">
                   <span>สถานะปัจจุบัน:</span>
                   <span className={`px-2 py-0.5 rounded text-[10px] font-mono border ${STATUS_STYLE[archiveModal.version.status] || ''}`}>
                     {archiveModal.version.status}
@@ -1467,42 +1467,42 @@ export default function BaselineRegistryPanel({
               </div>
 
               {archiveModal.isOnlyActive ? (
-                <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/40 text-amber-200 text-xs space-y-3">
-                  <p className="font-bold text-amber-300 flex items-center gap-1.5 text-sm">
+                <div className="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs space-y-3">
+                  <p className="font-bold text-amber-800 flex items-center gap-1.5 text-sm">
                     <span>⚠️</span> คำเตือนสำคัญ: กำลังเก็บถาวรเวอร์ชัน ACTIVE เพียงตัวเดียว!
                   </p>
-                  <p className="text-xs text-amber-200 font-semibold leading-relaxed">
+                  <p className="text-xs text-amber-900 font-semibold leading-relaxed">
                     Monitoring ของโมเดลนี้จะใช้ไม่ได้จนกว่าจะเปิดใช้งานเวอร์ชันใหม่
                   </p>
-                  <p className="text-[11px] text-amber-200/80 leading-relaxed">
+                  <p className="text-[11px] text-amber-800 leading-relaxed">
                     เมื่อเก็บถาวรแล้ว โมเดลนี้จะไม่มีเวอร์ชันที่เปิดใช้งาน (ACTIVE) เหลืออยู่ การอัปโหลดข้อมูลติดตามผลจะหยุดทำงานทันทีจนกว่าคุณจะเปิดใช้งานเวอร์ชันอื่นหรือกดเรียกกลับมาใช้งาน (Re-activate)
                   </p>
-                  <label className="flex items-start gap-2 pt-2 border-t border-amber-500/30 cursor-pointer">
+                  <label className="flex items-start gap-2 pt-2 border-t border-amber-300 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={archiveModal.confirmCheck}
                       onChange={e => setArchiveModal(prev => ({ ...prev, confirmCheck: e.target.checked }))}
-                      className="mt-0.5 rounded bg-slate-900 border-amber-500/60 text-amber-500 focus:ring-0"
+                      className="mt-0.5 rounded bg-white border-amber-400 text-amber-700 focus:ring-0"
                     />
-                    <span className="text-xs text-amber-200 font-medium">
+                    <span className="text-xs text-amber-900 font-medium">
                       ฉันเข้าใจผลกระทบ และยืนยันที่จะเก็บถาวรเวอร์ชันนี้
                     </span>
                   </label>
                 </div>
               ) : (
-                <div className="p-3.5 rounded-xl bg-slate-800/40 border border-slate-700/60 text-xs text-slate-300 space-y-1">
-                  <p className="font-medium text-slate-200">ℹ️ ผลของการเก็บถาวร (Archive):</p>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-slate-700 space-y-1">
+                  <p className="font-medium text-slate-900">ℹ️ ผลของการเก็บถาวร (Archive):</p>
+                  <p className="text-[11px] text-slate-600 leading-relaxed">
                     เวอร์ชันนี้จะถูกเปลี่ยนสถานะเป็น ARCHIVED และจะไม่ถูกนำมาใช้คำนวณในการติดตามผล แต่ข้อมูลประวัติยังคงถูกเก็บรักษาไว้ครบถ้วน และสามารถกด "เรียกกลับมาใช้งาน (Re-activate)" ได้ทุกเมื่อ
                   </p>
                 </div>
               )}
 
-              <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-800">
+              <div className="flex items-center justify-between gap-2 pt-3 border-t border-indigo-200">
                 <button
                   onClick={closeArchiveModal}
                   disabled={archiveModal.isProcessing}
-                  className="px-4 py-2 border border-slate-700 hover:bg-slate-800 text-slate-300 rounded-xl text-xs transition"
+                  className="px-4 py-2 border border-indigo-200 hover:bg-indigo-100 text-slate-700 rounded-xl text-xs transition"
                 >
                   ยกเลิก
                 </button>
@@ -1525,45 +1525,45 @@ export default function BaselineRegistryPanel({
         const isActive = v.status === 'ACTIVE';
 
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-xl shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
+            <div className="bg-white border border-indigo-200 rounded-2xl w-full max-w-xl shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-start justify-between gap-3 border-b border-indigo-200 pb-3">
                 <div>
-                  <h3 className="text-sm font-bold text-slate-100">
+                  <h3 className="text-sm font-bold text-slate-900">
                     แก้ไขข้อมูล Baseline v{v.version}
                   </h3>
-                  <p className="text-[11px] text-slate-400 mt-0.5">
-                    โมเดล: <span className="font-mono text-indigo-300">{v.modelId}</span> · สถานะปัจจุบัน: <span className="font-bold text-indigo-400">{v.status}</span>
+                  <p className="text-[11px] text-slate-600 mt-0.5">
+                    โมเดล: <span className="font-mono text-indigo-700">{v.modelId}</span> · สถานะปัจจุบัน: <span className="font-bold text-indigo-600">{v.status}</span>
                   </p>
                 </div>
                 <button
                   onClick={closeEditModal}
                   disabled={editModal.isProcessing}
-                  className="text-slate-400 hover:text-slate-200 text-lg leading-none"
+                  className="text-slate-600 hover:text-slate-900 text-lg leading-none"
                 >
                   ✕
                 </button>
               </div>
 
               {editModal.errorMessage && (
-                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs">
                   ❌ {editModal.errorMessage}
                 </div>
               )}
 
               {isActive ? (
-                <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs">
+                <div className="p-3 rounded-xl bg-sky-50 border border-sky-300 text-sky-800 text-xs">
                   🔒 <strong>เวอร์ชันนี้มีสถานะ ACTIVE:</strong> แก้ไขได้เฉพาะชื่อและคำอธิบายเท่านั้น เพื่อรักษาความสมบูรณ์ของประวัติการติดตาม หากต้องการปรับบทบาทคอลัมน์หรือทิศทางคะแนน กรุณาใช้ปุ่ม <strong>"สร้างเวอร์ชันใหม่"</strong>
                 </div>
               ) : (
-                <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs">
+                <div className="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs">
                   ⚡ <strong>โหมดแก้ไขสถานะ {v.status}:</strong> สามารถปรับเปลี่ยนบทบาทคอลัมน์และทิศทางคะแนนได้ โดยระบบจะทำการตรวจสอบ Baseline (Re-validate) ให้อัตโนมัติเมื่อกดบันทึก
                 </div>
               )}
 
               <div className="space-y-3">
                 <div className="space-y-1">
-                  <label className="text-xs text-slate-300 font-semibold block">
+                  <label className="text-xs text-slate-700 font-semibold block">
                     ชื่อ Baseline (Display Name)
                   </label>
                   <input
@@ -1571,12 +1571,12 @@ export default function BaselineRegistryPanel({
                     value={editModal.name}
                     onChange={e => setEditModal(prev => ({ ...prev, name: e.target.value }))}
                     placeholder="เช่น โมเดลสินเชื่อบุคคลภายนอก v1"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500"
+                    className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs text-slate-300 font-semibold block">
+                  <label className="text-xs text-slate-700 font-semibold block">
                     คำอธิบาย (Description)
                   </label>
                   <textarea
@@ -1584,20 +1584,20 @@ export default function BaselineRegistryPanel({
                     value={editModal.description}
                     onChange={e => setEditModal(prev => ({ ...prev, description: e.target.value }))}
                     placeholder="คำอธิบายโมเดลและรายละเอียดเพิ่มเติม"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500 resize-none"
+                    className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500 resize-none"
                   />
                 </div>
 
                 {!isActive && (
                   <>
-                    <div className="space-y-1 pt-1 border-t border-slate-800">
-                      <label className="text-xs text-slate-300 font-semibold block">
+                    <div className="space-y-1 pt-1 border-t border-indigo-200">
+                      <label className="text-xs text-slate-700 font-semibold block">
                         ทิศทางคะแนน (Score Direction)
                       </label>
                       <select
                         value={editModal.scoreDirection}
                         onChange={e => setEditModal(prev => ({ ...prev, scoreDirection: e.target.value as ScoreDirection }))}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500"
+                        className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                       >
                         <option value="higher_is_safer">คะแนนสูง = เสี่ยงต่ำ (ลูกหนี้ชั้นดี เช่น A-Score)</option>
                         <option value="higher_is_riskier">คะแนนสูง = เสี่ยงสูง (โอกาสผิดนัดชำระหนี้ เช่น PD Score)</option>
@@ -1606,7 +1606,7 @@ export default function BaselineRegistryPanel({
 
                     <div className="grid grid-cols-2 gap-3 pt-1">
                       <div className="space-y-1">
-                        <label className="text-xs text-slate-300 font-semibold block">
+                        <label className="text-xs text-slate-700 font-semibold block">
                           Score Column
                         </label>
                         <input
@@ -1614,11 +1614,11 @@ export default function BaselineRegistryPanel({
                           value={editModal.scoreColumn}
                           onChange={e => setEditModal(prev => ({ ...prev, scoreColumn: e.target.value }))}
                           placeholder="เช่น score, prob_default"
-                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500"
+                          className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs text-slate-300 font-semibold block">
+                        <label className="text-xs text-slate-700 font-semibold block">
                           Label Column
                         </label>
                         <input
@@ -1626,11 +1626,11 @@ export default function BaselineRegistryPanel({
                           value={editModal.labelColumn}
                           onChange={e => setEditModal(prev => ({ ...prev, labelColumn: e.target.value }))}
                           placeholder="เช่น label, target"
-                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500"
+                          className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs text-slate-300 font-semibold block">
+                        <label className="text-xs text-slate-700 font-semibold block">
                           ID Column
                         </label>
                         <input
@@ -1638,11 +1638,11 @@ export default function BaselineRegistryPanel({
                           value={editModal.idColumn}
                           onChange={e => setEditModal(prev => ({ ...prev, idColumn: e.target.value }))}
                           placeholder="เช่น id, contract_no"
-                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500"
+                          className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs text-slate-300 font-semibold block">
+                        <label className="text-xs text-slate-700 font-semibold block">
                           Date Column
                         </label>
                         <input
@@ -1650,7 +1650,7 @@ export default function BaselineRegistryPanel({
                           value={editModal.dateColumn}
                           onChange={e => setEditModal(prev => ({ ...prev, dateColumn: e.target.value }))}
                           placeholder="เช่น app_dt, event_date"
-                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500"
+                          className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                         />
                       </div>
                     </div>
@@ -1658,11 +1658,11 @@ export default function BaselineRegistryPanel({
                 )}
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-indigo-200">
                 <button
                   onClick={closeEditModal}
                   disabled={editModal.isProcessing}
-                  className="px-4 py-2 border border-slate-700 hover:bg-slate-800 text-slate-300 rounded-xl text-xs transition"
+                  className="px-4 py-2 border border-indigo-200 hover:bg-indigo-100 text-slate-700 rounded-xl text-xs transition"
                 >
                   ยกเลิก
                 </button>
@@ -1689,16 +1689,16 @@ export default function BaselineRegistryPanel({
         const isMatch = deleteModelModal.confirmInput.trim() === m.modelId;
 
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg shadow-2xl p-6 space-y-4">
-              <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
+            <div className="bg-white border border-indigo-200 rounded-2xl w-full max-w-lg shadow-2xl p-6 space-y-4">
+              <div className="flex items-start justify-between gap-3 border-b border-indigo-200 pb-3">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">⚠️</span>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-100">
+                    <h3 className="text-sm font-bold text-slate-900">
                       ยืนยันการลบโมเดล: {m.name} ({m.modelId})
                     </h3>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-[11px] text-slate-600 mt-0.5">
                       การลบโมเดลจะลบประวัติการรันและเวอร์ชัน Baseline ทั้งหมด ({m.versions?.length ?? 0} เวอร์ชัน)
                     </p>
                   </div>
@@ -1706,43 +1706,43 @@ export default function BaselineRegistryPanel({
                 <button
                   onClick={closeDeleteModelModal}
                   disabled={deleteModelModal.isProcessing}
-                  className="text-slate-400 hover:text-slate-200 text-lg leading-none"
+                  className="text-slate-600 hover:text-slate-900 text-lg leading-none"
                 >
                   ✕
                 </button>
               </div>
 
               {deleteModelModal.errorMessage && (
-                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs">
                   ❌ {deleteModelModal.errorMessage}
                 </div>
               )}
 
               {isBuiltIn ? (
-                <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs">
+                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs">
                   ⚠️ ไม่สามารถลบโมเดลมาตรฐาน (Built-in) ของระบบได้
                 </div>
               ) : isDefault ? (
-                <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs space-y-1">
+                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs space-y-1">
                   <p className="font-bold">⚠️ โมเดลนี้ถูกตั้งเป็นค่าเริ่มต้น (Default) ของระบบ</p>
-                  <p className="text-[11px] text-amber-200/80">
+                  <p className="text-[11px] text-amber-800">
                     กรุณาเลือกโมเดลอื่นและคลิก "⭐ ตั้งเป็นค่าเริ่มต้น" ก่อน จึงจะสามารถลบโมเดลนี้ได้
                   </p>
                 </div>
               ) : activeVer ? (
-                <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs space-y-1">
+                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs space-y-1">
                   <p className="font-bold">⚠️ โมเดลนี้ยังมีเวอร์ชัน ACTIVE อยู่ (v{activeVer.version})</p>
-                  <p className="text-[11px] text-amber-200/80">
+                  <p className="text-[11px] text-amber-800">
                     ตามนโยบาย MLOps Governance: ต้อง Archive หรือเปลี่ยนสถานะเวอร์ชัน ACTIVE ก่อนจึงจะลบโมเดลได้
                   </p>
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-200 text-xs space-y-2">
-                    <p className="font-bold text-rose-300">
+                  <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs space-y-2">
+                    <p className="font-bold text-rose-800">
                       การดำเนินการนี้ไม่สามารถย้อนกลับได้:
                     </p>
-                    <ul className="list-disc list-inside text-[11px] text-rose-200/90 space-y-0.5">
+                    <ul className="list-disc list-inside text-[11px] text-rose-900 space-y-0.5">
                       <li>เวอร์ชัน Baseline ทั้งหมด {m.versions?.length ?? 0} เวอร์ชันจะถูกลบถาวร</li>
                       <li>ประวัติการรัน Monitoring, Sandbox และ Event ใน KV จะถูกลบออก</li>
                       <li>ไฟล์ Reference ใน Blob Storage ที่ไม่ได้ถูกใช้ร่วมกับโมเดลอื่นจะถูกลบออก</li>
@@ -1750,8 +1750,8 @@ export default function BaselineRegistryPanel({
                   </div>
 
                   <div className="space-y-1.5 pt-1">
-                    <label className="text-xs text-slate-300 font-semibold block">
-                      พิมพ์รหัสโมเดล <span className="font-mono text-amber-300 font-bold select-all">"{m.modelId}"</span> เพื่อยืนยันการลบโมเดลทั้งหมด:
+                    <label className="text-xs text-slate-700 font-semibold block">
+                      พิมพ์รหัสโมเดล <span className="font-mono text-amber-800 font-bold select-all">"{m.modelId}"</span> เพื่อยืนยันการลบโมเดลทั้งหมด:
                     </label>
                     <input
                       type="text"
@@ -1759,17 +1759,17 @@ export default function BaselineRegistryPanel({
                       onChange={e => setDeleteModelModal(prev => ({ ...prev, confirmInput: e.target.value }))}
                       placeholder={`พิมพ์ "${m.modelId}"`}
                       disabled={deleteModelModal.isProcessing}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-200 outline-none focus:border-rose-500"
+                      className="w-full bg-white border border-indigo-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-900 outline-none focus:border-rose-500"
                     />
                   </div>
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-indigo-200">
                 <button
                   onClick={closeDeleteModelModal}
                   disabled={deleteModelModal.isProcessing}
-                  className="px-4 py-2 border border-slate-700 hover:bg-slate-800 text-slate-300 rounded-xl text-xs transition"
+                  className="px-4 py-2 border border-indigo-200 hover:bg-indigo-100 text-slate-700 rounded-xl text-xs transition"
                 >
                   ยกเลิก
                 </button>
@@ -1789,20 +1789,20 @@ export default function BaselineRegistryPanel({
       })()}
 
       {/* Deletion Audit Logs Section */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-3">
+      <div className="bg-white border border-indigo-200 rounded-2xl p-5 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-sm">📋</span>
-            <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
               ประวัติการลบและเก็บถาวร (Deletion Audit Logs)
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.2 rounded bg-slate-800 text-slate-400">
+            <span className="text-[10px] font-mono px-2 py-0.2 rounded bg-indigo-50 text-slate-600">
               {auditLogs.length} รายการ
             </span>
           </div>
           <button
             onClick={() => setShowAuditLogs(!showAuditLogs)}
-            className="px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 rounded-lg text-xs transition"
+            className="px-3 py-1 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-slate-700 rounded-lg text-xs transition"
           >
             {showAuditLogs ? '▲ ซ่อนประวัติ' : '▼ แสดงประวัติ'}
           </button>
@@ -1811,12 +1811,12 @@ export default function BaselineRegistryPanel({
         {showAuditLogs && (
           <div className="pt-2">
             {auditLogs.length === 0 ? (
-              <p className="text-xs text-slate-500 py-4 text-center">ยังไม่มีประวัติการลบหรือเก็บถาวร</p>
+              <p className="text-xs text-slate-600 py-4 text-center">ยังไม่มีประวัติการลบหรือเก็บถาวร</p>
             ) : (
-              <div className="border border-slate-800 rounded-xl overflow-x-auto bg-slate-950/40">
+              <div className="border border-indigo-200 rounded-xl overflow-x-auto bg-indigo-50/50">
                 <table className="w-full text-xs text-left">
                   <thead>
-                    <tr className="border-b border-slate-800 text-slate-400 bg-slate-900/60 text-[11px]">
+                    <tr className="border-b border-indigo-200 text-slate-600 bg-white text-[11px]">
                       <th className="py-2 px-3">วันที่ / เวลา</th>
                       <th className="py-2 px-3">การกระทำ</th>
                       <th className="py-2 px-3">โมเดล</th>
@@ -1828,33 +1828,33 @@ export default function BaselineRegistryPanel({
                   </thead>
                   <tbody>
                     {auditLogs.map(log => (
-                      <tr key={log.id} className="border-b border-slate-800/40 hover:bg-slate-900/40">
-                        <td className="py-2 px-3 font-mono text-[10px] text-slate-400 whitespace-nowrap">
+                      <tr key={log.id} className="border-b border-indigo-100 hover:bg-indigo-50/70">
+                        <td className="py-2 px-3 font-mono text-[10px] text-slate-600 whitespace-nowrap">
                           {formatAppDateTime(log.timestamp)}
                         </td>
                         <td className="py-2 px-3">
                           <span
                             className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${
                               log.action === 'delete_version' || log.action === 'delete_model'
-                                ? 'border-rose-500/40 text-rose-300 bg-rose-500/10'
-                                : 'border-amber-500/40 text-amber-300 bg-amber-500/10'
+                                ? 'border-rose-300 text-rose-800 bg-rose-50'
+                                : 'border-amber-300 text-amber-800 bg-amber-50'
                             }`}
                           >
                             {log.action}
                           </span>
                         </td>
-                        <td className="py-2 px-3 font-mono text-slate-200">{log.modelId}</td>
-                        <td className="py-2 px-3 font-mono text-slate-400">{log.version ? `v${log.version}` : '—'}</td>
-                        <td className="py-2 px-3 text-slate-400">{log.actor}</td>
-                        <td className="py-2 px-3 text-[11px] text-slate-300">
+                        <td className="py-2 px-3 font-mono text-slate-900">{log.modelId}</td>
+                        <td className="py-2 px-3 font-mono text-slate-600">{log.version ? `v${log.version}` : '—'}</td>
+                        <td className="py-2 px-3 text-slate-600">{log.actor}</td>
+                        <td className="py-2 px-3 text-[11px] text-slate-700">
                           {log.clearedCounts.total > 0 ? (
                             <span>{log.clearedCounts.total} รายการ (Runs/Events)</span>
                           ) : (
-                            <span className="text-slate-500">—</span>
+                            <span className="text-slate-600">—</span>
                           )}
-                          {log.blobDeleted && <span className="ml-1 text-emerald-400">(Blob)</span>}
+                          {log.blobDeleted && <span className="ml-1 text-emerald-700">(Blob)</span>}
                         </td>
-                        <td className="py-2 px-3 text-[11px] text-slate-400 truncate max-w-xs">{log.note || '—'}</td>
+                        <td className="py-2 px-3 text-[11px] text-slate-600 truncate max-w-xs">{log.note || '—'}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -145,25 +145,25 @@ type CsiFeatureItem = { key: string; label: string; source: string; threshold: s
 // ─── Helper Components ───────────────────────────────────────────────────────
 function Badge({ status }: { status: string }) {
   const map: Record<string, string> = {
-    STABLE: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
-    WARNING: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
-    CRITICAL: 'bg-rose-500/15 text-rose-400 border-rose-500/30',
-    PASS: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
-    FAIL: 'bg-rose-500/15 text-rose-400 border-rose-500/30',
-    INVALID_DATA: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
+    STABLE: 'bg-emerald-100 text-emerald-700 border-emerald-300',
+    WARNING: 'bg-amber-100 text-amber-800 border-amber-300',
+    CRITICAL: 'bg-rose-100 text-rose-700 border-rose-300',
+    PASS: 'bg-emerald-100 text-emerald-700 border-emerald-300',
+    FAIL: 'bg-rose-100 text-rose-700 border-rose-300',
+    INVALID_DATA: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-300',
   };
   const icons: Record<string, string> = { STABLE: '✅', WARNING: '⚠️', CRITICAL: '🚨', PASS: '✅', FAIL: '❌', INVALID_DATA: '🧾' };
   return (
-    <span className={`text-[10px] px-2 py-0.5 rounded border font-bold ${map[status] || 'bg-slate-700/30 text-slate-400 border-slate-600'}`}>
+    <span className={`text-[10px] px-2 py-0.5 rounded border font-bold ${map[status] || 'bg-slate-100 text-slate-600 border-indigo-300'}`}>
       {icons[status] || ''} {status}
     </span>
   );
 }
 
-function MetricCard({ label, value, suffix = '', color = 'text-slate-200', small = false }: { label: string; value: string | number | null; suffix?: string; color?: string; small?: boolean }) {
+function MetricCard({ label, value, suffix = '', color = 'text-slate-900', small = false }: { label: string; value: string | number | null; suffix?: string; color?: string; small?: boolean }) {
   return (
-    <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-3">
-      <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">{label}</p>
+    <div className="bg-white border border-indigo-200 rounded-xl p-3">
+      <p className="text-[10px] text-slate-600 uppercase tracking-wider mb-1">{label}</p>
       <p className={`font-bold font-mono ${small ? 'text-sm' : 'text-lg'} ${color}`}>
         {value !== null && value !== undefined ? `${typeof value === 'number' ? value.toFixed(4) : value}${suffix}` : '—'}
       </p>
@@ -410,18 +410,18 @@ const TrendTooltip = ({ active, payload }: any) => {
   if (!data) return null;
 
   return (
-    <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-3 shadow-2xl max-w-sm text-xs space-y-2 pointer-events-none z-50">
+    <div className="bg-white border border-indigo-200 rounded-xl p-3 shadow-2xl max-w-sm text-xs space-y-2 pointer-events-none z-50">
       {/* Header */}
-      <div className="border-b border-slate-800 pb-1.5 flex items-center justify-between gap-2">
-        <span className="font-semibold text-slate-200 truncate max-w-[180px]" title={data.fileName}>
+      <div className="border-b border-indigo-200 pb-1.5 flex items-center justify-between gap-2">
+        <span className="font-semibold text-slate-900 truncate max-w-[180px]" title={data.fileName}>
           📁 {data.fileName}
         </span>
         <div className="flex items-center gap-1.5 font-mono text-[10px]">
-          <span className="text-cyan-400 bg-cyan-950/60 px-1.5 py-0.5 rounded border border-cyan-800/40">
+          <span className="text-cyan-700 bg-cyan-100 px-1.5 py-0.5 rounded border border-cyan-300">
             {data.period}
           </span>
           {data.totalRoundsInPeriod > 1 && (
-            <span className="text-indigo-300 bg-indigo-950/60 px-1.5 py-0.5 rounded border border-indigo-800/40 font-sans">
+            <span className="text-indigo-700 bg-indigo-100 px-1.5 py-0.5 rounded border border-indigo-200 font-sans">
               รอบที่ {data.uploadRound}/{data.totalRoundsInPeriod} {data.isLatestInPeriod ? '(ล่าสุด)' : ''}
             </span>
           )}
@@ -429,24 +429,24 @@ const TrendTooltip = ({ active, payload }: any) => {
       </div>
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-3 gap-2 bg-slate-950/40 p-2 rounded-lg border border-slate-800/60 text-[11px]">
+      <div className="grid grid-cols-3 gap-2 bg-indigo-50/50 p-2 rounded-lg border border-indigo-100 text-[11px]">
         <div>
-          <span className="text-slate-500 block text-[10px]">ประเภท</span>
-          <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium inline-block mt-0.5 ${data.isOot ? 'bg-purple-950/60 text-purple-300 border border-purple-800/40' : 'bg-slate-800 text-slate-300'}`}>
+          <span className="text-slate-600 block text-[10px]">ประเภท</span>
+          <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium inline-block mt-0.5 ${data.isOot ? 'bg-indigo-100 text-indigo-700 border border-indigo-300' : 'bg-indigo-50 text-slate-700'}`}>
             {data.isOot ? 'OOT / อื่นๆ' : 'รายเดือน (Monthly)'}
           </span>
         </div>
         <div>
-          <span className="text-slate-500 block text-[10px]">ค่า PSI</span>
-          <span className="font-mono font-bold text-slate-100 block mt-0.5">{data.psi !== null ? Number(data.psi).toFixed(4) : '—'}</span>
+          <span className="text-slate-600 block text-[10px]">ค่า PSI</span>
+          <span className="font-mono font-bold text-slate-900 block mt-0.5">{data.psi !== null ? Number(data.psi).toFixed(4) : '—'}</span>
         </div>
         <div>
-          <span className="text-slate-500 block text-[10px]">สถานะ Drift</span>
+          <span className="text-slate-600 block text-[10px]">สถานะ Drift</span>
           <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold inline-block mt-0.5 ${
-            data.verdict === 'CRITICAL' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' :
-            data.verdict === 'WARNING' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' :
-            data.verdict === 'STABLE' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
-            'bg-slate-800 text-slate-400'
+            data.verdict === 'CRITICAL' ? 'bg-rose-100 text-rose-800 border border-rose-300' :
+            data.verdict === 'WARNING' ? 'bg-amber-100 text-amber-800 border border-amber-300' :
+            data.verdict === 'STABLE' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' :
+            'bg-indigo-50 text-slate-600'
           }`}>
             {data.verdict}
           </span>
@@ -454,33 +454,33 @@ const TrendTooltip = ({ active, payload }: any) => {
       </div>
 
       {/* Section 1: Verdict (จากการวัด drift) */}
-      <div className="pt-1.5 border-t border-slate-800 space-y-1">
+      <div className="pt-1.5 border-t border-indigo-200 space-y-1">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+          <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">
             📊 Verdict (จากการวัด drift)
           </span>
-          <span className="text-[10px] font-mono text-slate-500">{data.verdict}</span>
+          <span className="text-[10px] font-mono text-slate-600">{data.verdict}</span>
         </div>
-        <p className="text-[11px] text-slate-300 leading-relaxed bg-slate-950/70 p-2 rounded-lg border border-slate-800/80">
-          <strong className="text-amber-400 font-semibold">เพราะ: </strong>
+        <p className="text-[11px] text-slate-700 leading-relaxed bg-indigo-50/70 p-2 rounded-lg border border-indigo-200">
+          <strong className="text-amber-800 font-semibold">เพราะ: </strong>
           {data.verdictReason}
         </p>
       </div>
 
       {/* Section 2: Trigger Decision */}
-      <div className="pt-1.5 border-t border-slate-800 space-y-1">
+      <div className="pt-1.5 border-t border-indigo-200 space-y-1">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider">
+          <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">
             ⚡ Trigger Decision
           </span>
-          <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-mono">
+          <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700 border border-indigo-200 font-mono">
             {data.triggerDecision?.ruleId ? `${data.triggerDecision.ruleId} → ` : ''}{data.triggerDecision?.action || 'CONTINUE'}
           </span>
         </div>
-        <div className="text-[11px] text-slate-300 leading-relaxed bg-slate-950/70 p-2 rounded-lg border border-slate-800/80 space-y-1">
+        <div className="text-[11px] text-slate-700 leading-relaxed bg-indigo-50/70 p-2 rounded-lg border border-indigo-200 space-y-1">
           {data.triggerDecision?.details?.map((msg: string, i: number) => (
             <p key={i} className="flex items-start gap-1">
-              <span className="text-indigo-400 select-none">•</span>
+              <span className="text-indigo-600 select-none">•</span>
               <span>{msg}</span>
             </p>
           ))}
@@ -489,20 +489,20 @@ const TrendTooltip = ({ active, payload }: any) => {
 
       {/* CSI items if any */}
       {data.csiItems && data.csiItems.length > 0 && (
-        <div className="pt-1 border-t border-slate-800 space-y-0.5 text-[10px]">
-          <p className="font-semibold text-slate-400 mb-1">CSI รายตัวแปร:</p>
+        <div className="pt-1 border-t border-indigo-200 space-y-0.5 text-[10px]">
+          <p className="font-semibold text-slate-600 mb-1">CSI รายตัวแปร:</p>
           <div className="grid grid-cols-1 gap-1 max-h-24 overflow-y-auto pr-1">
             {data.csiItems.map((c: any) => (
-              <div key={c.key} className="flex justify-between items-center text-slate-400 font-mono text-[10px]">
+              <div key={c.key} className="flex justify-between items-center text-slate-600 font-mono text-[10px]">
                 <span className="truncate max-w-[170px]" title={c.label}>
                   {c.label}:
                   {c.unseenCount && c.unseenCount > 0 ? (
-                    <span className="ml-1 text-[9px] text-amber-300 font-sans">
+                    <span className="ml-1 text-[9px] text-amber-800 font-sans">
                       (พบหมวดหมู่ใหม่ {c.unseenCount})
                     </span>
                   ) : null}
                 </span>
-                <span className={c.value !== null && c.value >= DEFAULT_PSI_CRITICAL ? 'text-rose-400 font-bold' : c.value !== null && c.value >= DEFAULT_PSI_WARNING ? 'text-amber-400 font-bold' : 'text-slate-300'}>
+                <span className={c.value !== null && c.value >= DEFAULT_PSI_CRITICAL ? 'text-rose-700 font-bold' : c.value !== null && c.value >= DEFAULT_PSI_WARNING ? 'text-amber-800 font-bold' : 'text-slate-700'}>
                   {c.value !== null ? c.value.toFixed(4) : '—'}
                   {c.pValue !== undefined && c.pValue !== null ? ` (p=${formatPValue(c.pValue)})` : ''}
                 </span>
@@ -1097,24 +1097,24 @@ export default function Dashboard() {
       : undefined);
 
   let headerBadgeText = `${currentModelId} · ยังไม่เปิดใช้งาน`;
-  let headerBadgeStyle = 'border-slate-700 text-slate-400 bg-slate-800/40';
+  let headerBadgeStyle = 'border-indigo-200 text-slate-600 bg-indigo-50/70';
 
   if (activeVer) {
     headerBadgeText = `${currentModelId}@${activeVer.version} · ${activeVer.referenceDatasetId} · ACTIVE`;
-    headerBadgeStyle = 'border-emerald-500/40 text-emerald-300 bg-emerald-500/10';
+    headerBadgeStyle = 'border-emerald-300 text-emerald-800 bg-emerald-50';
   } else if (displayVer) {
     const statusNote = displayVer.status === 'ARCHIVED'
       ? 'ARCHIVED (ถูกเก็บถาวร)'
       : `${displayVer.status} (ยังไม่เปิดใช้งาน)`;
     headerBadgeText = `${currentModelId}@${displayVer.version} · ${displayVer.referenceDatasetId} · ${statusNote}`;
     if (displayVer.status === 'VALIDATED') {
-      headerBadgeStyle = 'border-blue-500/40 text-blue-300 bg-blue-500/10';
+      headerBadgeStyle = 'border-blue-300 text-blue-800 bg-blue-50';
     } else if (displayVer.status === 'DRAFT') {
-      headerBadgeStyle = 'border-amber-500/40 text-amber-300 bg-amber-500/10';
+      headerBadgeStyle = 'border-amber-300 text-amber-800 bg-amber-50';
     } else if (displayVer.status === 'ARCHIVED') {
-      headerBadgeStyle = 'border-slate-700 text-slate-400 bg-slate-800/40';
+      headerBadgeStyle = 'border-indigo-200 text-slate-600 bg-indigo-50/70';
     } else {
-      headerBadgeStyle = 'border-slate-700 text-slate-400 bg-slate-800/40';
+      headerBadgeStyle = 'border-indigo-200 text-slate-600 bg-indigo-50/70';
     }
   }
 
@@ -1139,14 +1139,14 @@ export default function Dashboard() {
 
   // ── Render ──────────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="min-h-screen bg-indigo-50 text-slate-900" style={{ fontFamily: "'Inter', sans-serif" }}>
       {/* Header */}
-      <div className="border-b border-slate-800 bg-slate-900/80 backdrop-blur-sm sticky top-0 z-50">
+      <div className="border-b border-indigo-200 bg-white/95 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-screen-2xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-sm font-bold">M</div>
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-600 text-white flex items-center justify-center text-sm font-bold shadow-sm">M</div>
             <div>
-              <p className="text-sm font-bold text-slate-100">Credit Risk Monitor</p>
+              <p className="text-sm font-bold text-slate-900">Credit Risk Monitor</p>
               <div className="flex items-center gap-2 mt-0.5">
                 <select
                   value={selectedModelId || config?.activeModelId || ''}
@@ -1156,7 +1156,7 @@ export default function Dashboard() {
                     loadData(newId);
                     loadLogs(newId);
                   }}
-                  className="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-[11px] font-mono text-slate-200 outline-none focus:border-indigo-500"
+                  className="bg-white border border-indigo-200 rounded px-1.5 py-0.5 text-[11px] font-mono text-slate-900 outline-none focus:border-indigo-500"
                 >
                   {(registeredModels.length > 0
                     ? registeredModels
@@ -1182,7 +1182,7 @@ export default function Dashboard() {
                     alert(`✅ ตั้งโมเดล "${target}" เป็นค่าเริ่มต้นเรียบร้อย`);
                   }}
                   title="ตั้งโมเดลนี้เป็นค่าเริ่มต้นเมื่อเปิดระบบ"
-                  className="px-2 py-0.5 text-[10px] bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 rounded transition"
+                  className="px-2 py-0.5 text-[10px] bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-slate-700 rounded transition"
                 >
                   ⭐ ตั้งเป็นค่าเริ่มต้น
                 </button>
@@ -1190,7 +1190,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 bg-slate-800/60 rounded-xl p-1">
+          <div className="flex items-center gap-2 bg-indigo-50 rounded-xl p-1">
             {([
               ['registry', '🗂 Baseline Registry'],
               ['sandbox', '🔬 Model Sandbox'],
@@ -1202,7 +1202,7 @@ export default function Dashboard() {
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === tab
                     ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20'
-                    : 'text-slate-400 hover:text-slate-200'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {label}
@@ -1210,7 +1210,7 @@ export default function Dashboard() {
             ))}
             <Link
               href="/dashboard/rules"
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-indigo-300 hover:bg-slate-800 transition-all flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-indigo-800 hover:bg-indigo-100 transition-all flex items-center gap-1.5"
               title="จัดการชุดกฎและเกณฑ์การตรวจวัด"
             >
               <span>⚖️</span>
@@ -1218,37 +1218,37 @@ export default function Dashboard() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-3 text-[11px] text-slate-400">
+          <div className="flex items-center gap-3 text-[11px] text-slate-600">
             {storage && (
               <span
                 title={storage.persistent ? `จัดเก็บผลถาวร (${storage.kind})` : 'ยังไม่ได้ตั้งค่าฐานข้อมูล — ผลจะหายเมื่อ server restart'}
-                className={`px-2 py-0.5 rounded border text-[10px] font-mono ${storage.persistent ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10' : 'border-amber-500/40 text-amber-300 bg-amber-500/10'}`}>
+                className={`px-2 py-0.5 rounded border text-[10px] font-mono ${storage.persistent ? 'border-emerald-300 text-emerald-700 bg-emerald-50' : 'border-amber-300 text-amber-800 bg-amber-50'}`}>
                 {storage.persistent ? '💾' : '⚠️'} {storage.kind}
               </span>
             )}
-            {currentVersion && <span className="font-mono text-[10px] text-slate-500">cfg v{currentVersion}</span>}
+            {currentVersion && <span className="font-mono text-[10px] text-slate-600">cfg v{currentVersion}</span>}
             {activeVer ? (
-              <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="flex items-center gap-1.5 text-emerald-700 font-medium">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Model Active</span>
               </span>
             ) : displayVer?.status === 'VALIDATED' ? (
-              <span className="flex items-center gap-1.5 text-blue-400 font-medium">
+              <span className="flex items-center gap-1.5 text-blue-700 font-medium">
                 <span className="w-2 h-2 rounded-full bg-blue-400" />
                 <span>Model Validated (ยังไม่ Active)</span>
               </span>
             ) : displayVer?.status === 'DRAFT' ? (
-              <span className="flex items-center gap-1.5 text-amber-400 font-medium">
+              <span className="flex items-center gap-1.5 text-amber-800 font-medium">
                 <span className="w-2 h-2 rounded-full bg-amber-400" />
                 <span>Model Draft (แบบร่าง)</span>
               </span>
             ) : displayVer?.status === 'ARCHIVED' ? (
-              <span className="flex items-center gap-1.5 text-slate-400 font-medium">
+              <span className="flex items-center gap-1.5 text-slate-600 font-medium">
                 <span className="w-2 h-2 rounded-full bg-slate-500" />
                 <span>Model Archived (เก็บถาวร)</span>
               </span>
             ) : (
-              <span className="flex items-center gap-1.5 text-slate-400 font-medium">
+              <span className="flex items-center gap-1.5 text-slate-600 font-medium">
                 <span className="w-2 h-2 rounded-full bg-slate-500" />
                 <span>ยังไม่เปิดใช้งาน</span>
               </span>
@@ -1261,7 +1261,7 @@ export default function Dashboard() {
                   window.location.href = '/access';
                 }
               }}
-              className="ml-2 px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-rose-950/40 hover:text-rose-300 border border-slate-700 text-slate-300 transition flex items-center gap-1.5"
+              className="ml-2 px-2.5 py-1 text-xs rounded bg-indigo-50 hover:bg-rose-100 hover:text-rose-800 border border-indigo-200 text-slate-700 transition flex items-center gap-1.5"
               title="ออกจากระบบและล้างเซสชันการเข้าใช้งาน"
             >
               <span>🚪</span>
@@ -1272,7 +1272,7 @@ export default function Dashboard() {
       </div>
 
       {!isAccessConfigured && (
-        <div className="bg-amber-500/15 border-b border-amber-500/40 px-6 py-2.5 text-xs text-amber-200">
+        <div className="bg-amber-100 border-b border-amber-300 px-6 py-2.5 text-xs text-amber-900">
           <div className="max-w-screen-2xl mx-auto flex items-center gap-2">
             <span className="text-sm">⚠️</span>
             <span>
@@ -1285,7 +1285,7 @@ export default function Dashboard() {
       <div className="max-w-screen-2xl mx-auto px-6 py-6">
         {isLoading ? (
           <div className="flex items-center justify-center h-64">
-            <div className="text-slate-400 text-sm animate-pulse">Loading model data...</div>
+            <div className="text-slate-600 text-sm animate-pulse">Loading model data...</div>
           </div>
         ) : (
           /* ════════════════════════════════════════════════════════
@@ -1319,13 +1319,13 @@ export default function Dashboard() {
           activeTab === 'sandbox' ? (
             <div className="space-y-4">
             {/* Sandbox sub-tabs */}
-            <div className="flex items-center gap-1 bg-slate-900/60 border border-slate-800 rounded-xl p-1 w-fit">
+            <div className="flex items-center gap-1 bg-white border border-indigo-200 rounded-xl p-1 w-fit">
               {([['reference', '📋 Model Reference'], ['experiment', '🧪 Anomaly Experiment']] as const).map(([key, label]) => (
                 <button
                   key={key}
                   id={`sandbox-subtab-${key}`}
                   onClick={() => setSandboxSubTab(key)}
-                  className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${sandboxSubTab === key ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20' : 'text-slate-400 hover:text-slate-200'}`}
+                  className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${sandboxSubTab === key ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20' : 'text-slate-600 hover:text-slate-900'}`}
                 >
                   {label}
                 </button>
@@ -1336,9 +1336,9 @@ export default function Dashboard() {
               {/* Left: Model Info + Config */}
               <div className="xl:col-span-1 space-y-4">
                 {/* Model Info Card */}
-                <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 space-y-3">
+                <div className="bg-white border border-indigo-200 rounded-2xl p-4 space-y-3">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider bg-indigo-500/10 px-2 py-0.5 rounded">📋 A. Model Info</span>
+                    <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-2 py-0.5 rounded">📋 A. Model Info</span>
                   </div>
                   <div className="space-y-1.5">
                     {[
@@ -1351,15 +1351,15 @@ export default function Dashboard() {
                       ['Bad Rate', (model as any)?.developmentStats?.reported?.train?.badRate !== undefined ? `${((model as any).developmentStats.reported.train.badRate * 100).toFixed(1)}%` : model?.baseline?.bad_rate !== undefined ? `${((model.baseline.bad_rate ?? 0) * 100).toFixed(1)}%` : '—'],
                     ].map(([k, v]) => (
                       <div key={k} className="flex justify-between items-center text-xs">
-                        <span className="text-slate-500">{k}:</span>
-                        <span className="text-slate-200 font-mono text-right max-w-40 truncate">{v}</span>
+                        <span className="text-slate-600">{k}:</span>
+                        <span className="text-slate-900 font-mono text-right max-w-40 truncate">{v}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 {/* Baseline Performance */}
-                <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 space-y-3">
+                <div className="bg-white border border-indigo-200 rounded-2xl p-4 space-y-3">
                   {(() => {
                     const devPerf = (model as any)?.developmentStats?.reported || (model as any)?.developmentStats?.computed;
                     const testPerf = devPerf?.test || model?.baseline?.performance?.test;
@@ -1386,9 +1386,9 @@ export default function Dashboard() {
                     if (!hasDevData) {
                       return (
                         <>
-                          <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-2 py-0.5 rounded">📈 B. Baseline Performance</span>
-                          <div className="bg-slate-950/40 border border-slate-800/60 rounded-xl p-4 text-center mt-2">
-                            <p className="text-xs text-slate-500 italic">ไม่มีข้อมูลสถิติตอนพัฒนา (Train/Test/OOT)</p>
+                          <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded">📈 B. Baseline Performance</span>
+                          <div className="bg-indigo-50/50 border border-indigo-100 rounded-xl p-4 text-center mt-2">
+                            <p className="text-xs text-slate-600 italic">ไม่มีข้อมูลสถิติตอนพัฒนา (Train/Test/OOT)</p>
                           </div>
                         </>
                       );
@@ -1398,18 +1398,18 @@ export default function Dashboard() {
                       <>
                         {isWholeDataset ? (
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-2 py-0.5 rounded">📈 B. Baseline Performance (Baseline ทั้งชุด)</span>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-blue-500/40 text-blue-300 bg-blue-500/10">คำนวณโดยระบบจาก Baseline</span>
+                            <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded">📈 B. Baseline Performance (Baseline ทั้งชุด)</span>
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-blue-300 text-blue-800 bg-blue-50">คำนวณโดยระบบจาก Baseline</span>
                           </div>
                         ) : (
-                          <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-2 py-0.5 rounded">📈 B. Baseline Performance (Train / Test / OOT)</span>
+                          <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded">📈 B. Baseline Performance (Train / Test / OOT)</span>
                         )}
 
                         <div className="space-y-3 mt-2">
                           {isWholeDataset ? (
                             <div>
                               {(overallPerf || testPerf)?.period && (
-                                <p className="text-[9px] text-slate-500 uppercase mb-1 font-mono">ช่วงเวลา: {(overallPerf || testPerf).period}</p>
+                                <p className="text-[9px] text-slate-600 uppercase mb-1 font-mono">ช่วงเวลา: {(overallPerf || testPerf).period}</p>
                               )}
                               <div className="grid grid-cols-3 gap-2">
                                 {[
@@ -1417,9 +1417,9 @@ export default function Dashboard() {
                                   { k: 'Gini', v: (overallPerf || testPerf)?.gini },
                                   { k: 'KS', v: (overallPerf || testPerf)?.ks },
                                 ].map(({ k, v }) => (
-                                  <div key={k} className="bg-slate-950/50 rounded-xl p-2 text-center">
-                                    <p className="text-[9px] text-slate-500 uppercase mb-1">{k}</p>
-                                    <p className="text-sm font-bold font-mono text-emerald-400">
+                                  <div key={k} className="bg-indigo-50/60 rounded-xl p-2 text-center">
+                                    <p className="text-[9px] text-slate-600 uppercase mb-1">{k}</p>
+                                    <p className="text-sm font-bold font-mono text-emerald-700">
                                       {typeof v === 'number' ? v.toFixed(3) : '—'}
                                     </p>
                                   </div>
@@ -1430,16 +1430,16 @@ export default function Dashboard() {
                             <>
                               {testPerf && (testPerf.auc !== undefined || testPerf.gini !== undefined || testPerf.ks !== undefined) && (
                                 <div>
-                                  <p className="text-[9px] text-slate-500 uppercase mb-1">Test Performance</p>
+                                  <p className="text-[9px] text-slate-600 uppercase mb-1">Test Performance</p>
                                   <div className="grid grid-cols-3 gap-2">
                                     {[
                                       { k: 'AUC', v: testPerf?.auc },
                                       { k: 'Gini', v: testPerf?.gini },
                                       { k: 'KS', v: testPerf?.ks },
                                     ].map(({ k, v }) => (
-                                      <div key={k} className="bg-slate-950/50 rounded-xl p-2 text-center">
-                                        <p className="text-[9px] text-slate-500 uppercase mb-1">{k}</p>
-                                        <p className="text-sm font-bold font-mono text-emerald-400">
+                                      <div key={k} className="bg-indigo-50/60 rounded-xl p-2 text-center">
+                                        <p className="text-[9px] text-slate-600 uppercase mb-1">{k}</p>
+                                        <p className="text-sm font-bold font-mono text-emerald-700">
                                           {typeof v === 'number' ? v.toFixed(3) : '—'}
                                         </p>
                                       </div>
@@ -1449,23 +1449,23 @@ export default function Dashboard() {
                               )}
 
                               {trainPerf && (trainPerf.auc !== undefined || trainPerf.gini !== undefined || trainPerf.ks !== undefined) && (
-                                <div className="border-t border-slate-800 pt-2">
-                                  <p className="text-[9px] text-slate-500 mb-1">Train Performance</p>
+                                <div className="border-t border-indigo-200 pt-2">
+                                  <p className="text-[9px] text-slate-600 mb-1">Train Performance</p>
                                   <div className="flex gap-3 text-[10px] font-mono">
-                                    <span className="text-slate-400">AUC: <span className="text-blue-400">{typeof trainPerf?.auc === 'number' ? trainPerf.auc.toFixed(3) : '—'}</span></span>
-                                    <span className="text-slate-400">Gini: <span className="text-blue-400">{typeof trainPerf?.gini === 'number' ? trainPerf.gini.toFixed(3) : '—'}</span></span>
-                                    <span className="text-slate-400">KS: <span className="text-blue-400">{typeof trainPerf?.ks === 'number' ? trainPerf.ks.toFixed(3) : '—'}</span></span>
+                                    <span className="text-slate-600">AUC: <span className="text-blue-700">{typeof trainPerf?.auc === 'number' ? trainPerf.auc.toFixed(3) : '—'}</span></span>
+                                    <span className="text-slate-600">Gini: <span className="text-blue-700">{typeof trainPerf?.gini === 'number' ? trainPerf.gini.toFixed(3) : '—'}</span></span>
+                                    <span className="text-slate-600">KS: <span className="text-blue-700">{typeof trainPerf?.ks === 'number' ? trainPerf.ks.toFixed(3) : '—'}</span></span>
                                   </div>
                                 </div>
                               )}
 
                               {ootPerf && (ootPerf.auc !== undefined || ootPerf.gini !== undefined || ootPerf.ks !== undefined) && (
-                                <div className="border-t border-slate-800 pt-2">
-                                  <p className="text-[9px] text-slate-500 mb-1">OOT Performance</p>
+                                <div className="border-t border-indigo-200 pt-2">
+                                  <p className="text-[9px] text-slate-600 mb-1">OOT Performance</p>
                                   <div className="flex gap-3 text-[10px] font-mono">
-                                    <span className="text-slate-400">AUC: <span className="text-purple-400">{typeof ootPerf?.auc === 'number' ? ootPerf.auc.toFixed(3) : '—'}</span></span>
-                                    <span className="text-slate-400">Gini: <span className="text-purple-400">{typeof ootPerf?.gini === 'number' ? ootPerf.gini.toFixed(3) : '—'}</span></span>
-                                    <span className="text-slate-400">KS: <span className="text-purple-400">{typeof ootPerf?.ks === 'number' ? ootPerf.ks.toFixed(3) : '—'}</span></span>
+                                    <span className="text-slate-600">AUC: <span className="text-indigo-700">{typeof ootPerf?.auc === 'number' ? ootPerf.auc.toFixed(3) : '—'}</span></span>
+                                    <span className="text-slate-600">Gini: <span className="text-indigo-700">{typeof ootPerf?.gini === 'number' ? ootPerf.gini.toFixed(3) : '—'}</span></span>
+                                    <span className="text-slate-600">KS: <span className="text-indigo-700">{typeof ootPerf?.ks === 'number' ? ootPerf.ks.toFixed(3) : '—'}</span></span>
                                   </div>
                                 </div>
                               )}
@@ -1473,22 +1473,22 @@ export default function Dashboard() {
                           )}
 
                           {/* Development Stability (ความผันผวนตอนพัฒนา: Train vs Test/OOT) */}
-                        <div className="border-t border-slate-800 pt-3 mt-3">
+                        <div className="border-t border-indigo-200 pt-3 mt-3">
                           <div className="flex items-center justify-between mb-2">
-                            <span className="text-[10px] font-bold text-slate-300">
+                            <span className="text-[10px] font-bold text-slate-700">
                               ⚖️ ความผันผวนตอนพัฒนา (Development Stability: Train vs Test/OOT)
                             </span>
                             {(() => {
                               const stab = (model as any)?.developmentStats?.stability;
                               if (stab && stab.available) {
                                 return (
-                                  <span className="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">
+                                  <span className="text-[9px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300">
                                     {stab.source || 'คำนวณโดยระบบจาก Baseline'}
                                   </span>
                                 );
                               }
                               return (
-                                <span className="text-[9px] font-mono text-slate-500 bg-slate-950/60 px-2 py-0.5 rounded border border-slate-800">
+                                <span className="text-[9px] font-mono text-slate-600 bg-indigo-50/60 px-2 py-0.5 rounded border border-indigo-200">
                                   ไม่มีข้อมูล
                                 </span>
                               );
@@ -1498,32 +1498,32 @@ export default function Dashboard() {
                             const stab = (model as any)?.developmentStats?.stability;
                             if (!stab || !stab.available) {
                               return (
-                                <p className="text-[10px] text-slate-500 italic bg-slate-950/40 p-2 rounded-lg border border-slate-800/40">
+                                <p className="text-[10px] text-slate-600 italic bg-indigo-50/50 p-2 rounded-lg border border-indigo-100">
                                   ไม่มีข้อมูล: {stab?.reason || 'ไม่มีคอลัมน์วันที่ หรือข้อมูลน้อยกว่า 500 แถว'}
                                 </p>
                               );
                             }
                             return (
                               <div className="space-y-2">
-                                <div className="flex flex-wrap items-center justify-between text-[9px] text-slate-400 bg-slate-950/40 px-2 py-1.5 rounded-lg border border-slate-800/40 font-mono">
+                                <div className="flex flex-wrap items-center justify-between text-[9px] text-slate-600 bg-indigo-50/50 px-2 py-1.5 rounded-lg border border-indigo-100 font-mono">
                                   <span>Train: {stab.trainCount?.toLocaleString()} ({Math.round((stab.trainRatio ?? 0.75) * 100)}%) · {stab.trainPeriod}</span>
                                   <span className="text-slate-600">vs</span>
                                   <span>Test/OOT: {stab.testCount?.toLocaleString()} ({Math.round((1 - (stab.trainRatio ?? 0.75)) * 100)}%) · {stab.testPeriod}</span>
                                 </div>
                                 <div className="flex items-center gap-3">
-                                  <div className="bg-slate-950/50 rounded-xl p-2 px-3 text-center border border-slate-800">
-                                    <p className="text-[9px] text-slate-500 uppercase mb-0.5">Score PSI (Dev)</p>
-                                    <p className="text-xs font-bold font-mono text-indigo-400">
+                                  <div className="bg-indigo-50/60 rounded-xl p-2 px-3 text-center border border-indigo-200">
+                                    <p className="text-[9px] text-slate-600 uppercase mb-0.5">Score PSI (Dev)</p>
+                                    <p className="text-xs font-bold font-mono text-indigo-600">
                                       {typeof stab.scorePsi === 'number' ? stab.scorePsi.toFixed(4) : '—'}
                                     </p>
                                   </div>
                                   {stab.featureCsi && Object.keys(stab.featureCsi).length > 0 && (
                                     <div className="flex-1 overflow-x-auto">
-                                      <p className="text-[8px] text-slate-500 uppercase mb-1">Feature CSI (Dev)</p>
+                                      <p className="text-[8px] text-slate-600 uppercase mb-1">Feature CSI (Dev)</p>
                                       <div className="flex flex-wrap gap-1.5">
                                         {Object.entries(stab.featureCsi).map(([feat, csiVal]: [string, any]) => (
-                                          <span key={feat} className="text-[9px] font-mono px-2 py-0.5 rounded bg-slate-950/60 border border-slate-800 text-slate-300">
-                                            <span className="text-slate-500">{featLabels[feat] || feat}:</span> {typeof csiVal === 'number' ? csiVal.toFixed(4) : csiVal}
+                                          <span key={feat} className="text-[9px] font-mono px-2 py-0.5 rounded bg-indigo-50/60 border border-indigo-200 text-slate-700">
+                                            <span className="text-slate-600">{featLabels[feat] || feat}:</span> {typeof csiVal === 'number' ? csiVal.toFixed(4) : csiVal}
                                           </span>
                                         ))}
                                       </div>
@@ -1541,34 +1541,34 @@ export default function Dashboard() {
                 </div>
 
                 {/* Thresholds Config */}
-                <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 space-y-4">
-                  <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider bg-rose-500/10 px-2 py-0.5 rounded">📐 C. Monitoring Thresholds</span>
+                <div className="bg-white border border-indigo-200 rounded-2xl p-4 space-y-4">
+                  <span className="text-[10px] font-bold text-rose-700 uppercase tracking-wider bg-rose-50 px-2 py-0.5 rounded">📐 C. Monitoring Thresholds</span>
 
                   <div className="space-y-2">
-                    <p className="text-[9px] text-amber-400 font-bold uppercase">PSI Thresholds</p>
+                    <p className="text-[9px] text-amber-800 font-bold uppercase">PSI Thresholds</p>
                     {[
-                      { k: 'PSI Warning', v: 'psi_warning', color: 'text-amber-400' },
-                      { k: 'PSI Critical', v: 'psi_critical', color: 'text-rose-400' },
+                      { k: 'PSI Warning', v: 'psi_warning', color: 'text-amber-800' },
+                      { k: 'PSI Critical', v: 'psi_critical', color: 'text-rose-700' },
                     ].map(({ k, v, color }) => (
                       <div key={k} className="flex items-center justify-between">
-                        <label className="text-[11px] text-slate-400">{k}:</label>
+                        <label className="text-[11px] text-slate-600">{k}:</label>
                         <input type="text" value={thresholds[v as keyof typeof thresholds]}
                           onChange={e => setThresholds(p => ({ ...p, [v]: e.target.value }))}
-                          className={`bg-slate-900 border border-slate-700 px-2 py-1 rounded text-xs font-mono ${color} w-20 text-right outline-none focus:border-indigo-500`} />
+                          className={`bg-white border border-indigo-200 px-2 py-1 rounded text-xs font-mono ${color} w-20 text-right outline-none focus:border-indigo-500`} />
                       </div>
                     ))}
                   </div>
 
                   <div className="space-y-2">
-                    <p className="text-[9px] text-emerald-400 font-bold uppercase">Performance Minimums</p>
+                    <p className="text-[9px] text-emerald-700 font-bold uppercase">Performance Minimums</p>
                     {[
                       { k: 'Gini Min', v: 'gini_min' }, { k: 'AUC Min', v: 'auc_min' }, { k: 'KS Min', v: 'ks_min' },
                     ].map(({ k, v }) => (
                       <div key={k} className="flex items-center justify-between">
-                        <label className="text-[11px] text-slate-400">{k}:</label>
+                        <label className="text-[11px] text-slate-600">{k}:</label>
                         <input type="text" value={thresholds[v as keyof typeof thresholds]}
                           onChange={e => setThresholds(p => ({ ...p, [v]: e.target.value }))}
-                          className="bg-slate-900 border border-slate-700 px-2 py-1 rounded text-xs font-mono text-emerald-400 w-20 text-right outline-none focus:border-indigo-500" />
+                          className="bg-white border border-indigo-200 px-2 py-1 rounded text-xs font-mono text-emerald-700 w-20 text-right outline-none focus:border-indigo-500" />
                       </div>
                     ))}
                   </div>
@@ -1576,15 +1576,15 @@ export default function Dashboard() {
                   {/* Per-Feature CSI — Dynamic */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <p className="text-[9px] text-indigo-400 font-bold uppercase">CSI per Feature</p>
+                      <p className="text-[9px] text-indigo-600 font-bold uppercase">CSI per Feature</p>
                       <button onClick={addCsiFeature}
-                        className="text-[9px] px-2 py-1 bg-indigo-600/20 hover:bg-indigo-600/40 border border-indigo-500/30 text-indigo-400 rounded-lg font-bold transition">
+                        className="text-[9px] px-2 py-1 bg-indigo-100 hover:bg-indigo-200 border border-indigo-200 text-indigo-600 rounded-lg font-bold transition">
                         + เพิ่ม Feature
                       </button>
                     </div>
 
                     {csiFeatures.map((feat, idx) => (
-                      <div key={idx} className="bg-slate-950/50 border border-slate-800/60 rounded-xl p-3 space-y-2">
+                      <div key={idx} className="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3 space-y-2">
                         {/* Row 1: Feature Key + Label + Delete */}
                         <div className="flex items-start gap-2">
                           <div className="flex-1 space-y-1.5">
@@ -1596,7 +1596,7 @@ export default function Dashboard() {
                                   value={feat.key}
                                   onChange={e => updateCsiFeature(idx, 'key', e.target.value)}
                                   placeholder="e.g. debt_ratio"
-                                  className="w-full bg-slate-900 border border-slate-700 px-2 py-1 rounded text-[10px] font-mono text-emerald-400 outline-none focus:border-indigo-500 placeholder-slate-700"
+                                  className="w-full bg-white border border-indigo-200 px-2 py-1 rounded text-[10px] font-mono text-emerald-700 outline-none focus:border-indigo-500 placeholder-slate-400"
                                 />
                               </div>
                               <div className="flex-1">
@@ -1606,7 +1606,7 @@ export default function Dashboard() {
                                   value={feat.label}
                                   onChange={e => updateCsiFeature(idx, 'label', e.target.value)}
                                   placeholder="e.g. DTI Ratio"
-                                  className="w-full bg-slate-900 border border-slate-700 px-2 py-1 rounded text-[10px] text-slate-200 outline-none focus:border-indigo-500 placeholder-slate-700"
+                                  className="w-full bg-white border border-indigo-200 px-2 py-1 rounded text-[10px] text-slate-900 outline-none focus:border-indigo-500 placeholder-slate-400"
                                 />
                               </div>
                               <div className="w-16">
@@ -1615,7 +1615,7 @@ export default function Dashboard() {
                                   type="text"
                                   value={feat.threshold}
                                   onChange={e => updateCsiFeature(idx, 'threshold', e.target.value)}
-                                  className="w-full bg-slate-900 border border-slate-700 px-1.5 py-1 rounded text-[10px] font-mono text-rose-400 text-right outline-none focus:border-indigo-500"
+                                  className="w-full bg-white border border-indigo-200 px-1.5 py-1 rounded text-[10px] font-mono text-rose-700 text-right outline-none focus:border-indigo-500"
                                 />
                               </div>
                             </div>
@@ -1627,12 +1627,12 @@ export default function Dashboard() {
                                 value={feat.source}
                                 onChange={e => updateCsiFeature(idx, 'source', e.target.value)}
                                 placeholder="e.g. WOE-transformed — อัตราส่วนหนี้ต่อรายได้..."
-                                className="w-full bg-slate-900 border border-slate-700 px-2 py-1 rounded text-[9px] text-slate-400 outline-none focus:border-indigo-500 placeholder-slate-700"
+                                className="w-full bg-white border border-indigo-200 px-2 py-1 rounded text-[9px] text-slate-600 outline-none focus:border-indigo-500 placeholder-slate-400"
                               />
                             </div>
                           </div>
                           <button onClick={() => removeCsiFeature(idx)}
-                            className="mt-4 text-[10px] px-2 py-1 bg-rose-900/20 hover:bg-rose-900/40 border border-rose-500/20 text-rose-400 rounded-lg transition">
+                            className="mt-4 text-[10px] px-2 py-1 bg-rose-100 hover:bg-rose-100 border border-rose-200 text-rose-700 rounded-lg transition">
                             ✕
                           </button>
                         </div>
@@ -1642,7 +1642,7 @@ export default function Dashboard() {
                           <div className="flex items-center gap-2 mb-1">
                             <p className="text-[8px] text-slate-600">Bin Boundaries ({feat.bins.length} ค่า → {feat.bins.length + 1} pools)</p>
                             <button onClick={() => addCsiBin(idx)}
-                              className="text-[8px] px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-400 rounded transition">+ bin</button>
+                              className="text-[8px] px-1.5 py-0.5 bg-indigo-50 hover:bg-indigo-100 text-slate-600 rounded transition">+ bin</button>
                           </div>
                           {feat.bins.length === 0 ? (
                             <p className="text-[9px] text-slate-700 italic">ยังไม่มี bin — คลิก + bin เพื่อเพิ่ม (จะใช้ decile method อัตโนมัติ)</p>
@@ -1654,10 +1654,10 @@ export default function Dashboard() {
                                     type="text"
                                     value={b}
                                     onChange={e => updateCsiBin(idx, bi, e.target.value)}
-                                    className="bg-slate-900 border border-slate-700 px-1.5 py-1 rounded text-[9px] font-mono text-indigo-400 w-20 text-center outline-none focus:border-indigo-500"
+                                    className="bg-white border border-indigo-200 px-1.5 py-1 rounded text-[9px] font-mono text-indigo-600 w-20 text-center outline-none focus:border-indigo-500"
                                   />
                                   <button onClick={() => removeCsiBin(idx, bi)}
-                                    className="text-[8px] text-slate-600 hover:text-rose-400 transition">✕</button>
+                                    className="text-[8px] text-slate-600 hover:text-rose-800 transition">✕</button>
                                 </div>
                               ))}
                             </div>
@@ -1673,7 +1673,7 @@ export default function Dashboard() {
 
                   <div className="flex gap-2 pt-1">
                     <button onClick={saveConfig} disabled={isSavingConfig}
-                      className="flex-1 py-2 px-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 rounded-xl text-xs font-bold transition disabled:opacity-50">
+                      className="flex-1 py-2 px-3 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-slate-900 rounded-xl text-xs font-bold transition disabled:opacity-50">
                       {isSavingConfig ? 'กำลังบันทึก...' : '💾 Save Config'}
                     </button>
                   </div>
@@ -1683,22 +1683,22 @@ export default function Dashboard() {
               {/* Center + Right: Simulation */}
               <div className="xl:col-span-2 space-y-5">
                 {/* Scorecard / Model Structure Reference */}
-                <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5">
+                <div className="bg-white border border-indigo-200 rounded-2xl p-5">
                   <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-sm font-bold text-slate-200">
+                    <h2 className="text-sm font-bold text-slate-900">
                       📋 {(model as any)?.modelTable ? 'Model Structure (Pools & Points)' : 'Scorecard Reference'}
                     </h2>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono font-bold text-slate-400 bg-slate-950/60 px-2 py-0.5 rounded border border-slate-800">
+                      <span className="text-[10px] font-mono font-bold text-slate-600 bg-indigo-50/60 px-2 py-0.5 rounded border border-indigo-200">
                         {(model as any)?.modelTable?.source || ((model as any)?.modelTable ? 'คำนวณโดยระบบจาก Baseline' : 'จากไฟล์รายงานโมเดล (Model Report)')}
                       </span>
                       {((model as any)?.modelTable?.base_points !== undefined || model?.scoring?.base_points !== undefined) && (
-                        <span className="text-[10px] font-mono font-bold text-indigo-400 bg-slate-950/60 px-2 py-0.5 rounded border border-slate-800">
+                        <span className="text-[10px] font-mono font-bold text-indigo-600 bg-indigo-50/60 px-2 py-0.5 rounded border border-indigo-200">
                           Base Points = {(model as any)?.modelTable?.base_points ?? model?.scoring?.base_points}
                         </span>
                       )}
                       {(model as any)?.modelTable?.totalIV !== undefined && (
-                        <span className="text-[10px] font-mono font-bold text-emerald-400 bg-slate-950/60 px-2 py-0.5 rounded border border-slate-800">
+                        <span className="text-[10px] font-mono font-bold text-emerald-700 bg-indigo-50/60 px-2 py-0.5 rounded border border-indigo-200">
                           Total IV = {(model as any).modelTable.totalIV.toFixed(4)}
                         </span>
                       )}
@@ -1719,21 +1719,21 @@ export default function Dashboard() {
                           {Object.entries(grouped).map(([varName, pRows]) => (
                             <div key={varName}>
                               <div className="flex items-center justify-between mb-2">
-                                <p className="text-[11px] font-bold text-slate-300">{featLabels[varName] || varName}</p>
+                                <p className="text-[11px] font-bold text-slate-700">{featLabels[varName] || varName}</p>
                                 <div className="flex items-center gap-2">
                                   {(() => {
                                     const varIv = (model as any)?.ivSummary?.[varName]?.iv;
                                     if (varIv !== undefined && varIv !== null) {
-                                      const ivColor = varIv >= 0.30 ? 'text-emerald-400' : varIv >= 0.10 ? 'text-blue-400' : varIv >= 0.02 ? 'text-amber-400' : 'text-slate-500';
+                                      const ivColor = varIv >= 0.30 ? 'text-emerald-700' : varIv >= 0.10 ? 'text-blue-700' : varIv >= 0.02 ? 'text-amber-800' : 'text-slate-600';
                                       return (
-                                        <span className={`text-[10px] font-mono font-bold ${ivColor} bg-slate-950/60 px-2 py-0.5 rounded border border-slate-800`}>
+                                        <span className={`text-[10px] font-mono font-bold ${ivColor} bg-indigo-50/60 px-2 py-0.5 rounded border border-indigo-200`}>
                                           IV = {varIv.toFixed(4)}
                                         </span>
                                       );
                                     }
                                     return null;
                                   })()}
-                                  <span className="text-[10px] font-mono text-slate-500 bg-slate-950/60 px-2 py-0.5 rounded border border-slate-800">
+                                  <span className="text-[10px] font-mono text-slate-600 bg-indigo-50/60 px-2 py-0.5 rounded border border-indigo-200">
                                     {pRows.length} pools
                                   </span>
                                 </div>
@@ -1741,16 +1741,16 @@ export default function Dashboard() {
                               <div className="overflow-x-auto">
                                 <table className="w-full text-[10px]">
                                   <thead>
-                                    <tr className="border-b border-slate-800">
-                                      <th className="text-left pb-1 text-slate-500 font-medium">Pool ID</th>
-                                      <th className="text-left pb-1 text-slate-500 font-medium">Range / Categories</th>
-                                      <th className="text-right pb-1 text-slate-500 font-medium">Points</th>
-                                      <th className="text-right pb-1 text-slate-500 font-medium">Count</th>
-                                      <th className="text-right pb-1 text-slate-500 font-medium">สัดส่วน</th>
-                                      <th className="text-right pb-1 text-slate-500 font-medium">Bad Count</th>
-                                      <th className="text-right pb-1 text-slate-500 font-medium">Bad Rate</th>
-                                      <th className="text-right pb-1 text-slate-500 font-medium">WOE</th>
-                                      <th className="text-right pb-1 text-slate-500 font-medium">IV</th>
+                                    <tr className="border-b border-indigo-200">
+                                      <th className="text-left pb-1 text-slate-600 font-medium">Pool ID</th>
+                                      <th className="text-left pb-1 text-slate-600 font-medium">Range / Categories</th>
+                                      <th className="text-right pb-1 text-slate-600 font-medium">Points</th>
+                                      <th className="text-right pb-1 text-slate-600 font-medium">Count</th>
+                                      <th className="text-right pb-1 text-slate-600 font-medium">สัดส่วน</th>
+                                      <th className="text-right pb-1 text-slate-600 font-medium">Bad Count</th>
+                                      <th className="text-right pb-1 text-slate-600 font-medium">Bad Rate</th>
+                                      <th className="text-right pb-1 text-slate-600 font-medium">WOE</th>
+                                      <th className="text-right pb-1 text-slate-600 font-medium">IV</th>
                                     </tr>
                                   </thead>
                                   <tbody>
@@ -1761,28 +1761,28 @@ export default function Dashboard() {
                                           ' – ' +
                                           (r.upper !== null && r.upper !== undefined ? `${r.upper}` : '+∞');
                                       return (
-                                        <tr key={i} className="border-b border-slate-800/40 hover:bg-slate-800/20">
-                                          <td className="py-1 text-slate-300 font-mono">{r.pool_id || `P${i + 1}`}</td>
-                                          <td className="py-1 text-slate-300">{rangeText}</td>
-                                          <td className={`py-1 text-right font-mono font-bold ${(r.points ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                                        <tr key={i} className="border-b border-indigo-100 hover:bg-indigo-50/50">
+                                          <td className="py-1 text-slate-700 font-mono">{r.pool_id || `P${i + 1}`}</td>
+                                          <td className="py-1 text-slate-700">{rangeText}</td>
+                                          <td className={`py-1 text-right font-mono font-bold ${(r.points ?? 0) >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
                                             {(r.points ?? 0) >= 0 ? '+' : ''}{r.points}
                                           </td>
-                                          <td className="py-1 text-right font-mono text-slate-400">
+                                          <td className="py-1 text-right font-mono text-slate-600">
                                             {typeof r.count === 'number' ? r.count.toLocaleString() : (r.count !== undefined && r.count !== null ? r.count : '—')}
                                           </td>
-                                          <td className="py-1 text-right font-mono text-slate-400">
+                                          <td className="py-1 text-right font-mono text-slate-600">
                                             {typeof r.share === 'number' ? `${(r.share * 100).toFixed(1)}%` : '—'}
                                           </td>
-                                          <td className="py-1 text-right font-mono text-slate-400">
+                                          <td className="py-1 text-right font-mono text-slate-600">
                                             {typeof r.badCount === 'number' ? r.badCount.toLocaleString() : '—'}
                                           </td>
-                                          <td className="py-1 text-right font-mono text-slate-400">
+                                          <td className="py-1 text-right font-mono text-slate-600">
                                             {typeof r.badRate === 'number' ? `${(r.badRate * 100).toFixed(2)}%` : '—'}
                                           </td>
-                                          <td className="py-1 text-right font-mono text-slate-400">
+                                          <td className="py-1 text-right font-mono text-slate-600">
                                             {typeof r.woe === 'number' ? r.woe.toFixed(4) : '—'}
                                           </td>
-                                          <td className="py-1 text-right font-mono text-slate-400">
+                                          <td className="py-1 text-right font-mono text-slate-600">
                                             {typeof r.iv === 'number' ? r.iv.toFixed(4) : '—'}
                                           </td>
                                         </tr>
@@ -1805,11 +1805,11 @@ export default function Dashboard() {
                             const ivEntry = (model as any)?.ivSummary?.[feat];
                             if (!sc) return null;
                             const iv = ivEntry?.iv ?? null;
-                            const ivColor = iv === null ? 'text-slate-500'
-                              : iv >= 0.30 ? 'text-emerald-400'
-                              : iv >= 0.10 ? 'text-blue-400'
-                              : iv >= 0.02 ? 'text-amber-400'
-                              : 'text-slate-500';
+                            const ivColor = iv === null ? 'text-slate-600'
+                              : iv >= 0.30 ? 'text-emerald-700'
+                              : iv >= 0.10 ? 'text-blue-700'
+                              : iv >= 0.02 ? 'text-amber-800'
+                              : 'text-slate-600';
                             const ivStrength = iv === null ? '—'
                               : iv >= 0.30 ? 'Strong'
                               : iv >= 0.10 ? 'Medium'
@@ -1818,9 +1818,9 @@ export default function Dashboard() {
                             return (
                               <div key={feat}>
                                 <div className="flex items-center justify-between mb-2">
-                                  <p className="text-[11px] font-bold text-slate-300">{featLabels[feat] || feat}</p>
+                                  <p className="text-[11px] font-bold text-slate-700">{featLabels[feat] || feat}</p>
                                   {iv !== null && (
-                                    <span className={`text-[10px] font-mono font-bold ${ivColor} bg-slate-950/60 px-2 py-0.5 rounded border border-slate-800`}>
+                                    <span className={`text-[10px] font-mono font-bold ${ivColor} bg-indigo-50/60 px-2 py-0.5 rounded border border-indigo-200`}>
                                       IV = {iv.toFixed(4)}&nbsp;·&nbsp;{ivStrength}
                                     </span>
                                   )}
@@ -1828,22 +1828,22 @@ export default function Dashboard() {
                                 <div className="overflow-x-auto">
                                   <table className="w-full text-[10px]">
                                     <thead>
-                                      <tr className="border-b border-slate-800">
-                                        <th className="text-left pb-1 text-slate-500 font-medium">Bin</th>
-                                        <th className="text-right pb-1 text-slate-500 font-medium">Count</th>
-                                        <th className="text-right pb-1 text-slate-500 font-medium">WOE</th>
-                                        <th className="text-right pb-1 text-slate-500 font-medium">Points</th>
-                                        <th className="text-right pb-1 text-slate-500 font-medium">Bad Rate</th>
+                                      <tr className="border-b border-indigo-200">
+                                        <th className="text-left pb-1 text-slate-600 font-medium">Bin</th>
+                                        <th className="text-right pb-1 text-slate-600 font-medium">Count</th>
+                                        <th className="text-right pb-1 text-slate-600 font-medium">WOE</th>
+                                        <th className="text-right pb-1 text-slate-600 font-medium">Points</th>
+                                        <th className="text-right pb-1 text-slate-600 font-medium">Bad Rate</th>
                                       </tr>
                                     </thead>
                                     <tbody>
                                       {sc.bin_labels.map((label: string, i: number) => (
-                                        <tr key={i} className="border-b border-slate-800/40 hover:bg-slate-800/20">
-                                          <td className="py-1 text-slate-300">{label}</td>
-                                          <td className="py-1 text-right font-mono text-slate-500">{sc.count?.[i] ?? '—'}</td>
-                                          <td className={`py-1 text-right font-mono ${(sc.woe[i] ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{(sc.woe[i] ?? 0).toFixed(4)}</td>
-                                          <td className={`py-1 text-right font-mono font-bold ${(sc.points[i] ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{(sc.points[i] ?? 0) >= 0 ? '+' : ''}{sc.points[i]}</td>
-                                          <td className="py-1 text-right font-mono text-slate-400">{((sc.bad_rate[i] ?? 0) * 100).toFixed(1)}%</td>
+                                        <tr key={i} className="border-b border-indigo-100 hover:bg-indigo-50/50">
+                                          <td className="py-1 text-slate-700">{label}</td>
+                                          <td className="py-1 text-right font-mono text-slate-600">{sc.count?.[i] ?? '—'}</td>
+                                          <td className={`py-1 text-right font-mono ${(sc.woe[i] ?? 0) >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>{(sc.woe[i] ?? 0).toFixed(4)}</td>
+                                          <td className={`py-1 text-right font-mono font-bold ${(sc.points[i] ?? 0) >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>{(sc.points[i] ?? 0) >= 0 ? '+' : ''}{sc.points[i]}</td>
+                                          <td className="py-1 text-right font-mono text-slate-600">{((sc.bad_rate[i] ?? 0) * 100).toFixed(1)}%</td>
                                         </tr>
                                       ))}
                                     </tbody>
@@ -1857,8 +1857,8 @@ export default function Dashboard() {
                     }
 
                     return (
-                      <div className="bg-slate-950/40 border border-slate-800/60 rounded-xl p-4 text-center">
-                        <p className="text-xs text-slate-500 italic">ไม่มีข้อมูลโครงสร้างโมเดล (Scorecard / Model Table)</p>
+                      <div className="bg-indigo-50/50 border border-indigo-100 rounded-xl p-4 text-center">
+                        <p className="text-xs text-slate-600 italic">ไม่มีข้อมูลโครงสร้างโมเดล (Scorecard / Model Table)</p>
                       </div>
                     );
                   })()}
@@ -1866,44 +1866,44 @@ export default function Dashboard() {
 
                 {/* IV Summary */}
                 {(model as any)?.ivSummary && (
-                  <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5">
+                  <div className="bg-white border border-indigo-200 rounded-2xl p-5">
                     <div className="flex items-center justify-between mb-1">
-                      <h2 className="text-sm font-bold text-slate-200">📊 Information Value (IV) Summary</h2>
-                      <span className="text-[10px] font-mono text-slate-400 bg-slate-950/60 px-2 py-0.5 rounded border border-slate-800">
+                      <h2 className="text-sm font-bold text-slate-900">📊 Information Value (IV) Summary</h2>
+                      <span className="text-[10px] font-mono text-slate-600 bg-indigo-50/60 px-2 py-0.5 rounded border border-indigo-200">
                         {(model as any)?.modelTable ? 'คำนวณโดยระบบจาก Baseline' : 'จาก ascore_model_report.xlsx · Sheet: IV Summary'}
                       </span>
                     </div>
-                    <p className="text-[9px] text-slate-500 mb-4">
+                    <p className="text-[9px] text-slate-600 mb-4">
                       {(model as any)?.modelTable ? 'คำนวณโดยระบบจาก Baseline · ครอบคลุมทุกตัวแปรในโมเดล' : 'จาก ascore_model_report.xlsx · Sheet: IV Summary — ครอบคลุมทุกตัวแปรที่พิจารณา'}
                     </p>
                     <table className="w-full text-[10px]">
                       <thead>
-                        <tr className="border-b border-slate-800">
-                          <th className="text-left pb-2 text-slate-500 font-medium">Variable</th>
-                          <th className="text-right pb-2 text-slate-500 font-medium">IV</th>
-                          <th className="text-right pb-2 text-slate-500 font-medium">Bins</th>
-                          <th className="text-left pb-2 text-slate-500 font-medium pl-3">Strength</th>
-                          <th className="text-center pb-2 text-slate-500 font-medium">In Model</th>
+                        <tr className="border-b border-indigo-200">
+                          <th className="text-left pb-2 text-slate-600 font-medium">Variable</th>
+                          <th className="text-right pb-2 text-slate-600 font-medium">IV</th>
+                          <th className="text-right pb-2 text-slate-600 font-medium">Bins</th>
+                          <th className="text-left pb-2 text-slate-600 font-medium pl-3">Strength</th>
+                          <th className="text-center pb-2 text-slate-600 font-medium">In Model</th>
                         </tr>
                       </thead>
                       <tbody>
                         {Object.entries((model as any).ivSummary as Record<string, any>).map(([varName, entry]) => {
                           const iv = entry.iv as number;
                           const inModel = entry.usedInModel as boolean;
-                          const ivColor = iv >= 0.30 ? 'text-emerald-400'
-                            : iv >= 0.10 ? 'text-blue-400'
-                            : iv >= 0.02 ? 'text-amber-400'
-                            : 'text-slate-500';
+                          const ivColor = iv >= 0.30 ? 'text-emerald-700'
+                            : iv >= 0.10 ? 'text-blue-700'
+                            : iv >= 0.02 ? 'text-amber-800'
+                            : 'text-slate-600';
                           const barW = Math.min(iv / 0.5 * 100, 100);
                           return (
-                            <tr key={varName} className={`border-b border-slate-800/40 ${inModel ? '' : 'opacity-60'}`}>
-                              <td className="py-1.5 font-mono text-slate-300">
-                                {inModel && <span className="mr-1 text-indigo-400">✓</span>}
+                            <tr key={varName} className={`border-b border-indigo-100 ${inModel ? '' : 'opacity-60'}`}>
+                              <td className="py-1.5 font-mono text-slate-700">
+                                {inModel && <span className="mr-1 text-indigo-600">✓</span>}
                                 {varName}
                               </td>
                               <td className="py-1.5 text-right">
                                 <div className="flex items-center justify-end gap-2">
-                                  <div className="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                  <div className="w-16 h-1.5 bg-indigo-50 rounded-full overflow-hidden">
                                     <div className={`h-full rounded-full ${
                                       iv >= 0.30 ? 'bg-emerald-500' : iv >= 0.10 ? 'bg-blue-500' : 'bg-amber-500'
                                     }`} style={{ width: `${barW}%` }} />
@@ -1911,7 +1911,7 @@ export default function Dashboard() {
                                   <span className={`font-mono font-bold ${ivColor} w-12 text-right`}>{iv.toFixed(4)}</span>
                                 </div>
                               </td>
-                              <td className="py-1.5 text-right text-slate-500">{entry.numBins}</td>
+                              <td className="py-1.5 text-right text-slate-600">{entry.numBins}</td>
                               <td className={`py-1.5 pl-3 ${ivColor}`}>{entry.strength}</td>
                               <td className="py-1.5 text-center">{inModel ? '✓' : '—'}</td>
                             </tr>
@@ -1919,7 +1919,7 @@ export default function Dashboard() {
                         })}
                       </tbody>
                     </table>
-                    <div className="mt-3 pt-3 border-t border-slate-800/60 grid grid-cols-4 gap-2 text-[9px] text-slate-600">
+                    <div className="mt-3 pt-3 border-t border-indigo-100 grid grid-cols-4 gap-2 text-[9px] text-slate-600">
                       <span>IV &lt; 0.02 → Negligible</span>
                       <span>0.02–0.10 → Weak</span>
                       <span>0.10–0.30 → Medium</span>
@@ -1929,20 +1929,20 @@ export default function Dashboard() {
                 )}
 
                 {/* Feature Distribution */}
-                <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5">
-                  <h2 className="text-sm font-bold text-slate-200 mb-4">📊 Baseline Feature Distribution</h2>
+                <div className="bg-white border border-indigo-200 rounded-2xl p-5">
+                  <h2 className="text-sm font-bold text-slate-900 mb-4">📊 Baseline Feature Distribution</h2>
                   <div className="grid grid-cols-3 gap-4">
                     {Object.keys(model?.baseline?.feature_stats || model?.featureRegistry || scorecard).map(feat => {
                       const fs = model?.baseline?.feature_stats?.[feat];
                       if (!fs) return null;
                       return (
-                        <div key={feat} className="bg-slate-950/40 rounded-xl p-3">
-                          <p className="text-[10px] font-bold text-slate-300 mb-2">{featLabels[feat]}</p>
+                        <div key={feat} className="bg-indigo-50/50 rounded-xl p-3">
+                          <p className="text-[10px] font-bold text-slate-700 mb-2">{featLabels[feat]}</p>
                           <div className="space-y-1">
                             {[['Mean', fs.mean], ['Std', fs.std], ['P25', fs.p25], ['P50', fs.p50], ['P75', fs.p75]].map(([k, v]) => (
                               <div key={k} className="flex justify-between text-[10px]">
-                                <span className="text-slate-500">{k}:</span>
-                                <span className="text-slate-300 font-mono">{typeof v === 'number' ? v.toLocaleString() : v}</span>
+                                <span className="text-slate-600">{k}:</span>
+                                <span className="text-slate-700 font-mono">{typeof v === 'number' ? v.toLocaleString() : v}</span>
                               </div>
                             ))}
                           </div>
@@ -1954,29 +1954,29 @@ export default function Dashboard() {
 
                 {/* Score Distribution — จาก ascore_model_report.xlsx */}
                 {model?.baseline?.score_distribution && (
-                  <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5">
-                    <h2 className="text-sm font-bold text-slate-200 mb-1">📐 Score Distribution</h2>
-                    <p className="text-[9px] text-slate-500 mb-4">จาก ascore_model_report.xlsx · Baseline scorecard distribution (n = {model.baseline.sample_size})</p>
+                  <div className="bg-white border border-indigo-200 rounded-2xl p-5">
+                    <h2 className="text-sm font-bold text-slate-900 mb-1">📐 Score Distribution</h2>
+                    <p className="text-[9px] text-slate-600 mb-4">จาก ascore_model_report.xlsx · Baseline scorecard distribution (n = {model.baseline.sample_size})</p>
                     <div className="grid grid-cols-3 gap-3 mb-4">
-                      <div className="bg-slate-950/50 rounded-xl p-3 text-center">
-                        <p className="text-[9px] text-slate-500 uppercase mb-1">Mean</p>
-                        <p className="text-lg font-bold font-mono text-indigo-400">{model.baseline.score_distribution.mean?.toFixed(1)}</p>
+                      <div className="bg-indigo-50/60 rounded-xl p-3 text-center">
+                        <p className="text-[9px] text-slate-600 uppercase mb-1">Mean</p>
+                        <p className="text-lg font-bold font-mono text-indigo-600">{model.baseline.score_distribution.mean?.toFixed(1)}</p>
                       </div>
-                      <div className="bg-slate-950/50 rounded-xl p-3 text-center">
-                        <p className="text-[9px] text-slate-500 uppercase mb-1">Min</p>
-                        <p className="text-lg font-bold font-mono text-rose-400">{model.baseline.score_distribution.min?.toFixed(1)}</p>
+                      <div className="bg-indigo-50/60 rounded-xl p-3 text-center">
+                        <p className="text-[9px] text-slate-600 uppercase mb-1">Min</p>
+                        <p className="text-lg font-bold font-mono text-rose-700">{model.baseline.score_distribution.min?.toFixed(1)}</p>
                       </div>
-                      <div className="bg-slate-950/50 rounded-xl p-3 text-center">
-                        <p className="text-[9px] text-slate-500 uppercase mb-1">Max</p>
-                        <p className="text-lg font-bold font-mono text-emerald-400">{model.baseline.score_distribution.max?.toFixed(1)}</p>
+                      <div className="bg-indigo-50/60 rounded-xl p-3 text-center">
+                        <p className="text-[9px] text-slate-600 uppercase mb-1">Max</p>
+                        <p className="text-lg font-bold font-mono text-emerald-700">{model.baseline.score_distribution.max?.toFixed(1)}</p>
                       </div>
                     </div>
-                    <p className="text-[9px] text-slate-500 uppercase tracking-widest mb-2">Decile Bounds</p>
+                    <p className="text-[9px] text-slate-600 uppercase tracking-widest mb-2">Decile Bounds</p>
                     <div className="flex flex-wrap gap-2">
                       {model.baseline.score_distribution.decile_bounds?.map((b: number, i: number) => (
-                        <div key={i} className="bg-slate-950/50 border border-slate-800 rounded-lg px-2.5 py-1.5 text-center">
+                        <div key={i} className="bg-indigo-50/60 border border-indigo-200 rounded-lg px-2.5 py-1.5 text-center">
                           <p className="text-[8px] text-slate-600">D{i + 1}</p>
-                          <p className="text-[11px] font-mono text-slate-300">{b.toFixed(2)}</p>
+                          <p className="text-[11px] font-mono text-slate-700">{b.toFixed(2)}</p>
                         </div>
                       ))}
                     </div>
@@ -1985,17 +1985,17 @@ export default function Dashboard() {
 
                 {/* KS Decile Table — จาก ascore_model_report.xlsx */}
                 {ksDecileTable.length > 0 && (
-                  <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5">
-                    <h2 className="text-sm font-bold text-slate-200 mb-1">📊 KS Decile Table</h2>
-                    <p className="text-[9px] text-slate-500 mb-4">
+                  <div className="bg-white border border-indigo-200 rounded-2xl p-5">
+                    <h2 className="text-sm font-bold text-slate-900 mb-1">📊 KS Decile Table</h2>
+                    <p className="text-[9px] text-slate-600 mb-4">
                       จาก ascore_model_report.xlsx · Test period {model?.baseline?.performance?.test?.period ?? '—'} · Max KS = {(maxKS * 100).toFixed(1)}%
                     </p>
                     <div className="overflow-x-auto">
                       <table className="w-full text-[10px]">
                         <thead>
-                          <tr className="border-b border-slate-800">
+                          <tr className="border-b border-indigo-200">
                             {['Decile', 'N', 'Bad', 'Good', 'Score Range', 'Bad Rate', 'Cum Bad', 'Cum Good', 'KS'].map((h, i) => (
-                              <th key={h} className={`pb-1 px-1.5 text-slate-500 font-medium ${i === 0 ? 'text-left' : 'text-right'}`}>{h}</th>
+                              <th key={h} className={`pb-1 px-1.5 text-slate-600 font-medium ${i === 0 ? 'text-left' : 'text-right'}`}>{h}</th>
                             ))}
                           </tr>
                         </thead>
@@ -2003,16 +2003,16 @@ export default function Dashboard() {
                           {ksDecileTable.map(row => {
                             const isMaxKS = row.ks === maxKS;
                             return (
-                              <tr key={row.decile} className={`border-b border-slate-800/40 hover:bg-slate-800/20 ${isMaxKS ? 'bg-indigo-500/5' : ''}`}>
-                                <td className="py-1 px-1.5 text-left text-slate-300 font-mono">{row.decile}</td>
-                                <td className="py-1 px-1.5 text-right font-mono text-slate-400">{row.n}</td>
-                                <td className="py-1 px-1.5 text-right font-mono text-rose-400">{row.bad}</td>
-                                <td className="py-1 px-1.5 text-right font-mono text-emerald-400">{row.good}</td>
-                                <td className="py-1 px-1.5 text-right font-mono text-slate-400">{row.minScore?.toFixed(1)}–{row.maxScore?.toFixed(1)}</td>
-                                <td className="py-1 px-1.5 text-right font-mono text-slate-300">{(row.badRate * 100).toFixed(1)}%</td>
-                                <td className="py-1 px-1.5 text-right font-mono text-slate-400">{(row.cumBad * 100).toFixed(1)}%</td>
-                                <td className="py-1 px-1.5 text-right font-mono text-slate-400">{(row.cumGood * 100).toFixed(1)}%</td>
-                                <td className={`py-1 px-1.5 text-right font-mono font-bold ${isMaxKS ? 'text-indigo-400' : 'text-slate-300'}`}>{(row.ks * 100).toFixed(1)}%</td>
+                              <tr key={row.decile} className={`border-b border-indigo-100 hover:bg-indigo-50/50 ${isMaxKS ? 'bg-indigo-50/70' : ''}`}>
+                                <td className="py-1 px-1.5 text-left text-slate-700 font-mono">{row.decile}</td>
+                                <td className="py-1 px-1.5 text-right font-mono text-slate-600">{row.n}</td>
+                                <td className="py-1 px-1.5 text-right font-mono text-rose-700">{row.bad}</td>
+                                <td className="py-1 px-1.5 text-right font-mono text-emerald-700">{row.good}</td>
+                                <td className="py-1 px-1.5 text-right font-mono text-slate-600">{row.minScore?.toFixed(1)}–{row.maxScore?.toFixed(1)}</td>
+                                <td className="py-1 px-1.5 text-right font-mono text-slate-700">{(row.badRate * 100).toFixed(1)}%</td>
+                                <td className="py-1 px-1.5 text-right font-mono text-slate-600">{(row.cumBad * 100).toFixed(1)}%</td>
+                                <td className="py-1 px-1.5 text-right font-mono text-slate-600">{(row.cumGood * 100).toFixed(1)}%</td>
+                                <td className={`py-1 px-1.5 text-right font-mono font-bold ${isMaxKS ? 'text-indigo-600' : 'text-slate-700'}`}>{(row.ks * 100).toFixed(1)}%</td>
                               </tr>
                             );
                           })}
@@ -2035,14 +2035,14 @@ export default function Dashboard() {
             <div className="space-y-6">
               {/* Duplicate upload warning */}
               {duplicateUploadWarning && (
-                <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-center justify-between gap-3 text-xs text-amber-300">
+                <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-center justify-between gap-3 text-xs text-amber-800">
                   <div className="flex items-center gap-2">
                     <span className="text-base">⚠️</span>
                     <span>คำเตือน: {duplicateUploadWarning}</span>
                   </div>
                   <button
                     onClick={() => setDuplicateUploadWarning(null)}
-                    className="text-amber-400 hover:text-amber-200 px-2 py-1 text-xs"
+                    className="text-amber-800 hover:text-amber-950 px-2 py-1 text-xs"
                   >
                     ✕
                   </button>
@@ -2051,13 +2051,13 @@ export default function Dashboard() {
 
               {/* Historical view banner */}
               {viewingHistoricalRun && (
-                <div className="bg-indigo-950/60 border border-indigo-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-indigo-950/30">
+                <div className="bg-indigo-100 border border-indigo-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-indigo-900/10">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-mono font-bold border border-indigo-500/30 flex items-center gap-1.5">
+                    <span className="text-xs px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-mono font-bold border border-indigo-200 flex items-center gap-1.5">
                       <span>🕒</span> ดูย้อนหลัง · {viewingHistoricalRun.fileName} · {formatAppDateTime(viewingHistoricalRun.uploadedAt)}
                     </span>
                     {!viewingHistoricalRun.hasDetail && (
-                      <span className="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-full font-medium">
+                      <span className="text-xs text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full font-medium">
                         ⚠️ ไม่มีรายละเอียด (บันทึกก่อนอัปเดต)
                       </span>
                     )}
@@ -2094,19 +2094,19 @@ export default function Dashboard() {
 
               {/* Legacy summary if viewing historical run without detail */}
               {viewingHistoricalRun && !viewingHistoricalRun.hasDetail && selectedLog && (
-                <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-4">
+                <div className="bg-white border border-indigo-200 rounded-2xl p-5 space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-sm font-bold text-slate-200">สรุปข้อมูลการรัน (บันทึกก่อนอัปเดต)</h4>
-                      <p className="text-xs text-slate-400 mt-0.5">{selectedLog.fileName} · {formatAppDateTime(selectedLog.uploadedAt)}</p>
+                      <h4 className="text-sm font-bold text-slate-900">สรุปข้อมูลการรัน (บันทึกก่อนอัปเดต)</h4>
+                      <p className="text-xs text-slate-600 mt-0.5">{selectedLog.fileName} · {formatAppDateTime(selectedLog.uploadedAt)}</p>
                     </div>
                     <Badge status={selectedLog.verdict} />
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <MetricCard label="PSI" value={selectedLog.results?.psi ?? null} color={selectedLog.results?.psi !== undefined && selectedLog.results.psi < psiWarningNum ? 'text-emerald-400' : 'text-amber-400'} />
-                    <MetricCard label="Processed / Total" value={`${(selectedLog.processedRows ?? selectedLog.rowCount).toLocaleString()} / ${selectedLog.rowCount.toLocaleString()}`} color="text-slate-200" />
-                    <MetricCard label="Trigger Action" value={selectedLog.triggerAction ?? '—'} color="text-indigo-400" />
-                    <MetricCard label="Anomaly Flagged" value={selectedLog.flaggedRows ? `${selectedLog.flaggedRows} แถว` : '—'} color="text-amber-400" />
+                    <MetricCard label="PSI" value={selectedLog.results?.psi ?? null} color={selectedLog.results?.psi !== undefined && selectedLog.results.psi < psiWarningNum ? 'text-emerald-700' : 'text-amber-800'} />
+                    <MetricCard label="Processed / Total" value={`${(selectedLog.processedRows ?? selectedLog.rowCount).toLocaleString()} / ${selectedLog.rowCount.toLocaleString()}`} color="text-slate-900" />
+                    <MetricCard label="Trigger Action" value={selectedLog.triggerAction ?? '—'} color="text-indigo-600" />
+                    <MetricCard label="Anomaly Flagged" value={selectedLog.flaggedRows ? `${selectedLog.flaggedRows} แถว` : '—'} color="text-amber-800" />
                   </div>
                 </div>
               )}
@@ -2114,18 +2114,18 @@ export default function Dashboard() {
               {/* Upload + baseline info row */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 {/* Active Model Info */}
-                <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
-                  <p className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider mb-3">Reference Dataset (คงที่)</p>
+                <div className="bg-white border border-indigo-200 rounded-2xl p-4">
+                  <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider mb-3">Reference Dataset (คงที่)</p>
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                      <span className="text-xs font-bold text-slate-200">{model?.name}</span>
-                      {currentVersion && <span className="text-[9px] font-mono text-slate-500">v{currentVersion}</span>}
+                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                      <span className="text-xs font-bold text-slate-900">{model?.name}</span>
+                      {currentVersion && <span className="text-[9px] font-mono text-slate-600">v{currentVersion}</span>}
                     </div>
                     {reference ? (
-                      <div className="text-[10px] text-slate-400 space-y-0.5 mt-2 font-mono">
-                        <p><span className="text-slate-500">ID:</span> {reference.referenceId} <span className="text-slate-600">v{reference.version}</span></p>
-                        <p><span className="text-slate-500">N:</span> {reference.rowCount.toLocaleString()} · <span className="text-slate-500">Bad:</span> {(reference.badRate * 100).toFixed(2)}%</p>
+                      <div className="text-[10px] text-slate-600 space-y-0.5 mt-2 font-mono">
+                        <p><span className="text-slate-600">ID:</span> {reference.referenceId} <span className="text-slate-600">v{reference.version}</span></p>
+                        <p><span className="text-slate-600">N:</span> {reference.rowCount.toLocaleString()} · <span className="text-slate-600">Bad:</span> {(reference.badRate * 100).toFixed(2)}%</p>
                         {(() => {
                           const pStart = reference.periodStart?.trim();
                           const pEnd = reference.periodEnd?.trim();
@@ -2143,12 +2143,12 @@ export default function Dashboard() {
                               periodDisplay = String(baselinePeriod).trim();
                             }
                           }
-                          return <p><span className="text-slate-500">ช่วง:</span> {periodDisplay}</p>;
+                          return <p><span className="text-slate-600">ช่วง:</span> {periodDisplay}</p>;
                         })()}
-                        <p title={reference.sha256}><span className="text-slate-500">sha256:</span> {reference.sha256.slice(0, 12)}…</p>
+                        <p title={reference.sha256}><span className="text-slate-600">sha256:</span> {reference.sha256.slice(0, 12)}…</p>
                       </div>
                     ) : (
-                      <p className="text-[10px] text-rose-400 mt-2">ไม่พบ Reference Dataset</p>
+                      <p className="text-[10px] text-rose-700 mt-2">ไม่พบ Reference Dataset</p>
                     )}
                     <p className="text-[9px] text-slate-600">
                       PSI/CSI ทุกครั้งเทียบกับข้อมูลชุดนี้ชุดเดียว — ดูค่าประสิทธิภาพโมเดล (AUC/Gini/KS) ได้ที่แท็บ 📋 Model Reference
@@ -2157,25 +2157,25 @@ export default function Dashboard() {
                 </div>
 
                 {/* Upload Zone */}
-                <div className="lg:col-span-2 bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
+                <div className="lg:col-span-2 bg-white border border-indigo-200 rounded-2xl p-4">
                   <div className="flex items-center justify-between mb-3">
-                    <p className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider">📤 Upload New Data for Monitoring</p>
+                    <p className="text-[10px] font-bold text-cyan-700 uppercase tracking-wider">📤 Upload New Data for Monitoring</p>
                     {!activeVer && (
-                      <span className="text-[10px] text-amber-400 font-mono bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded">
+                      <span className="text-[10px] text-amber-800 font-mono bg-amber-50 border border-amber-300 px-2 py-0.5 rounded">
                         ไม่มีเวอร์ชัน ACTIVE
                       </span>
                     )}
                   </div>
 
                   {!activeVer && (
-                    <div className="mb-4 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-3">
+                    <div className="mb-4 bg-amber-50 border border-amber-300 rounded-xl p-3.5 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-start gap-2.5">
                         <span className="text-lg leading-none">⚠️</span>
                         <div className="space-y-0.5">
-                          <p className="font-semibold text-amber-300">
+                          <p className="font-semibold text-amber-800">
                             โมเดล "{currentModelId}" ยังไม่มีเวอร์ชันที่เปิดใช้งาน (ACTIVE)
                           </p>
-                          <p className="text-[11px] text-amber-200/80 leading-relaxed">
+                          <p className="text-[11px] text-amber-800 leading-relaxed">
                             Monitoring ของโมเดลนี้จะใช้ไม่ได้จนกว่าจะเปิดใช้งานเวอร์ชันใหม่ กรุณาไปที่แท็บ Baseline Registry เพื่อเปิดใช้งานหรือเรียกกลับมาใช้งาน (Re-activate) เวอร์ชันที่ต้องการ
                           </p>
                         </div>
@@ -2198,43 +2198,43 @@ export default function Dashboard() {
                       }
                       fileInputRef.current?.click();
                     }}
-                    className={`border-2 border-dashed ${!activeVer ? 'border-amber-500/40 bg-amber-500/5' : 'border-slate-700 hover:border-indigo-500'} rounded-xl p-6 cursor-pointer transition-all text-center group`}
+                    className={`border-2 border-dashed ${!activeVer ? 'border-amber-300 bg-amber-50/70' : 'border-indigo-200 hover:border-indigo-500'} rounded-xl p-6 cursor-pointer transition-all text-center group`}
                   >
                     {isUploading ? (
-                      <div className="text-slate-400 text-sm animate-pulse">⏳ กำลังประมวลผล...</div>
+                      <div className="text-slate-600 text-sm animate-pulse">⏳ กำลังประมวลผล...</div>
                     ) : fileName ? (
                       <div>
-                        <p className="text-sm font-bold text-emerald-400">✅ {fileName}</p>
-                        <p className="text-xs text-slate-400">{rowCount.toLocaleString()} แถว — คลิกเพื่ออัปโหลดใหม่</p>
+                        <p className="text-sm font-bold text-emerald-700">✅ {fileName}</p>
+                        <p className="text-xs text-slate-600">{rowCount.toLocaleString()} แถว — คลิกเพื่ออัปโหลดใหม่</p>
                       </div>
                     ) : (
                       <div>
                         <p className="text-3xl mb-2 group-hover:scale-110 transition-transform">📂</p>
-                        <p className="text-sm text-slate-300 font-medium">คลิกเพื่อเลือก CSV</p>
+                        <p className="text-sm text-slate-700 font-medium">คลิกเพื่อเลือก CSV</p>
                         {(() => {
                           const expected = getModelExpectedColumns(activeVer || displayVer || model, csiFeatures);
                           return (
-                            <div className="text-[11px] text-slate-400 mt-2 space-y-1.5 text-left max-w-lg mx-auto bg-slate-950/60 p-2.5 rounded-lg border border-slate-800">
+                            <div className="text-[11px] text-slate-600 mt-2 space-y-1.5 text-left max-w-lg mx-auto bg-indigo-50/60 p-2.5 rounded-lg border border-indigo-200">
                               <p>
-                                <strong className="text-rose-400 font-semibold">• 🔴 จำเป็น (Required):</strong>{' '}
-                                <span className="font-mono text-slate-200">
+                                <strong className="text-rose-700 font-semibold">• 🔴 จำเป็น (Required):</strong>{' '}
+                                <span className="font-mono text-slate-900">
                                   {expected.requiredCols.length > 0 ? expected.requiredCols.join(', ') : 'คอลัมน์ตัวแปรโมเดล'}
                                 </span>{' '}
-                                <span className="text-[10px] text-rose-300/80">(ไฟล์ถูกปฏิเสธถ้าขาด)</span>
+                                <span className="text-[10px] text-rose-800">(ไฟล์ถูกปฏิเสธถ้าขาด)</span>
                               </p>
                               {expected.optionalFeatureCols.length > 0 && (
                                 <p>
-                                  <strong className="text-amber-400 font-semibold">• 🟡 ใช้ถ้ามี (Optional Monitored):</strong>{' '}
-                                  <span className="font-mono text-slate-300">
+                                  <strong className="text-amber-800 font-semibold">• 🟡 ใช้ถ้ามี (Optional Monitored):</strong>{' '}
+                                  <span className="font-mono text-slate-700">
                                     {expected.optionalFeatureCols.join(', ')}
                                   </span>{' '}
-                                  <span className="text-[10px] text-amber-300/80">(ขาดแล้วข้ามการตรวจ Drift ตัวนั้น)</span>
+                                  <span className="text-[10px] text-amber-800">(ขาดแล้วข้ามการตรวจ Drift ตัวนั้น)</span>
                                 </p>
                               )}
                               {expected.alternativeCols.length > 0 && (
                                 <p>
-                                  <strong className="text-slate-400 font-semibold">• ⚪ ทางเลือกอื่น (Alternatives / Metadata):</strong>{' '}
-                                  <span className="font-mono text-slate-300">
+                                  <strong className="text-slate-600 font-semibold">• ⚪ ทางเลือกอื่น (Alternatives / Metadata):</strong>{' '}
+                                  <span className="font-mono text-slate-700">
                                     {expected.alternativeCols.join(', ')}
                                   </span>
                                 </p>
@@ -2247,7 +2247,7 @@ export default function Dashboard() {
                   </div>
                   <input type="file" accept=".csv" ref={fileInputRef} onChange={handleFileUpload} className="hidden" />
                   {uploadError && (
-                    <div className="mt-3 p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-rose-300">
+                    <div className="mt-3 p-3 bg-rose-50 border border-rose-300 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs text-rose-800">
                       <p className="flex items-center gap-1.5">
                         <span>❌</span>
                         <span>{uploadError}</span>
@@ -2267,9 +2267,9 @@ export default function Dashboard() {
 
               {/* ── [1] Data Validation report (separate from drift) ── */}
               {validation && (
-                <div className={`border rounded-2xl p-4 ${validation.ok ? 'border-slate-800 bg-slate-900/60' : 'border-fuchsia-500/40 bg-fuchsia-500/5'}`}>
+                <div className={`border rounded-2xl p-4 ${validation.ok ? 'border-indigo-200 bg-white' : 'border-fuchsia-300 bg-fuchsia-50/70'}`}>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <p className="text-[10px] font-bold text-fuchsia-300 uppercase tracking-wider">🧾 ขั้นที่ 1 — ตรวจสอบความถูกต้องของข้อมูล (Data Validation)</p>
+                    <p className="text-[10px] font-bold text-fuchsia-800 uppercase tracking-wider">🧾 ขั้นที่ 1 — ตรวจสอบความถูกต้องของข้อมูล (Data Validation)</p>
                     {(() => {
                       if (!validation.ok) {
                         return <Badge status="FAIL" />;
@@ -2285,7 +2285,7 @@ export default function Dashboard() {
 
                       if (!hasRejected && !hasWarnings) {
                         return (
-                          <span className="text-[10px] px-2.5 py-0.5 rounded border font-bold bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
+                          <span className="text-[10px] px-2.5 py-0.5 rounded border font-bold bg-emerald-100 text-emerald-700 border-emerald-300">
                             ✅ PASS
                           </span>
                         );
@@ -2301,8 +2301,8 @@ export default function Dashboard() {
                       // - Yellow/Amber (Warning): rejectedPct >= warnRejPct or warnings exist
                       const isOrange = validation.rejectedPct >= critRejPct;
                       const badgeStyle = isOrange
-                        ? 'bg-orange-500/15 text-orange-400 border-orange-500/30'
-                        : 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+                        ? 'bg-orange-100 text-orange-800 border-orange-300'
+                        : 'bg-amber-100 text-amber-800 border-amber-300';
 
                       return (
                         <span className={`text-[10px] px-2.5 py-0.5 rounded border font-bold ${badgeStyle}`}>
@@ -2313,23 +2313,23 @@ export default function Dashboard() {
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2 mb-3">
                     <MetricCard small label="แถวทั้งหมด" value={validation.totalRows.toLocaleString()} />
-                    <MetricCard small label="ผ่าน (ใช้คำนวณ)" value={validation.validRows.toLocaleString()} color="text-emerald-400" />
-                    <MetricCard small label="ตัดออก" value={validation.rejectedRows.toLocaleString()} color={validation.rejectedRows ? 'text-rose-400' : 'text-slate-400'} />
-                    <MetricCard small label="% ตัดออก" value={`${validation.rejectedPct}%`} color={validation.rejectedPct >= 5 ? 'text-rose-400' : validation.rejectedPct > 0 ? 'text-amber-400' : 'text-slate-400'} />
-                    <MetricCard small label="แถวติดคำเตือน (ไม่ซ้ำ)" value={validation.warningRows !== undefined ? `${validation.warningRows.toLocaleString()} (${validation.warningRowPct ?? 0}%)` : '—'} color={validation.warningRows ? 'text-amber-400' : 'text-slate-400'} />
+                    <MetricCard small label="ผ่าน (ใช้คำนวณ)" value={validation.validRows.toLocaleString()} color="text-emerald-700" />
+                    <MetricCard small label="ตัดออก" value={validation.rejectedRows.toLocaleString()} color={validation.rejectedRows ? 'text-rose-700' : 'text-slate-600'} />
+                    <MetricCard small label="% ตัดออก" value={`${validation.rejectedPct}%`} color={validation.rejectedPct >= 5 ? 'text-rose-700' : validation.rejectedPct > 0 ? 'text-amber-800' : 'text-slate-600'} />
+                    <MetricCard small label="แถวติดคำเตือน (ไม่ซ้ำ)" value={validation.warningRows !== undefined ? `${validation.warningRows.toLocaleString()} (${validation.warningRowPct ?? 0}%)` : '—'} color={validation.warningRows ? 'text-amber-800' : 'text-slate-600'} />
                   </div>
                   {validation.blockingErrors.length > 0 && (
                     <div className="mb-3 space-y-1">
-                      <p className="text-[10px] font-bold text-rose-400">หยุดการคำนวณ PSI/CSI เนื่องจาก:</p>
+                      <p className="text-[10px] font-bold text-rose-700">หยุดการคำนวณ PSI/CSI เนื่องจาก:</p>
                       {validation.blockingErrors.map((e, i) => (
-                        <p key={i} className="text-[11px] text-rose-300">• {e.message}</p>
+                        <p key={i} className="text-[11px] text-rose-800">• {e.message}</p>
                       ))}
                     </div>
                   )}
                   {validation.warnings.length > 0 && (
                     <div className="mb-3 space-y-1">
                       {validation.warnings.map((w, i) => (
-                        <p key={i} className="text-[11px] text-amber-300">⚠️ {w.message}</p>
+                        <p key={i} className="text-[11px] text-amber-800">⚠️ {w.message}</p>
                       ))}
                     </div>
                   )}
@@ -2337,7 +2337,7 @@ export default function Dashboard() {
                     <div className="overflow-x-auto space-y-2">
                       <table className="w-full text-[10px]">
                         <thead>
-                          <tr className="border-b border-slate-800 text-slate-500">
+                          <tr className="border-b border-indigo-200 text-slate-600">
                             <th className="text-left py-1.5 px-2 font-medium">ประเภท</th>
                             <th className="text-left py-1.5 px-2 font-medium">คอลัมน์</th>
                             <th className="text-right py-1.5 px-2 font-medium">จำนวนครั้งที่พบ</th>
@@ -2348,13 +2348,13 @@ export default function Dashboard() {
                         </thead>
                         <tbody>
                           {validation.groups.map((g, i) => (
-                            <tr key={i} className="border-b border-slate-800/40">
-                              <td className={`py-1.5 px-2 font-semibold ${g.severity === 'error' ? 'text-rose-400' : 'text-amber-300'}`}>{ISSUE_LABEL[g.type] ?? g.type}</td>
-                              <td className="py-1.5 px-2 font-mono text-slate-300">{g.column ?? '—'}</td>
-                              <td className="py-1.5 px-2 text-right font-mono text-slate-300">{g.count.toLocaleString()} ครั้ง</td>
-                              <td className="py-1.5 px-2 text-slate-400">{g.severity === 'error' ? 'ตัดแถวออก' : 'ใช้ได้ (แจ้งเตือน)'}</td>
-                              <td className="py-1.5 px-2 font-mono text-slate-500">{g.sampleRows.join(', ')}{g.count > g.sampleRows.length ? ', …' : ''}</td>
-                              <td className="py-1.5 px-2 text-slate-400">{g.message}</td>
+                            <tr key={i} className="border-b border-indigo-100">
+                              <td className={`py-1.5 px-2 font-semibold ${g.severity === 'error' ? 'text-rose-700' : 'text-amber-800'}`}>{ISSUE_LABEL[g.type] ?? g.type}</td>
+                              <td className="py-1.5 px-2 font-mono text-slate-700">{g.column ?? '—'}</td>
+                              <td className="py-1.5 px-2 text-right font-mono text-slate-700">{g.count.toLocaleString()} ครั้ง</td>
+                              <td className="py-1.5 px-2 text-slate-600">{g.severity === 'error' ? 'ตัดแถวออก' : 'ใช้ได้ (แจ้งเตือน)'}</td>
+                              <td className="py-1.5 px-2 font-mono text-slate-600">{g.sampleRows.join(', ')}{g.count > g.sampleRows.length ? ', …' : ''}</td>
+                              <td className="py-1.5 px-2 text-slate-600">{g.message}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -2368,18 +2368,18 @@ export default function Dashboard() {
                         const overlapCount = totalWarnHits - uniqueWarnRows;
 
                         return (
-                          <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-2.5 text-[10px] space-y-1">
-                            <div className="flex flex-wrap items-center justify-between gap-2 text-slate-300">
+                          <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-2.5 text-[10px] space-y-1">
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-slate-700">
                               <span>
-                                📊 <strong>สรุปรายการคำเตือน:</strong> พบทั้งหมด <span className="font-mono font-bold text-amber-400">{totalWarnHits.toLocaleString()}</span> ครั้ง จากข้อมูล <span className="font-mono font-bold text-cyan-400">{uniqueWarnRows.toLocaleString()}</span> แถวไม่ซ้ำ ({validation.warningRowPct ?? 0}% ของแถวทั้งหมด)
+                                📊 <strong>สรุปรายการคำเตือน:</strong> พบทั้งหมด <span className="font-mono font-bold text-amber-800">{totalWarnHits.toLocaleString()}</span> ครั้ง จากข้อมูล <span className="font-mono font-bold text-cyan-700">{uniqueWarnRows.toLocaleString()}</span> แถวไม่ซ้ำ ({validation.warningRowPct ?? 0}% ของแถวทั้งหมด)
                               </span>
                               {overlapCount > 0 && (
-                                <span className="text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded">
+                                <span className="text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
                                   💡 มี {overlapCount} แถวที่พบคำเตือนมากกว่า 1 ประเภทในแถวเดียวกัน
                                 </span>
                               )}
                             </div>
-                            <p className="text-[9px] text-slate-500">
+                            <p className="text-[9px] text-slate-600">
                               เลขแถวนับจากแถวข้อมูลแรก = 1 (ไม่นับ header) — แถวที่ติดเฉพาะคำเตือน (Warning) จะไม่ถูกตัดออกและยังคงนำไปคำนวณ PSI/CSI ตามปกติ
                             </p>
                           </div>
@@ -2387,7 +2387,7 @@ export default function Dashboard() {
                       })()}
                     </div>
                   ) : validation.ok && (
-                    <p className="text-[11px] text-emerald-400">✅ ข้อมูลทุกแถวผ่านการตรวจสอบ</p>
+                    <p className="text-[11px] text-emerald-700">✅ ข้อมูลทุกแถวผ่านการตรวจสอบ</p>
                   )}
                 </div>
               )}
@@ -2397,13 +2397,13 @@ export default function Dashboard() {
                 <div className="space-y-5">
                   {/* KPI Cards — PSI/CSI เท่านั้น */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <MetricCard label="PSI" value={uploadedMetrics.psi} color={uploadedMetrics.psi < psiWarningNum ? 'text-emerald-400' : uploadedMetrics.psi < psiCriticalNum ? 'text-amber-400' : 'text-rose-400'} />
-                    <MetricCard label="N Used (valid)" value={(uploadedMetrics.processedRows ?? rowCount).toLocaleString()} color="text-slate-200" />
-                    <MetricCard label="N Periods" value={uploadSummary ? String(uploadSummary.periods.length) : null} color="text-cyan-400" />
+                    <MetricCard label="PSI" value={uploadedMetrics.psi} color={uploadedMetrics.psi < psiWarningNum ? 'text-emerald-700' : uploadedMetrics.psi < psiCriticalNum ? 'text-amber-800' : 'text-rose-700'} />
+                    <MetricCard label="N Used (valid)" value={(uploadedMetrics.processedRows ?? rowCount).toLocaleString()} color="text-slate-900" />
+                    <MetricCard label="N Periods" value={uploadSummary ? String(uploadSummary.periods.length) : null} color="text-cyan-700" />
                     <MetricCard
                       label="Max Missing %"
                       value={uploadSummary ? `${Math.max(...uploadSummary.missingData.map(m => m.missingPct)).toFixed(1)}%` : null}
-                      color={uploadSummary && Math.max(...uploadSummary.missingData.map(m => m.missingPct)) > 5 ? 'text-rose-400' : 'text-amber-400'}
+                      color={uploadSummary && Math.max(...uploadSummary.missingData.map(m => m.missingPct)) > 5 ? 'text-rose-700' : 'text-amber-800'}
                     />
                   </div>
 
@@ -2411,19 +2411,19 @@ export default function Dashboard() {
                   {uploadSummary && (
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                       {/* Period breakdown */}
-                      <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
-                        <p className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider mb-3">🗓️ ช่วงเวลาของข้อมูลที่อัปโหลด</p>
+                      <div className="bg-white border border-indigo-200 rounded-2xl p-4">
+                        <p className="text-[10px] font-bold text-cyan-700 uppercase tracking-wider mb-3">🗓️ ช่วงเวลาของข้อมูลที่อัปโหลด</p>
                         {uploadSummary.periods.length === 0 ? (
                           <p className="text-[10px] text-slate-600 italic">ไม่มีข้อมูล</p>
                         ) : (
                           <div className="space-y-1.5">
                             {uploadSummary.periods.map(p => (
                               <div key={p.period} className="flex items-center gap-2">
-                                <span className={`text-[10px] font-mono w-20 shrink-0 ${p.period === 'ไม่ระบุวันที่' ? 'text-slate-600 italic' : 'text-slate-300'}`}>{p.period}</span>
-                                <div className="flex-1 h-3 bg-slate-800 rounded overflow-hidden">
+                                <span className={`text-[10px] font-mono w-20 shrink-0 ${p.period === 'ไม่ระบุวันที่' ? 'text-slate-600 italic' : 'text-slate-700'}`}>{p.period}</span>
+                                <div className="flex-1 h-3 bg-indigo-50 rounded overflow-hidden">
                                   <div className="h-full bg-cyan-500/70 rounded" style={{ width: `${Math.max(p.pct, 2)}%` }} />
                                 </div>
-                                <span className="text-[10px] font-mono text-slate-400 w-24 text-right">{p.count.toLocaleString()} ราย ({p.pct}%)</span>
+                                <span className="text-[10px] font-mono text-slate-600 w-24 text-right">{p.count.toLocaleString()} ราย ({p.pct}%)</span>
                               </div>
                             ))}
                           </div>
@@ -2431,18 +2431,18 @@ export default function Dashboard() {
                       </div>
 
                       {/* Missing data */}
-                      <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4">
-                        <p className="text-[10px] font-bold text-amber-400 uppercase tracking-wider mb-3">⚠️ ข้อมูลขาดหายต่อคอลัมน์</p>
+                      <div className="bg-white border border-indigo-200 rounded-2xl p-4">
+                        <p className="text-[10px] font-bold text-amber-800 uppercase tracking-wider mb-3">⚠️ ข้อมูลขาดหายต่อคอลัมน์</p>
                         <div className="space-y-1.5">
                           {uploadSummary.missingData.map(m => {
                             const bad = m.missingPct > 5;
                             return (
                               <div key={m.column} className="flex items-center gap-2">
-                                <span className="text-[10px] text-slate-300 w-28 shrink-0 truncate">{m.label}</span>
-                                <div className="flex-1 h-3 bg-slate-800 rounded overflow-hidden">
+                                <span className="text-[10px] text-slate-700 w-28 shrink-0 truncate">{m.label}</span>
+                                <div className="flex-1 h-3 bg-indigo-50 rounded overflow-hidden">
                                   <div className={`h-full rounded ${bad ? 'bg-rose-500/80' : 'bg-emerald-500/60'}`} style={{ width: `${Math.max(m.missingPct, m.missingPct > 0 ? 2 : 0)}%` }} />
                                 </div>
-                                <span className={`text-[10px] font-mono w-28 text-right ${bad ? 'text-rose-400 font-bold' : 'text-slate-400'}`}>{m.missingCount.toLocaleString()} ({m.missingPct}%)</span>
+                                <span className={`text-[10px] font-mono w-28 text-right ${bad ? 'text-rose-700 font-bold' : 'text-slate-600'}`}>{m.missingCount.toLocaleString()} ({m.missingPct}%)</span>
                               </div>
                             );
                           })}
@@ -2452,34 +2452,34 @@ export default function Dashboard() {
                   )}
 
                   {/* Comparison Table */}
-                  <div className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden">
-                    <div className="px-5 py-3 border-b border-slate-800 flex items-center justify-between">
-                      <h3 className="text-sm font-bold text-slate-200">📊 ขั้นที่ 2 — Drift Detection: New Data vs Reference ({reference?.referenceId ?? '—'})</h3>
+                  <div className="bg-white border border-indigo-200 rounded-2xl overflow-hidden">
+                    <div className="px-5 py-3 border-b border-indigo-200 flex items-center justify-between">
+                      <h3 className="text-sm font-bold text-slate-900">📊 ขั้นที่ 2 — Drift Detection: New Data vs Reference ({reference?.referenceId ?? '—'})</h3>
                       <Badge status={uploadedMetrics.status} />
                     </div>
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs">
                         <thead>
-                          <tr className="border-b border-slate-800 bg-slate-950/30">
-                            <th className="text-left py-3 px-4 text-slate-500 font-medium">Metric</th>
-                            <th className="text-center py-3 px-4 text-slate-500 font-medium">Baseline (Dev)</th>
-                            <th className="text-center py-3 px-4 text-slate-500 font-medium">New Data</th>
-                            <th className="text-center py-3 px-4 text-slate-500 font-medium">Δ</th>
-                            <th className="text-center py-3 px-4 text-slate-500 font-medium">Status</th>
+                          <tr className="border-b border-indigo-200 bg-indigo-50/40">
+                            <th className="text-left py-3 px-4 text-slate-600 font-medium">Metric</th>
+                            <th className="text-center py-3 px-4 text-slate-600 font-medium">Baseline (Dev)</th>
+                            <th className="text-center py-3 px-4 text-slate-600 font-medium">New Data</th>
+                            <th className="text-center py-3 px-4 text-slate-600 font-medium">Δ</th>
+                            <th className="text-center py-3 px-4 text-slate-600 font-medium">Status</th>
                           </tr>
                         </thead>
                         <tbody>
                           {/* PSI */}
-                          <tr className="border-b border-slate-800/50 hover:bg-slate-800/20">
-                            <td className="py-3 px-4 font-semibold text-slate-300">PSI — Score Distribution <span className="text-slate-500 font-normal">(ต่ำกว่า = ดี)</span></td>
-                            <td className="py-3 px-4 text-center font-mono text-slate-400">
+                          <tr className="border-b border-indigo-100 hover:bg-indigo-50/50">
+                            <td className="py-3 px-4 font-semibold text-slate-700">PSI — Score Distribution <span className="text-slate-600 font-normal">(ต่ำกว่า = ดี)</span></td>
+                            <td className="py-3 px-4 text-center font-mono text-slate-600">
                               <div>&lt; {psiWarningNum.toFixed(2)}</div>
                               {uploadedMetrics.devPsi !== undefined && uploadedMetrics.devPsi !== null && (
-                                <span className="text-[9px] text-slate-500 block font-normal">ตอนพัฒนา: {uploadedMetrics.devPsi.toFixed(4)}</span>
+                                <span className="text-[9px] text-slate-600 block font-normal">ตอนพัฒนา: {uploadedMetrics.devPsi.toFixed(4)}</span>
                               )}
                             </td>
-                            <td className="py-3 px-4 text-center font-mono font-bold text-slate-200">{uploadedMetrics.psi.toFixed(4)}</td>
-                            <td className="py-3 px-4 text-center font-mono text-slate-400">—</td>
+                            <td className="py-3 px-4 text-center font-mono font-bold text-slate-900">{uploadedMetrics.psi.toFixed(4)}</td>
+                            <td className="py-3 px-4 text-center font-mono text-slate-600">—</td>
                             <td className="py-3 px-4 text-center"><Badge status={uploadedMetrics.psiStatus ?? uploadedMetrics.status} /></td>
                           </tr>
                           {/* CSI per feature — from server result (thresholds snapshot used for this run) */}
@@ -2491,45 +2491,45 @@ export default function Dashboard() {
                             const sourceText = detail.source;
                             return (
                               <Fragment key={feat}>
-                                <tr className="hover:bg-slate-800/20">
+                                <tr className="hover:bg-indigo-50/50">
                                   <td className="py-3 px-4">
-                                    <p className="font-semibold text-slate-300">CSI — {displayName} <span className="text-slate-500 font-normal">(ต่ำกว่า = ดี)</span></p>
+                                    <p className="font-semibold text-slate-700">CSI — {displayName} <span className="text-slate-600 font-normal">(ต่ำกว่า = ดี)</span></p>
                                     {sourceText && <p className="text-[9px] text-slate-600 mt-0.5 font-mono">{sourceText}</p>}
                                   </td>
-                                  <td className="py-3 px-4 text-center font-mono text-rose-400">
+                                  <td className="py-3 px-4 text-center font-mono text-rose-700">
                                     <div>&lt; {limit.toFixed(3)}</div>
                                     {detail.devCsi !== undefined && detail.devCsi !== null && (
-                                      <span className="text-[9px] text-slate-500 block font-normal">ตอนพัฒนา: {detail.devCsi.toFixed(4)}</span>
+                                      <span className="text-[9px] text-slate-600 block font-normal">ตอนพัฒนา: {detail.devCsi.toFixed(4)}</span>
                                     )}
                                   </td>
-                                  <td className="py-3 px-4 text-center font-mono font-bold text-slate-200">{csiVal.toFixed(4)}</td>
-                                  <td className={`py-3 px-4 text-center font-mono font-semibold ${diff <= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{diff >= 0 ? '+' : ''}{diff.toFixed(4)}</td>
+                                  <td className="py-3 px-4 text-center font-mono font-bold text-slate-900">{csiVal.toFixed(4)}</td>
+                                  <td className={`py-3 px-4 text-center font-mono font-semibold ${diff <= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>{diff >= 0 ? '+' : ''}{diff.toFixed(4)}</td>
                                   <td className="py-3 px-4 text-center"><Badge status={detail.status ?? (csiVal < limit ? 'STABLE' : 'WARNING')} /></td>
                                 </tr>
                                 {detail?.bin_distribution && (
-                                <tr className="bg-slate-950/30">
+                                <tr className="bg-indigo-50/40">
                                     <td colSpan={5} className="px-5 pb-3 pt-1">
-                                      <p className="text-[9px] text-slate-500 mb-2">Bin Distribution — Baseline vs New Data</p>
+                                      <p className="text-[9px] text-slate-600 mb-2">Bin Distribution — Baseline vs New Data</p>
                                       <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${detail.bin_distribution.length}, 1fr)` }}>
                                         {detail.bin_distribution.map((bin: any, i: number) => {
                                           const shifted = Math.abs(bin.actual_pct - bin.baseline_pct) > 5;
                                           return (
-                                            <div key={i} className={`rounded-lg p-2 border text-center ${shifted ? 'border-rose-500/30 bg-rose-500/5' : 'border-slate-800 bg-slate-900/40'}`}>
-                                              <p className="text-[8px] text-slate-500 mb-1">{bin.label}</p>
+                                            <div key={i} className={`rounded-lg p-2 border text-center ${shifted ? 'border-rose-300 bg-rose-50/70' : 'border-indigo-200 bg-white'}`}>
+                                              <p className="text-[8px] text-slate-600 mb-1">{bin.label}</p>
                                               <div className="space-y-1">
                                                 <div className="flex items-center gap-1">
                                                   <span className="text-[7px] text-slate-600 w-5">Base</span>
-                                                  <div className="flex-1 h-1.5 bg-slate-700 rounded overflow-hidden">
+                                                  <div className="flex-1 h-1.5 bg-slate-200 rounded overflow-hidden">
                                                     <div className="h-full bg-indigo-500/70 rounded" style={{ width: `${Math.min(100, bin.baseline_pct * 3)}%` }} />
                                                   </div>
-                                                  <span className="text-[8px] text-indigo-400 w-7 text-right">{bin.baseline_pct}%</span>
+                                                  <span className="text-[8px] text-indigo-600 w-7 text-right">{bin.baseline_pct}%</span>
                                                 </div>
                                                 <div className="flex items-center gap-1">
                                                   <span className="text-[7px] text-slate-600 w-5">New</span>
-                                                  <div className="flex-1 h-1.5 bg-slate-700 rounded overflow-hidden">
+                                                  <div className="flex-1 h-1.5 bg-slate-200 rounded overflow-hidden">
                                                     <div className={`h-full rounded ${shifted ? 'bg-rose-500/80' : 'bg-emerald-500/70'}`} style={{ width: `${Math.min(100, bin.actual_pct * 3)}%` }} />
                                                   </div>
-                                                  <span className={`text-[8px] w-7 text-right ${shifted ? 'text-rose-400' : 'text-emerald-400'}`}>{bin.actual_pct}%</span>
+                                                  <span className={`text-[8px] w-7 text-right ${shifted ? 'text-rose-700' : 'text-emerald-700'}`}>{bin.actual_pct}%</span>
                                                 </div>
                                               </div>
                                             </div>
@@ -2549,35 +2549,35 @@ export default function Dashboard() {
 
                   {/* Preview Table */}
                   {previewCustomers.length > 0 && (
-                    <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5">
-                      <h3 className="text-sm font-bold text-slate-200 mb-3">👤 Scored Records (first 20)</h3>
+                    <div className="bg-white border border-indigo-200 rounded-2xl p-5">
+                      <h3 className="text-sm font-bold text-slate-900 mb-3">👤 Scored Records (first 20)</h3>
                       <div className="overflow-x-auto">
                         <table className="w-full text-[10px]">
                           <thead>
-                            <tr className="border-b border-slate-800">
-                              <th className="text-left pb-2 px-2 text-slate-500 font-medium">#</th>
-                              <th className="text-left pb-2 px-2 text-slate-500 font-medium">ID</th>
+                            <tr className="border-b border-indigo-200">
+                              <th className="text-left pb-2 px-2 text-slate-600 font-medium">#</th>
+                              <th className="text-left pb-2 px-2 text-slate-600 font-medium">ID</th>
                               {csiFeatures.slice(0, 4).map(f => (
-                                <th key={f.key} className="text-left pb-2 px-2 text-slate-500 font-medium">{f.label || f.key}</th>
+                                <th key={f.key} className="text-left pb-2 px-2 text-slate-600 font-medium">{f.label || f.key}</th>
                               ))}
-                              <th className="text-left pb-2 px-2 text-slate-500 font-medium">Score</th>
-                              <th className="text-left pb-2 px-2 text-slate-500 font-medium">PD</th>
-                              <th className="text-left pb-2 px-2 text-slate-500 font-medium">Label</th>
+                              <th className="text-left pb-2 px-2 text-slate-600 font-medium">Score</th>
+                              <th className="text-left pb-2 px-2 text-slate-600 font-medium">PD</th>
+                              <th className="text-left pb-2 px-2 text-slate-600 font-medium">Label</th>
                             </tr>
                           </thead>
                           <tbody>
                             {previewCustomers.slice(0, 20).map((c, i) => (
-                              <tr key={i} className="border-b border-slate-800/30 hover:bg-slate-800/20">
-                                <td className="py-1.5 px-2 text-slate-500">{c.row ?? i + 1}</td>
-                                <td className="py-1.5 px-2 text-slate-300 font-mono">{c.id ?? '—'}</td>
+                              <tr key={i} className="border-b border-indigo-100 hover:bg-indigo-50/50">
+                                <td className="py-1.5 px-2 text-slate-600">{c.row ?? i + 1}</td>
+                                <td className="py-1.5 px-2 text-slate-700 font-mono">{c.id ?? '—'}</td>
                                 {csiFeatures.slice(0, 4).map(f => (
-                                  <td key={f.key} className="py-1.5 px-2 font-mono text-slate-300">
+                                  <td key={f.key} className="py-1.5 px-2 font-mono text-slate-700">
                                     {typeof c[f.key] === 'number' ? c[f.key]?.toLocaleString() : (c[f.key] ?? '—')}
                                   </td>
                                 ))}
-                                <td className="py-1.5 px-2 font-mono font-bold text-indigo-400">{c.score !== null && c.score !== undefined ? Number(c.score).toFixed(2) : '—'}</td>
-                                <td className="py-1.5 px-2 font-mono text-rose-400">{typeof c.pd === 'number' && c.pd > 0 ? (c.pd * 100).toFixed(2) + '%' : '—'}</td>
-                                <td className="py-1.5 px-2">{c.defaultLabel === 1 ? <span className="text-rose-400 font-bold">BAD</span> : c.defaultLabel === 0 ? <span className="text-emerald-400">good</span> : '—'}</td>
+                                <td className="py-1.5 px-2 font-mono font-bold text-indigo-600">{c.score !== null && c.score !== undefined ? Number(c.score).toFixed(2) : '—'}</td>
+                                <td className="py-1.5 px-2 font-mono text-rose-700">{typeof c.pd === 'number' && c.pd > 0 ? (c.pd * 100).toFixed(2) + '%' : '—'}</td>
+                                <td className="py-1.5 px-2">{c.defaultLabel === 1 ? <span className="text-rose-700 font-bold">BAD</span> : c.defaultLabel === 0 ? <span className="text-emerald-700">good</span> : '—'}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -2609,13 +2609,13 @@ export default function Dashboard() {
 
                     if (psiCrit_) {
                       recTitle  = '🔴 แนะนำ: ทบทวน/พัฒนาแบบจำลองใหม่';
-                      recColor  = 'border-rose-500/40 bg-rose-500/5';
+                      recColor  = 'border-rose-300 bg-rose-50/70';
                       recDetail = `PSI = ${psi.toFixed(3)} สูงเกินเกณฑ์ Critical (${psiCrit}) บ่งชี้ว่า Distribution ของ Population เปลี่ยนแปลงอย่างรุนแรง `;
                       recDetail += `แนะนำ: (1) ตรวจสอบ Population Shift จาก CSI ต่อตัวแปร (2) Retrain ด้วยข้อมูลที่เป็น Out-of-Time `;
                       recDetail += `(3) พิจารณา Champion-Challenger Testing`;
                     } else if (psiWarn_ || worstCsiBreached) {
                       recTitle  = '🟡 แนะนำ: ปรับ Cut-off คะแนน หรือ Monitor เพิ่มเติม';
-                      recColor  = 'border-amber-500/40 bg-amber-500/5';
+                      recColor  = 'border-amber-300 bg-amber-50/70';
                       recDetail = `PSI = ${psi.toFixed(3)} อยู่ในระดับ${psiWarn_ ? ` Warning (${psiWarn}–${psiCrit})` : 'ปกติ'}${worstCsiBreached && worstCsi ? ` และ CSI ของ ${csiFeatures.find(f => f.key === worstCsi.feat)?.label || worstCsi.feat} เกินเกณฑ์ (${worstCsi.val.toFixed(3)} ≥ ${worstCsi.limit.toFixed(2)})` : ''} บ่งชี้ว่า Distribution เปลี่ยนแปลงบ้าง แต่ยังไม่รุนแรง `;
                       recDetail += `แนะนำ: (1) ตรวจ CSI ต่อตัวแปร ว่าตัวแปรใดเปลี่ยนมากที่สุด `;
                       recDetail += `(2) Back-test Cut-off ปัจจุบัน vs Approval Rate/Bad Rate `;
@@ -2623,7 +2623,7 @@ export default function Dashboard() {
                       recDetail += `(4) วาง monitoring cycle ถี่ขึ้นเป็นรายเดือน`;
                     } else {
                       recTitle  = '🟢 แบบจำลองยังใช้งานได้ — ติดตามต่อเนื่อง';
-                      recColor  = 'border-emerald-500/40 bg-emerald-500/5';
+                      recColor  = 'border-emerald-300 bg-emerald-50/70';
                       recDetail = `PSI = ${psi.toFixed(3)} อยู่ในเกณฑ์ปกติ (< ${psiWarn}) และ CSI ทุกตัวแปรอยู่ในเกณฑ์ Distribution ของ Population ไม่เปลี่ยนแปลงอย่างมีนัยสำคัญ `;
                       recDetail += `แนะนำ: ติดตาม PSI/CSI ตาม monitoring cycle ปกติ (รายไตรมาส หรือรายเดือนหาก portfolio เติบโตเร็ว)`;
                     }
@@ -2631,21 +2631,21 @@ export default function Dashboard() {
                     return (
                       <div className={`border rounded-2xl p-5 ${recColor}`}>
                         <div className="flex items-start justify-between mb-3">
-                          <h3 className="text-sm font-bold text-slate-200">{recTitle}</h3>
+                          <h3 className="text-sm font-bold text-slate-900">{recTitle}</h3>
                           <Badge status={uploadedMetrics.status} />
                         </div>
-                        <p className="text-[11px] text-slate-300 leading-relaxed">{recDetail}</p>
+                        <p className="text-[11px] text-slate-700 leading-relaxed">{recDetail}</p>
 
                         {/* Summary metrics strip */}
                         <div className="mt-4 grid grid-cols-2 gap-3">
-                          <div className="bg-slate-950/40 rounded-xl p-3 text-center">
-                            <p className="text-[9px] text-slate-500 uppercase mb-1">PSI</p>
-                            <p className={`text-lg font-bold font-mono ${psiCrit_ ? 'text-rose-400' : psiWarn_ ? 'text-amber-400' : 'text-emerald-400'}`}>{psi.toFixed(4)}</p>
+                          <div className="bg-indigo-50/50 rounded-xl p-3 text-center">
+                            <p className="text-[9px] text-slate-600 uppercase mb-1">PSI</p>
+                            <p className={`text-lg font-bold font-mono ${psiCrit_ ? 'text-rose-700' : psiWarn_ ? 'text-amber-800' : 'text-emerald-700'}`}>{psi.toFixed(4)}</p>
                             <p className="text-[9px] text-slate-600 mt-0.5">{psiCrit_ ? 'Critical' : psiWarn_ ? 'Warning' : 'Stable'}</p>
                           </div>
-                          <div className="bg-slate-950/40 rounded-xl p-3 text-center">
-                            <p className="text-[9px] text-slate-500 uppercase mb-1">Worst CSI</p>
-                            <p className={`text-lg font-bold font-mono ${worstCsiBreached ? 'text-rose-400' : 'text-emerald-400'}`}>{worstCsi ? worstCsi.val.toFixed(4) : '—'}</p>
+                          <div className="bg-indigo-50/50 rounded-xl p-3 text-center">
+                            <p className="text-[9px] text-slate-600 uppercase mb-1">Worst CSI</p>
+                            <p className={`text-lg font-bold font-mono ${worstCsiBreached ? 'text-rose-700' : 'text-emerald-700'}`}>{worstCsi ? worstCsi.val.toFixed(4) : '—'}</p>
                             <p className="text-[9px] text-slate-600 mt-0.5">{worstCsi ? (csiFeatures.find(f => f.key === worstCsi.feat)?.label || worstCsi.feat) : '—'}</p>
                           </div>
                         </div>
@@ -2686,17 +2686,17 @@ export default function Dashboard() {
 
                     const gradeColor = (g: string) => {
                       if (isLetterGrades) {
-                        return g.startsWith('AAA') || g.startsWith('AA') ? '#22d3ee'
-                          : g.startsWith('A')  ? '#6366f1'
-                          : g.startsWith('BBB+') || g === 'BBB' ? '#f59e0b'
-                          : '#f87171';
+                        return g.startsWith('AAA') || g.startsWith('AA') ? '#0891b2'
+                          : g.startsWith('A')  ? '#4f46e5'
+                          : g.startsWith('BBB+') || g === 'BBB' ? '#b45309'
+                          : '#e11d48';
                       }
                       const idx = uploadedRiskGrades.findIndex(item => item.grade === g);
-                      if (idx < k1) return '#22d3ee';
-                      if (idx < k2) return '#6366f1';
-                      if (idx < k3) return '#3b82f6';
-                      if (idx < N - 1) return '#f59e0b';
-                      return '#f87171';
+                      if (idx < k1) return '#0891b2';
+                      if (idx < k2) return '#4f46e5';
+                      if (idx < k3) return '#2563eb';
+                      if (idx < N - 1) return '#b45309';
+                      return '#e11d48';
                     };
 
                     const hasReference = Boolean(model?.baseline || activeVer?.validationReport?.computed?.scoreDeciles || activeVer?.referenceDatasetId || (model as any)?.referenceDatasetId);
@@ -2705,45 +2705,45 @@ export default function Dashboard() {
                     const shouldAlertNpl = riskDelta !== null && riskDelta > RISK_DECILE_ALERT_THRESHOLD_PCT_POINTS;
 
                     return (
-                      <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5">
-                        <h3 className="text-sm font-bold text-slate-200 mb-1">📊 ผลของการใช้แบบจำลอง — การกระจายระดับความเสี่ยง</h3>
-                        <p className="text-[9px] text-slate-500 mb-4">
+                      <div className="bg-white border border-indigo-200 rounded-2xl p-5">
+                        <h3 className="text-sm font-bold text-slate-900 mb-1">📊 ผลของการใช้แบบจำลอง — การกระจายระดับความเสี่ยง</h3>
+                        <p className="text-[9px] text-slate-600 mb-4">
                           {isLetterGrades
                             ? `คะแนน A-Score แปลงเป็น Risk Grade ตาม KS Decile bounds จาก ascore_model_report.xlsx (n = ${total.toLocaleString()})`
                             : `คะแนนแปลงเป็น Risk Grade ตาม KS Decile bounds จาก Reference Profile (n = ${total.toLocaleString()})`}
                         </p>
 
                         {/* Summary bullets */}
-                        <div className="mb-4 space-y-1.5 text-[11px] text-slate-300">
+                        <div className="mb-4 space-y-1.5 text-[11px] text-slate-700">
                           {isLetterGrades ? (
                             <>
                               <p>● แบบจำลองมีการกระจายตัวของระดับความเสี่ยงที่{' '}
-                                <span className={igPct > 50 ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold'}>
+                                <span className={igPct > 50 ? 'text-emerald-700 font-bold' : 'text-amber-800 font-bold'}>
                                   {igPct > 70 ? 'เหมาะสม' : igPct > 40 ? 'พอใช้ได้' : 'ต้องตรวจสอบ'}
                                 </span>{' '}
                                 — ลูกค้าในระดับ AAA–A รวม{' '}
-                                <span className="text-cyan-400 font-bold">{igPct.toFixed(1)}%</span>
+                                <span className="text-cyan-700 font-bold">{igPct.toFixed(1)}%</span>
                               </p>
                               <p>● กลุ่มที่มีลูกค้ามากที่สุดคือระดับ{' '}
-                                <span className="text-indigo-400 font-bold">{highestBucket?.grade}</span>{' '}
+                                <span className="text-indigo-600 font-bold">{highestBucket?.grade}</span>{' '}
                                 ({highestBucket?.count.toLocaleString()} ราย · {highestBucket?.pct}%)
                               </p>
                               <p>● ลูกค้าระดับ BBB+–BBB- รวม{' '}
-                                <span className="text-amber-400 font-bold">{bbbPct.toFixed(1)}%</span>{' '}
+                                <span className="text-amber-800 font-bold">{bbbPct.toFixed(1)}%</span>{' '}
                                 — ระดับความเสี่ยงค่อนข้างสูง ควรติดตาม NPL Rate อย่างใกล้ชิด
                               </p>
                             </>
                           ) : (
                             <>
                               <p>● การกระจายตัวตามกลุ่มความเสี่ยง ({N} ระดับ): ลูกค้ากลุ่มความเสี่ยงต่ำสุด ({tier1Names}) รวม{' '}
-                                <span className="text-cyan-400 font-bold">{safeDecilePct}%</span>
+                                <span className="text-cyan-700 font-bold">{safeDecilePct}%</span>
                               </p>
                               <p>● กลุ่มที่มีลูกค้าหนาแน่นที่สุดคือระดับ{' '}
-                                <span className="text-indigo-400 font-bold">{highestBucket?.grade}</span>{' '}
+                                <span className="text-indigo-600 font-bold">{highestBucket?.grade}</span>{' '}
                                 ({highestBucket?.count.toLocaleString()} ราย · {highestBucket?.pct}%)
                               </p>
                               <p>● ลูกค้ากลุ่มความเสี่ยงสูงสุด ({tier4Names}) รวม{' '}
-                                <span className={shouldAlertNpl ? 'text-amber-400 font-bold' : 'text-slate-200 font-bold'}>
+                                <span className={shouldAlertNpl ? 'text-amber-800 font-bold' : 'text-slate-900 font-bold'}>
                                   {riskDecilePct}%
                                 </span>{' '}
                                 {shouldAlertNpl ? (
@@ -2754,7 +2754,7 @@ export default function Dashboard() {
                                   <>— สัดส่วนกลุ่มความเสี่ยงสูงสุดตามเกณฑ์ของแบบจำลอง</>
                                 )}
                               </p>
-                              <p className="text-[10px] text-slate-400">
+                              <p className="text-[10px] text-slate-600">
                                 ● ทิศทางคะแนน ({scoreDir}): {scoreDir === 'higher_is_riskier' ? 'คะแนนยิ่งสูงยิ่งเสี่ยง (Higher is Riskier)' : 'คะแนนยิ่งสูงยิ่งปลอดภัย (Higher is Safer)'} — ระบบจัดระดับให้ D1 คือกลุ่มเสี่ยงต่ำสุด ({scoreDir === 'higher_is_riskier' ? 'คะแนนต่ำ' : 'คะแนนสูง'}) เรียงไปถึง D{N} คือกลุ่มเสี่ยงสูงสุด ({scoreDir === 'higher_is_riskier' ? 'คะแนนสูง' : 'คะแนนต่ำ'})
                               </p>
                             </>
@@ -2767,14 +2767,14 @@ export default function Dashboard() {
                             const barW = Math.max(g.pct * 2, 2);
                             return (
                               <div key={g.grade} className="flex items-center gap-3">
-                                <span className="text-[10px] font-mono text-slate-400 w-10 text-right">{g.grade}</span>
-                                <div className="flex-1 h-4 bg-slate-800 rounded overflow-hidden">
+                                <span className="text-[10px] font-mono text-slate-600 w-10 text-right">{g.grade}</span>
+                                <div className="flex-1 h-4 bg-indigo-50 rounded overflow-hidden">
                                   <div
                                     className="h-full rounded transition-all duration-500"
                                     style={{ width: `${barW}%`, backgroundColor: gradeColor(g.grade) }}
                                   />
                                 </div>
-                                <span className="text-[10px] font-mono text-slate-400 w-16 text-right">
+                                <span className="text-[10px] font-mono text-slate-600 w-16 text-right">
                                   {g.count.toLocaleString()} ({g.pct}%)
                                 </span>
                               </div>
@@ -2783,20 +2783,20 @@ export default function Dashboard() {
                         </div>
 
                         {/* Grade legend */}
-                        <div className="mt-4 pt-3 border-t border-slate-800/60 grid grid-cols-2 gap-1 text-[9px] text-slate-600">
+                        <div className="mt-4 pt-3 border-t border-indigo-100 grid grid-cols-2 gap-1 text-[9px] text-slate-600">
                           {isLetterGrades ? (
                             <>
-                              <span style={{ color: '#22d3ee' }}>■ AAA–AA-  : ความเสี่ยงต่ำมาก</span>
-                              <span style={{ color: '#6366f1' }}>■ A+–A-   : ความเสี่ยงต่ำ</span>
-                              <span style={{ color: '#f59e0b' }}>■ BBB+–BBB : ความเสี่ยงปานกลาง</span>
-                              <span style={{ color: '#f87171' }}>■ BBB-    : ความเสี่ยงสูง</span>
+                              <span style={{ color: '#0891b2' }}>■ AAA–AA-  : ความเสี่ยงต่ำมาก</span>
+                              <span style={{ color: '#4f46e5' }}>■ A+–A-   : ความเสี่ยงต่ำ</span>
+                              <span style={{ color: '#b45309' }}>■ BBB+–BBB : ความเสี่ยงปานกลาง</span>
+                              <span style={{ color: '#e11d48' }}>■ BBB-    : ความเสี่ยงสูง</span>
                             </>
                           ) : (
                             <>
-                              <span style={{ color: '#22d3ee' }}>■ {tier1Names} : ความเสี่ยงต่ำสุด (Safest)</span>
-                              <span style={{ color: '#6366f1' }}>■ {tier2Names} : ความเสี่ยงต่ำ</span>
-                              <span style={{ color: '#3b82f6' }}>■ {tier3Names} : ความเสี่ยงปานกลาง</span>
-                              <span style={{ color: '#f87171' }}>■ {tier4Names} : ความเสี่ยงสูงสุด (Highest risk)</span>
+                              <span style={{ color: '#0891b2' }}>■ {tier1Names} : ความเสี่ยงต่ำสุด (Safest)</span>
+                              <span style={{ color: '#4f46e5' }}>■ {tier2Names} : ความเสี่ยงต่ำ</span>
+                              <span style={{ color: '#2563eb' }}>■ {tier3Names} : ความเสี่ยงปานกลาง</span>
+                              <span style={{ color: '#e11d48' }}>■ {tier4Names} : ความเสี่ยงสูงสุด (Highest risk)</span>
                             </>
                           )}
                         </div>
@@ -2810,23 +2810,23 @@ export default function Dashboard() {
                     const adj = lm.scoreAdjusted;
                     const isCrit = uploadedMetrics.driftReport.label.status === 'CRITICAL';
                     const isWarn = uploadedMetrics.driftReport.label.status === 'WARNING';
-                    const borderColor = isCrit ? 'border-rose-500/40 bg-rose-500/5' : isWarn ? 'border-amber-500/40 bg-amber-500/5' : 'border-slate-800 bg-slate-900/60';
+                    const borderColor = isCrit ? 'border-rose-300 bg-rose-50/70' : isWarn ? 'border-amber-300 bg-amber-50/70' : 'border-indigo-200 bg-white';
 
                     return (
                       <div className={`border rounded-2xl p-5 ${borderColor}`}>
                         <div className="flex items-center justify-between mb-2">
-                          <h3 className="text-sm font-bold text-slate-200">🎯 การติดตามอัตราผิดนัดชำระหนี้ (Label Drift & Expected Bad Rate)</h3>
+                          <h3 className="text-sm font-bold text-slate-900">🎯 การติดตามอัตราผิดนัดชำระหนี้ (Label Drift & Expected Bad Rate)</h3>
                           <Badge status={uploadedMetrics.driftReport.label.status} />
                         </div>
-                        <p className="text-[11px] text-slate-300 mb-4">{uploadedMetrics.driftReport.label.reason}</p>
+                        <p className="text-[11px] text-slate-700 mb-4">{uploadedMetrics.driftReport.label.reason}</p>
 
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-                          <MetricCard small label="Baseline Bad Rate" value={`${(lm.referenceBadRate * 100).toFixed(2)}%`} color="text-slate-300" />
-                          <MetricCard small label="Actual Bad Rate" value={`${(lm.actualBadRate * 100).toFixed(2)}%`} color={isCrit ? 'text-rose-400' : isWarn ? 'text-amber-400' : 'text-emerald-400'} />
+                          <MetricCard small label="Baseline Bad Rate" value={`${(lm.referenceBadRate * 100).toFixed(2)}%`} color="text-slate-700" />
+                          <MetricCard small label="Actual Bad Rate" value={`${(lm.actualBadRate * 100).toFixed(2)}%`} color={isCrit ? 'text-rose-700' : isWarn ? 'text-amber-800' : 'text-emerald-700'} />
                           {adj && (
                             <>
-                              <MetricCard small label="Expected Bad Rate (ช่วงคะแนน)" value={`${(adj.expectedBadRate * 100).toFixed(2)}%`} color="text-cyan-400" />
-                              <MetricCard small label="ผลต่างเทียบค่าคาด" value={`${adj.diffFromExpected >= 0 ? '+' : ''}${(adj.diffFromExpected * 100).toFixed(2)}%pts`} color={adj.explainableByScoreShift ? 'text-emerald-400' : 'text-amber-400'} />
+                              <MetricCard small label="Expected Bad Rate (ช่วงคะแนน)" value={`${(adj.expectedBadRate * 100).toFixed(2)}%`} color="text-cyan-700" />
+                              <MetricCard small label="ผลต่างเทียบค่าคาด" value={`${adj.diffFromExpected >= 0 ? '+' : ''}${(adj.diffFromExpected * 100).toFixed(2)}%pts`} color={adj.explainableByScoreShift ? 'text-emerald-700' : 'text-amber-800'} />
                             </>
                           )}
                         </div>
@@ -2834,50 +2834,50 @@ export default function Dashboard() {
                         {/* ── การทดสอบสมมติฐานทางสถิติ (Statistical Hypothesis Tests) ── */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
                           {/* Test 1: เทียบ Reference Baseline (ตัวที่ Trigger ใช้ตัดสิน) */}
-                          <div className="bg-slate-950/60 border border-indigo-500/30 rounded-xl p-3">
+                          <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3">
                             <div className="flex items-center justify-between gap-2 mb-1.5">
-                              <span className="text-[10px] font-bold text-indigo-300 uppercase tracking-wider">
+                              <span className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider">
                                 1. ทดสอบเทียบ Reference Baseline
                               </span>
-                              <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+                              <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-indigo-100 text-indigo-700 border border-indigo-300">
                                 🎯 ใช้ตัดสิน Trigger (R5/R8)
                               </span>
                             </div>
                             <div className="flex items-baseline justify-between mb-1.5">
-                              <span className="text-[11px] text-slate-400 font-medium">p-value (Unadjusted):</span>
-                              <span className={`font-mono font-bold text-sm ${lm.pValue !== null && lm.pValue < 0.05 ? 'text-rose-400' : 'text-emerald-400'}`}>
+                              <span className="text-[11px] text-slate-600 font-medium">p-value (Unadjusted):</span>
+                              <span className={`font-mono font-bold text-sm ${lm.pValue !== null && lm.pValue < 0.05 ? 'text-rose-700' : 'text-emerald-700'}`}>
                                 {lm.pValue !== null && lm.pValue !== undefined ? formatPValue(lm.pValue) : '—'}
                               </span>
                             </div>
-                            <p className="text-[10px] text-slate-400 leading-snug">
+                            <p className="text-[10px] text-slate-600 leading-snug">
                               ทดสอบว่า Actual Bad Rate ({(lm.actualBadRate * 100).toFixed(2)}%) ต่างจาก Reference Baseline ({(lm.referenceBadRate * 100).toFixed(2)}%) อย่างมีนัยสำคัญหรือไม่ โดยระบบ Trigger (กฎ R5/R8) ใช้ผลทดสอบนี้ในการตัดสินสถานะ Label Drift และการแจ้งเตือน
                             </p>
                           </div>
 
                           {/* Test 2: เทียบค่าคาดตามช่วงคะแนน Score-Adjusted (ตัวช่วยวิเคราะห์สาเหตุ) */}
-                          <div className="bg-slate-950/60 border border-cyan-500/30 rounded-xl p-3">
+                          <div className="bg-indigo-50/60 border border-cyan-300 rounded-xl p-3">
                             <div className="flex items-center justify-between gap-2 mb-1.5">
-                              <span className="text-[10px] font-bold text-cyan-300 uppercase tracking-wider">
+                              <span className="text-[10px] font-bold text-cyan-800 uppercase tracking-wider">
                                 2. ทดสอบเทียบค่าคาดตามช่วงคะแนน
                               </span>
-                              <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                              <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-cyan-100 text-cyan-800 border border-cyan-300">
                                 🔍 วิเคราะห์สาเหตุ (Explainability)
                               </span>
                             </div>
                             <div className="flex items-baseline justify-between mb-1.5">
-                              <span className="text-[11px] text-slate-400 font-medium">p-value (Score-Adjusted):</span>
-                              <span className={`font-mono font-bold text-sm ${adj?.pValue !== null && adj?.pValue !== undefined ? (adj.pValue < 0.05 ? 'text-amber-400' : 'text-emerald-400') : 'text-slate-400'}`}>
+                              <span className="text-[11px] text-slate-600 font-medium">p-value (Score-Adjusted):</span>
+                              <span className={`font-mono font-bold text-sm ${adj?.pValue !== null && adj?.pValue !== undefined ? (adj.pValue < 0.05 ? 'text-amber-800' : 'text-emerald-700') : 'text-slate-600'}`}>
                                 {adj?.pValue !== null && adj?.pValue !== undefined ? formatPValue(adj.pValue) : '—'}
                               </span>
                             </div>
-                            <p className="text-[10px] text-slate-400 leading-snug">
+                            <p className="text-[10px] text-slate-600 leading-snug">
                               ทดสอบเทียบ Actual Bad Rate กับ Expected ({adj ? (adj.expectedBadRate * 100).toFixed(2) : '—'}%) ที่ปรับตามการกระจายคะแนน เพื่อดูว่าความต่างเกิดจากการเปลี่ยนของคุณภาพลูกค้า (Score Shift, p ≥ 0.05) หรือโมเดลเสื่อมจริง
                             </p>
                           </div>
                         </div>
 
                         {adj && (
-                          <div className={`text-[11px] rounded-xl px-3 py-2 border ${adj.explainableByScoreShift ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300' : 'bg-amber-500/10 border-amber-500/30 text-amber-300'}`}>
+                          <div className={`text-[11px] rounded-xl px-3 py-2 border ${adj.explainableByScoreShift ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-amber-50 border-amber-300 text-amber-800'}`}>
                             {adj.explainableByScoreShift ? '💡 ' : '⚠️ '}{adj.reason}
                           </div>
                         )}
@@ -2889,14 +2889,14 @@ export default function Dashboard() {
               )}
 
               {/* Automated Data Source / Blob Pull Ingestion */}
-              <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-3">
+              <div className="bg-white border border-indigo-200 rounded-2xl p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-indigo-200 pb-3">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                       <span>🔄</span>
                       <span>แหล่งข้อมูลอัตโนมัติ (Blob Pull Ingestion)</span>
                     </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-600 mt-0.5">
                       ดึงไฟล์ CSV ใหม่จากโฟลเดอร์ใน Vercel Blob อัตโนมัติตามเวลา (Vercel Cron) หรือสั่งทำงานทันทีด้วยปุ่ม Run now
                     </p>
                   </div>
@@ -2917,22 +2917,22 @@ export default function Dashboard() {
 
                 {/* 3 Metric Summary Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3">
-                    <span className="text-[10px] uppercase font-bold text-slate-400">โฟลเดอร์ต้นทาง (Blob Prefix)</span>
-                    <p className="font-mono text-xs font-semibold text-indigo-300 mt-1 truncate">
+                  <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3">
+                    <span className="text-[10px] uppercase font-bold text-slate-600">โฟลเดอร์ต้นทาง (Blob Prefix)</span>
+                    <p className="font-mono text-xs font-semibold text-indigo-700 mt-1 truncate">
                       incoming/{currentModelId || 'model_vmc5k'}/
                     </p>
-                    <p className="text-[10px] text-slate-500 mt-1">ไฟล์ .csv ที่นำมาวางในโฟลเดอร์นี้จะถูกดึงเข้า pipeline</p>
+                    <p className="text-[10px] text-slate-600 mt-1">ไฟล์ .csv ที่นำมาวางในโฟลเดอร์นี้จะถูกดึงเข้า pipeline</p>
                   </div>
 
-                  <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3">
-                    <span className="text-[10px] uppercase font-bold text-slate-400">เวลาดึงข้อมูลล่าสุด</span>
-                    <p className="text-xs font-semibold text-slate-200 mt-1">
+                  <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3">
+                    <span className="text-[10px] uppercase font-bold text-slate-600">เวลาดึงข้อมูลล่าสุด</span>
+                    <p className="text-xs font-semibold text-slate-900 mt-1">
                       {pullHistory[0]?.timestamp
                         ? new Date(pullHistory[0].timestamp).toLocaleString('th-TH')
                         : 'ยังไม่มีประวัติการดึง'}
                     </p>
-                    <p className="text-[10px] text-slate-500 mt-1">
+                    <p className="text-[10px] text-slate-600 mt-1">
                       {pullHistory[0]?.trigger === 'scheduled'
                         ? 'ช่องทาง: ตั้งเวลา (Cron)'
                         : pullHistory[0]?.trigger === 'manual-run-now'
@@ -2941,42 +2941,42 @@ export default function Dashboard() {
                     </p>
                   </div>
 
-                  <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3">
-                    <span className="text-[10px] uppercase font-bold text-slate-400">ผลลัพธ์รอบล่าสุด</span>
+                  <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3">
+                    <span className="text-[10px] uppercase font-bold text-slate-600">ผลลัพธ์รอบล่าสุด</span>
                     <div className="mt-1 flex items-center gap-2">
                       {pullHistory[0] ? (
                         <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${
                           pullHistory[0].summary?.failedCount > 0
-                            ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+                            ? 'bg-rose-100 text-rose-800 border-rose-300'
                             : pullHistory[0].summary?.processedSuccess > 0
-                            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                            : 'bg-slate-800 text-slate-300 border-slate-700'
+                            ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                            : 'bg-indigo-50 text-slate-700 border-indigo-200'
                         }`}>
                           สำเร็จ {pullHistory[0].summary?.processedSuccess ?? 0} · ข้าม {(pullHistory[0].summary?.skippedAlreadyProcessed ?? 0) + (pullHistory[0].summary?.skippedDuplicatePeriod ?? 0)} · ล้มเหลว {pullHistory[0].summary?.failedCount ?? 0}
                         </span>
                       ) : (
-                        <span className="text-xs text-slate-400">—</span>
+                        <span className="text-xs text-slate-600">—</span>
                       )}
                     </div>
-                    <p className="text-[10px] text-slate-500 mt-1">จำกัดครั้งละไม่เกิน 3 ไฟล์ ป้องกัน Serverless เกินเวลา</p>
+                    <p className="text-[10px] text-slate-600 mt-1">จำกัดครั้งละไม่เกิน 3 ไฟล์ ป้องกัน Serverless เกินเวลา</p>
                   </div>
                 </div>
 
                 {/* History Table (10 recent entries) */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-300">ตารางประวัติการดึง 10 รายการล่าสุด</span>
-                    <span className="text-[10px] text-slate-500">{pullHistory.length} รายการ</span>
+                    <span className="text-xs font-semibold text-slate-700">ตารางประวัติการดึง 10 รายการล่าสุด</span>
+                    <span className="text-[10px] text-slate-600">{pullHistory.length} รายการ</span>
                   </div>
 
                   {pullHistory.length === 0 ? (
-                    <div className="text-center py-6 border border-dashed border-slate-800 rounded-xl text-slate-500 text-xs">
+                    <div className="text-center py-6 border border-dashed border-indigo-200 rounded-xl text-slate-600 text-xs">
                       ยังไม่มีประวัติการดึงข้อมูลอัตโนมัติสำหรับโมเดลนี้
                     </div>
                   ) : (
-                    <div className="overflow-x-auto border border-slate-800 rounded-xl">
+                    <div className="overflow-x-auto border border-indigo-200 rounded-xl">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-slate-950/80 text-[11px] text-slate-400 border-b border-slate-800">
+                        <thead className="bg-indigo-50/80 text-[11px] text-slate-600 border-b border-indigo-200">
                           <tr>
                             <th className="py-2 px-3">วัน-เวลา</th>
                             <th className="py-2 px-3">ช่องทาง</th>
@@ -2986,46 +2986,46 @@ export default function Dashboard() {
                             <th className="py-2 px-3">รายละเอียดไฟล์</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/60 font-mono text-[11px]">
+                        <tbody className="divide-y divide-indigo-100 font-mono text-[11px]">
                           {pullHistory.slice(0, 10).map((h: any) => (
-                            <tr key={h.id} className="hover:bg-slate-800/20">
-                              <td className="py-2 px-3 text-slate-300 whitespace-nowrap">
+                            <tr key={h.id} className="hover:bg-indigo-50/50">
+                              <td className="py-2 px-3 text-slate-700 whitespace-nowrap">
                                 {new Date(h.timestamp).toLocaleString('th-TH')}
                               </td>
                               <td className="py-2 px-3 whitespace-nowrap">
                                 <span className={`text-[10px] px-1.5 py-0.5 rounded font-sans font-medium ${
                                   h.trigger === 'scheduled'
-                                    ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                                    : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                                    ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                                    : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                                 }`}>
                                   {h.trigger === 'scheduled' ? 'ตั้งเวลา' : 'Run now'}
                                 </span>
                               </td>
-                              <td className="py-2 px-3 font-sans text-slate-300 whitespace-nowrap">
+                              <td className="py-2 px-3 font-sans text-slate-700 whitespace-nowrap">
                                 {h.operator || 'ระบบอัตโนมัติ (Vercel Cron)'}
                               </td>
-                              <td className="py-2 px-3 whitespace-nowrap text-slate-300">
-                                {h.summary?.totalFound ?? 0} / <span className="text-emerald-400 font-bold">{h.summary?.processedSuccess ?? 0}</span>
+                              <td className="py-2 px-3 whitespace-nowrap text-slate-700">
+                                {h.summary?.totalFound ?? 0} / <span className="text-emerald-700 font-bold">{h.summary?.processedSuccess ?? 0}</span>
                               </td>
-                              <td className="py-2 px-3 whitespace-nowrap text-slate-300">
-                                <span className="text-slate-400">{(h.summary?.skippedAlreadyProcessed ?? 0) + (h.summary?.skippedDuplicatePeriod ?? 0)}</span> /{' '}
-                                <span className={(h.summary?.failedCount ?? 0) > 0 ? 'text-rose-400 font-bold' : 'text-slate-500'}>
+                              <td className="py-2 px-3 whitespace-nowrap text-slate-700">
+                                <span className="text-slate-600">{(h.summary?.skippedAlreadyProcessed ?? 0) + (h.summary?.skippedDuplicatePeriod ?? 0)}</span> /{' '}
+                                <span className={(h.summary?.failedCount ?? 0) > 0 ? 'text-rose-700 font-bold' : 'text-slate-600'}>
                                   {h.summary?.failedCount ?? 0}
                                 </span>
                               </td>
-                              <td className="py-2 px-3 font-sans text-slate-400 text-[11px] max-w-md truncate" title={h.files?.map((f: any) => `${f.fileName}: ${f.reason}`).join('\n')}>
+                              <td className="py-2 px-3 font-sans text-slate-600 text-[11px] max-w-md truncate" title={h.files?.map((f: any) => `${f.fileName}: ${f.reason}`).join('\n')}>
                                 {h.error ? (
-                                  <span className="text-rose-400">{h.error}</span>
+                                  <span className="text-rose-700">{h.error}</span>
                                 ) : h.files?.length ? (
                                   h.files.map((f: any, idx: number) => (
                                     <span key={idx} className="mr-2">
-                                      <span className="text-slate-300 font-mono">{f.fileName}</span>{' '}
+                                      <span className="text-slate-700 font-mono">{f.fileName}</span>{' '}
                                       <span className={
                                         f.status === 'SUCCESS'
-                                          ? 'text-emerald-400'
+                                          ? 'text-emerald-700'
                                           : f.status.startsWith('SKIPPED')
-                                          ? 'text-slate-400'
-                                          : 'text-rose-400'
+                                          ? 'text-slate-600'
+                                          : 'text-rose-700'
                                       }>
                                         ({f.reason || f.status})
                                       </span>
@@ -3046,10 +3046,10 @@ export default function Dashboard() {
 
               {/* Run Now Modal */}
               {showRunNowModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                      <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+                  <div className="bg-white border border-indigo-200 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
+                    <div className="flex items-center justify-between border-b border-indigo-200 pb-3">
+                      <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                         <span>▶️</span>
                         <span>สั่งดึงข้อมูลทันที (Run now)</span>
                       </h3>
@@ -3058,47 +3058,47 @@ export default function Dashboard() {
                           setShowRunNowModal(false);
                           setRunNowStatusMsg(null);
                         }}
-                        className="text-slate-400 hover:text-white text-xs"
+                        className="text-slate-600 hover:text-slate-900 text-xs"
                       >
                         ✕
                       </button>
                     </div>
 
-                    <div className="bg-slate-950/80 border border-amber-500/20 rounded-xl p-3 text-xs text-amber-300 leading-relaxed">
+                    <div className="bg-indigo-50/80 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 leading-relaxed">
                       ℹ️ <strong>ข้อกำหนดการบันทึก:</strong> ระบบใช้งานผ่านรหัสผ่านร่วม (Shared Access Code) ไม่ใช่การยืนยันตัวตนรายบุคคล ชื่อผู้สั่งการเป็นการระบุตัวเอง (Self-declared) เพื่อบันทึกลงในประวัติการตรวจสอบย้อนกลับ (Audit History) โดยไม่สามารถพิสูจน์ตัวตนจริงได้อย่างเด็ดขาด
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-slate-300">
-                        ชื่อผู้สั่งการ (บังคับ) <span className="text-rose-400">*</span>
+                      <label className="text-xs font-semibold text-slate-700">
+                        ชื่อผู้สั่งการ (บังคับ) <span className="text-rose-700">*</span>
                       </label>
                       <input
                         type="text"
                         value={runNowOperator}
                         onChange={e => setRunNowOperator(e.target.value)}
                         placeholder="เช่น นายสมชาย หรือ Risk Engineer A"
-                        className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 outline-none focus:border-indigo-500"
+                        className="w-full bg-white border border-indigo-200 rounded-lg px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                       />
                     </div>
 
                     {runNowStatusMsg && (
                       <div className={`p-3 rounded-xl text-xs border ${
                         runNowStatusMsg.type === 'success'
-                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                          : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                          ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                          : 'bg-rose-50 border-rose-300 text-rose-800'
                       }`}>
                         {runNowStatusMsg.text}
                       </div>
                     )}
 
-                    <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+                    <div className="flex items-center justify-end gap-2 pt-2 border-t border-indigo-200">
                       <button
                         type="button"
                         onClick={() => {
                           setShowRunNowModal(false);
                           setRunNowStatusMsg(null);
                         }}
-                        className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300"
+                        className="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-50 hover:bg-indigo-100 text-slate-700"
                         disabled={isExecutingRunNow}
                       >
                         ปิด
@@ -3146,10 +3146,10 @@ export default function Dashboard() {
               )}
 
               {/* Monitor Log Table */}
-              <div className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden">
-                <div className="px-5 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div className="bg-white border border-indigo-200 rounded-2xl overflow-hidden">
+                <div className="px-5 py-3 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <h3 className="text-sm font-bold text-slate-200">🗂️ Monitoring Log</h3>
+                    <h3 className="text-sm font-bold text-slate-900">🗂️ Monitoring Log</h3>
                     {selectedLogIds.size > 0 && (
                       <button
                         onClick={() => {
@@ -3159,22 +3159,22 @@ export default function Dashboard() {
                             displayInfo: `เลือกไว้ทั้งหมด ${selectedLogIds.size} รายการ`,
                           });
                         }}
-                        className="px-2.5 py-1 text-xs rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-medium transition-colors flex items-center gap-1.5"
+                        className="px-2.5 py-1 text-xs rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-medium transition-colors flex items-center gap-1.5"
                       >
                         🗑️ ลบที่เลือก ({selectedLogIds.size})
                       </button>
                     )}
                   </div>
                   <div className="flex items-center gap-3">
-                    <label className="flex items-center gap-1.5 text-[10px] text-slate-400 cursor-pointer">
+                    <label className="flex items-center gap-1.5 text-[10px] text-slate-600 cursor-pointer">
                       <input id="log-only-current-version" type="checkbox" checked={onlyCurrentVersion} onChange={e => setOnlyCurrentVersion(e.target.checked)} className="accent-indigo-500" />
                       เฉพาะ config v{currentVersion ?? '—'}
                     </label>
-                    <span className="text-[10px] text-slate-500">{visibleLogs.length}/{monitorLogs.length} sessions</span>
+                    <span className="text-[10px] text-slate-600">{visibleLogs.length}/{monitorLogs.length} sessions</span>
                   </div>
                 </div>
                 {storage && !storage.persistent && (
-                  <p className="px-5 py-2 text-[10px] text-amber-300 bg-amber-500/5 border-b border-amber-500/20">
+                  <p className="px-5 py-2 text-[10px] text-amber-800 bg-amber-50/70 border-b border-amber-200">
                     ⚠️ ยังไม่ได้เชื่อมฐานข้อมูล (ตั้ง KV_REST_API_URL / KV_REST_API_TOKEN บน Vercel) — Log จะหายเมื่อ server restart
                   </p>
                 )}
@@ -3184,7 +3184,7 @@ export default function Dashboard() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs">
                       <thead>
-                        <tr className="border-b border-slate-800 bg-slate-950/30">
+                        <tr className="border-b border-indigo-200 bg-indigo-50/40">
                           <th className="py-2.5 px-3 w-8">
                             <input
                               type="checkbox"
@@ -3204,7 +3204,7 @@ export default function Dashboard() {
                             ...csiFeatures.map(f => `CSI — ${f.label || f.key}`),
                             'Verdict'
                           ].map(h => (
-                            <th key={h} className="text-left py-2.5 px-3 text-slate-500 font-medium whitespace-nowrap">{h}</th>
+                            <th key={h} className="text-left py-2.5 px-3 text-slate-600 font-medium whitespace-nowrap">{h}</th>
                           ))}
                           <th className="py-2.5 px-3 w-10 text-right"></th>
                         </tr>
@@ -3212,13 +3212,13 @@ export default function Dashboard() {
                       <tbody>
                         {visibleLogs.map(log => {
                           const psi = log.results?.psi;
-                          const psiColor = psi === undefined ? 'text-slate-600' : psi < psiWarningNum ? 'text-emerald-400' : psi < psiCriticalNum ? 'text-amber-400' : 'text-rose-400';
+                          const psiColor = psi === undefined ? 'text-slate-600' : psi < psiWarningNum ? 'text-emerald-700' : psi < psiCriticalNum ? 'text-amber-800' : 'text-rose-700';
                           const isSelected = selectedLog?.logId === log.logId || viewingHistoricalRun?.runId === log.logId;
                           const csiStatus = (log.results as any)?.csiStatus as Record<string, string> | undefined;
                           return (
                             <Fragment key={log.logId}>
                             <tr
-                              className={`border-b border-slate-800/40 hover:bg-slate-800/20 cursor-pointer ${isSelected ? 'bg-indigo-950/20' : ''}`}
+                              className={`border-b border-indigo-100 hover:bg-indigo-50/50 cursor-pointer ${isSelected ? 'bg-indigo-50' : ''}`}
                               onClick={() => handleSelectLog(log)}
                             >
                               <td className="py-2.5 px-3" onClick={e => e.stopPropagation()}>
@@ -3234,12 +3234,12 @@ export default function Dashboard() {
                                   }}
                                 />
                               </td>
-                              <td className="py-2.5 px-3 text-slate-400 whitespace-nowrap">{formatAppDateTime(log.uploadedAt)}</td>
-                              <td className="py-2.5 px-3 text-slate-300 max-w-xs" title={log.fileName}>
+                              <td className="py-2.5 px-3 text-slate-600 whitespace-nowrap">{formatAppDateTime(log.uploadedAt)}</td>
+                              <td className="py-2.5 px-3 text-slate-700 max-w-xs" title={log.fileName}>
                                 <div className="flex items-center gap-1.5 min-w-0">
                                   <span className="truncate">{log.fileName}</span>
                                   {log.hasDetail && (
-                                    <span className="shrink-0 text-[9px] px-1 rounded bg-indigo-500/20 text-indigo-400 font-mono" title="มีรายละเอียดการรัน">
+                                    <span className="shrink-0 text-[9px] px-1 rounded bg-indigo-100 text-indigo-600 font-mono" title="มีรายละเอียดการรัน">
                                       detail
                                     </span>
                                   )}
@@ -3248,14 +3248,14 @@ export default function Dashboard() {
                               <td className="py-2.5 px-3 whitespace-nowrap">
                                 <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
                                   log.source === 'api'
-                                    ? 'bg-purple-500/15 text-purple-300 border border-purple-500/30'
+                                    ? 'bg-indigo-100 text-indigo-700 border border-indigo-300'
                                     : log.source === 'manual'
-                                    ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
+                                    ? 'bg-sky-100 text-sky-800 border border-sky-300'
                                     : log.source === 'scheduled'
-                                    ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                                    ? 'bg-amber-100 text-amber-800 border border-amber-300'
                                     : log.source === 'run-now'
-                                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                                    : 'bg-slate-700/30 text-slate-400 border border-slate-700/50'
+                                    ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                                    : 'bg-slate-100 text-slate-600 border border-indigo-200'
                                 }`}>
                                   {log.source === 'api'
                                     ? 'API'
@@ -3268,8 +3268,8 @@ export default function Dashboard() {
                                     : 'ไม่ระบุ'}
                                 </span>
                               </td>
-                              <td className="py-2.5 px-3 font-mono text-[10px] text-slate-500">{log.configVersion ? `v${log.configVersion}` : '—'}</td>
-                              <td className="py-2.5 px-3 font-mono text-slate-400">{(log.processedRows ?? log.rowCount).toLocaleString()} / {log.rowCount.toLocaleString()}</td>
+                              <td className="py-2.5 px-3 font-mono text-[10px] text-slate-600">{log.configVersion ? `v${log.configVersion}` : '—'}</td>
+                              <td className="py-2.5 px-3 font-mono text-slate-600">{(log.processedRows ?? log.rowCount).toLocaleString()} / {log.rowCount.toLocaleString()}</td>
                               <td className={`py-2.5 px-3 font-mono font-bold ${psiColor}`}>{psi !== undefined ? psi.toFixed(4) : '—'}</td>
                           {/* CSI columns — dynamic from csiFeatures */}
                           {csiFeatures.map(featCfg => {
@@ -3277,7 +3277,7 @@ export default function Dashboard() {
                             const st = csiStatus?.[featCfg.key];
                             const ok = st ? st === 'STABLE' : csiVal !== undefined && csiVal < (parseFloat(featCfg.threshold) || 0.10);
                             return (
-                              <td key={featCfg.key} className={`py-2.5 px-3 font-mono ${csiVal === undefined ? 'text-slate-600' : ok ? 'text-emerald-400' : 'text-rose-400'}`}>
+                              <td key={featCfg.key} className={`py-2.5 px-3 font-mono ${csiVal === undefined ? 'text-slate-600' : ok ? 'text-emerald-700' : 'text-rose-700'}`}>
                                 {csiVal !== undefined ? csiVal.toFixed(4) : '—'}
                               </td>
                             );
@@ -3289,7 +3289,7 @@ export default function Dashboard() {
                                     href={`/dashboard/report/${encodeURIComponent(log.logId)}?modelId=${encodeURIComponent(selectedModelId || currentModelId)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-[11px] px-2 py-1 rounded bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/30 flex items-center gap-1 transition-colors font-medium whitespace-nowrap"
+                                    className="text-[11px] px-2 py-1 rounded bg-indigo-50 text-indigo-600 hover:bg-indigo-100 border border-indigo-200 flex items-center gap-1 transition-colors font-medium whitespace-nowrap"
                                     title="เปิดรายงานฉบับเต็มของรอบนี้"
                                   >
                                     <span>📄</span>
@@ -3304,7 +3304,7 @@ export default function Dashboard() {
                                       });
                                     }}
                                     title="ลบรายการนี้"
-                                    className="text-slate-500 hover:text-rose-400 p-1 rounded hover:bg-slate-800 transition-colors"
+                                    className="text-slate-600 hover:text-rose-800 p-1 rounded hover:bg-indigo-100 transition-colors"
                                   >
                                     🗑️
                                   </button>
@@ -3312,17 +3312,17 @@ export default function Dashboard() {
                               </td>
                             </tr>
                             {isSelected && !viewingHistoricalRun?.hasDetail && (
-                              <tr key={`${log.logId}-detail`} className="bg-slate-950/40">
+                              <tr key={`${log.logId}-detail`} className="bg-indigo-50/50">
                                 <td colSpan={9 + csiFeatures.length} className="px-4 py-3">
                                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                                     <div>
-                                      <p className="text-[9px] font-bold text-cyan-400 uppercase tracking-wider mb-2">🗓️ ช่วงเวลาของไฟล์นี้</p>
+                                      <p className="text-[9px] font-bold text-cyan-700 uppercase tracking-wider mb-2">🗓️ ช่วงเวลาของไฟล์นี้</p>
                                       {log.uploadSummary?.periods?.length ? (
                                         <div className="space-y-1">
                                           {log.uploadSummary.periods.map(p => (
                                             <div key={p.period} className="flex justify-between text-[10px]">
-                                              <span className={p.period === 'ไม่ระบุวันที่' ? 'text-slate-600 italic' : 'text-slate-300'}>{p.period}</span>
-                                              <span className="text-slate-400 font-mono">{p.count.toLocaleString()} ราย ({p.pct}%)</span>
+                                              <span className={p.period === 'ไม่ระบุวันที่' ? 'text-slate-600 italic' : 'text-slate-700'}>{p.period}</span>
+                                              <span className="text-slate-600 font-mono">{p.count.toLocaleString()} ราย ({p.pct}%)</span>
                                             </div>
                                           ))}
                                         </div>
@@ -3331,13 +3331,13 @@ export default function Dashboard() {
                                       )}
                                     </div>
                                     <div>
-                                      <p className="text-[9px] font-bold text-amber-400 uppercase tracking-wider mb-2">⚠️ ข้อมูลขาดหายต่อคอลัมน์</p>
+                                      <p className="text-[9px] font-bold text-amber-800 uppercase tracking-wider mb-2">⚠️ ข้อมูลขาดหายต่อคอลัมน์</p>
                                       {log.uploadSummary?.missingData?.length ? (
                                         <div className="space-y-1">
                                           {log.uploadSummary.missingData.map(m => (
                                             <div key={m.column} className="flex justify-between text-[10px]">
-                                              <span className="text-slate-300">{m.label}</span>
-                                              <span className={`font-mono ${m.missingPct > 5 ? 'text-rose-400 font-bold' : 'text-slate-400'}`}>{m.missingCount.toLocaleString()} ({m.missingPct}%)</span>
+                                              <span className="text-slate-700">{m.label}</span>
+                                              <span className={`font-mono ${m.missingPct > 5 ? 'text-rose-700 font-bold' : 'text-slate-600'}`}>{m.missingCount.toLocaleString()} ({m.missingPct}%)</span>
                                             </div>
                                           ))}
                                         </div>
@@ -3494,11 +3494,11 @@ export default function Dashboard() {
                 }
 
                 return (
-                  <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-4">
+                  <div className="bg-white border border-indigo-200 rounded-2xl p-5 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <h3 className="text-sm font-bold text-slate-200">📈 PSI / CSI Trend (จากประวัติการอัปโหลด)</h3>
-                        <p className="text-[11px] text-slate-400">
+                        <h3 className="text-sm font-bold text-slate-900">📈 PSI / CSI Trend (จากประวัติการอัปโหลด)</h3>
+                        <p className="text-[11px] text-slate-600">
                           แกน X แสดงช่วงเวลาของข้อมูล (Period) เชื่อมโยงด้วยเส้นตรง (Linear) ไม่ extrapolate ค่ากลาง
                         </p>
                       </div>
@@ -3506,14 +3506,14 @@ export default function Dashboard() {
                         {/* Threshold mode badge */}
                         <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-medium border ${
                           activeThresholdMode === 'calibrated'
-                            ? 'bg-purple-500/15 text-purple-300 border-purple-500/30'
-                            : 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
+                            ? 'bg-indigo-100 text-indigo-700 border-indigo-300'
+                            : 'bg-indigo-100 text-indigo-700 border-indigo-200'
                         }`}>
                           {activeThresholdMode === 'calibrated' ? '⚖️ โหมดเกณฑ์: Calibrated (ปรับตามขนาดข้อมูล)' : '🎯 โหมดเกณฑ์: Fixed (มาตรฐาน)'}
                         </span>
 
                         {/* Latest only per period toggle checkbox */}
-                        <label className="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700/60 hover:bg-slate-800">
+                        <label className="flex items-center gap-1.5 text-[11px] text-slate-700 cursor-pointer select-none bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200 hover:bg-indigo-100">
                           <input
                             type="checkbox"
                             checked={latestOnlyPerPeriod}
@@ -3524,7 +3524,7 @@ export default function Dashboard() {
                         </label>
 
                         {/* OOT toggle checkbox */}
-                        <label className="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer select-none bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700/60 hover:bg-slate-800">
+                        <label className="flex items-center gap-1.5 text-[11px] text-slate-700 cursor-pointer select-none bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200 hover:bg-indigo-100">
                           <input
                             type="checkbox"
                             checked={showOot}
@@ -3538,57 +3538,57 @@ export default function Dashboard() {
 
                     <ResponsiveContainer width="100%" height={250}>
                       <LineChart data={chartData} margin={{ top: 10, right: 20, bottom: 20, left: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e0e7ff" />
                         <XAxis
                           dataKey="date"
-                          tick={{ fontSize: 10, fill: '#64748b' }}
+                          tick={{ fontSize: 10, fill: '#475569' }}
                           tickFormatter={(val, idx) => {
                             if (idx > 0 && chartData[idx - 1]?.date === val) return '';
                             return val;
                           }}
                         />
-                        <YAxis domain={[0, yMax]} ticks={yTicks} tick={{ fontSize: 10, fill: '#64748b' }} tickFormatter={v => v.toFixed(2)} />
+                        <YAxis domain={[0, yMax]} ticks={yTicks} tick={{ fontSize: 10, fill: '#475569' }} tickFormatter={v => v.toFixed(2)} />
                         <Tooltip content={<TrendTooltip />} wrapperStyle={{ zIndex: 50, outline: 'none' }} allowEscapeViewBox={{ x: false, y: false }} />
-                        <Legend wrapperStyle={{ fontSize: 11, paddingTop: '16px', position: 'relative', zIndex: 10 }} />
+                        <Legend wrapperStyle={{ fontSize: 11, paddingTop: '16px', position: 'relative', zIndex: 10, color: '#334155' }} />
                         <ReferenceLine
                           y={effectivePsiWarning}
-                          stroke="#f59e0b"
+                          stroke="#d97706"
                           strokeDasharray="4 4"
-                          label={{ value: `เตือน: ${effectivePsiWarning.toFixed(2)}`, fill: '#f59e0b', fontSize: 10, position: 'insideTopLeft' }}
+                          label={{ value: `เตือน: ${effectivePsiWarning.toFixed(2)}`, fill: '#b45309', fontSize: 10, position: 'insideTopLeft' }}
                         />
                         <ReferenceLine
                           y={effectivePsiCritical}
-                          stroke="#ef4444"
+                          stroke="#e11d48"
                           strokeDasharray="4 4"
-                          label={{ value: `วิกฤต: ${effectivePsiCritical.toFixed(2)}`, fill: '#ef4444', fontSize: 10, position: 'insideTopLeft' }}
+                          label={{ value: `วิกฤต: ${effectivePsiCritical.toFixed(2)}`, fill: '#be123c', fontSize: 10, position: 'insideTopLeft' }}
                         />
 
                         {/* Line 1: PSI Monthly (Solid Indigo) */}
                         <Line
                           type="linear"
                           dataKey="PSI (รายเดือน)"
-                          stroke="#6366f1"
+                          stroke="#4f46e5"
                           strokeWidth={2}
-                          dot={{ r: 4, fill: '#6366f1' }}
+                          dot={{ r: 4, fill: '#4f46e5', stroke: '#ffffff', strokeWidth: 1 }}
                           connectNulls
                         />
 
-                        {/* Line 2: PSI OOT / Other (Dashed Purple) */}
+                        {/* Line 2: PSI OOT / Other (Dashed Sky Blue) */}
                         {showOot && (
                           <Line
                             type="linear"
                             dataKey="PSI (OOT / อื่นๆ)"
-                            stroke="#c084fc"
+                            stroke="#0284c7"
                             strokeWidth={2}
                             strokeDasharray="5 5"
-                            dot={{ r: 5, fill: '#a855f7', stroke: '#e9d5ff', strokeWidth: 1.5 }}
+                            dot={{ r: 5, fill: '#0284c7', stroke: '#ffffff', strokeWidth: 1.5 }}
                             connectNulls
                           />
                         )}
 
                         {/* Dynamic CSI lines */}
                         {csiFeatures.map((f, i) => {
-                          const colors = ['#facc15', '#22d3ee', '#f472b6', '#34d399', '#fb923c', '#a78bfa'];
+                          const colors = ['#d97706', '#0891b2', '#059669', '#ea580c', '#2563eb', '#4338ca'];
                           const key = `CSI — ${f.label || f.key}`;
                           return (
                             <Line
@@ -3614,19 +3614,19 @@ export default function Dashboard() {
 
       {/* Delete confirmation modal */}
       {confirmDelete && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-indigo-50/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-indigo-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400 text-lg">
+              <div className="w-10 h-10 rounded-full bg-rose-100 border border-rose-300 flex items-center justify-center text-rose-700 text-lg">
                 ⚠️
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-100">ยืนยันการลบประวัติการรัน</h4>
-                <p className="text-xs text-slate-400 mt-0.5">การลบนี้จะลบรายละเอียดและบันทึกประวัติ Audit Log</p>
+                <h4 className="text-sm font-bold text-slate-900">ยืนยันการลบประวัติการรัน</h4>
+                <p className="text-xs text-slate-600 mt-0.5">การลบนี้จะลบรายละเอียดและบันทึกประวัติ Audit Log</p>
               </div>
             </div>
 
-            <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 font-mono">
+            <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 text-xs text-slate-700 font-mono">
               {confirmDelete.displayInfo}
             </div>
 
@@ -3634,7 +3634,7 @@ export default function Dashboard() {
               <button
                 onClick={() => setConfirmDelete(null)}
                 disabled={isDeletingLog}
-                className="px-4 py-2 text-xs rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors"
+                className="px-4 py-2 text-xs rounded-xl bg-indigo-50 hover:bg-indigo-100 text-slate-700 font-medium transition-colors"
               >
                 ยกเลิก
               </button>
@@ -3652,34 +3652,34 @@ export default function Dashboard() {
 
       {/* Duplicate Period Confirmation Modal */}
       {duplicatePeriodModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-amber-500/30 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-indigo-50/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-amber-300 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-lg">
+              <div className="w-10 h-10 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-800 text-lg">
                 ⚠️
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-100">ตรวจพบงวดข้อมูลซ้ำกับรอบที่เคยประมวลผลแล้ว</h4>
-                <p className="text-xs text-slate-400 mt-0.5">งวดข้อมูล: <span className="font-mono text-amber-300 font-semibold">{duplicatePeriodModal.period}</span></p>
+                <h4 className="text-sm font-bold text-slate-900">ตรวจพบงวดข้อมูลซ้ำกับรอบที่เคยประมวลผลแล้ว</h4>
+                <p className="text-xs text-slate-600 mt-0.5">งวดข้อมูล: <span className="font-mono text-amber-800 font-semibold">{duplicatePeriodModal.period}</span></p>
               </div>
             </div>
 
-            <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 space-y-1">
-              <div className="text-slate-400 text-[11px]">รอบเดิมที่เคยบันทึกไว้:</div>
-              <div className="font-mono text-slate-200 truncate">{duplicatePeriodModal.existingRun?.fileName || '—'}</div>
+            <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 text-xs text-slate-700 space-y-1">
+              <div className="text-slate-600 text-[11px]">รอบเดิมที่เคยบันทึกไว้:</div>
+              <div className="font-mono text-slate-900 truncate">{duplicatePeriodModal.existingRun?.fileName || '—'}</div>
               {duplicatePeriodModal.existingRun?.createdAt && (
-                <div className="text-[10px] text-slate-500">อัปโหลดเมื่อ {formatAppDateTime(duplicatePeriodModal.existingRun.createdAt)}</div>
+                <div className="text-[10px] text-slate-600">อัปโหลดเมื่อ {formatAppDateTime(duplicatePeriodModal.existingRun.createdAt)}</div>
               )}
             </div>
 
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               ต้องการแทนที่รอบเดิมด้วยข้อมูลใหม่นี้หรือไม่? หากเลือกแทนที่ ระบบจะบันทึก Audit Log การแทนที่รอบเดิม
             </p>
 
             <div className="flex items-center justify-end gap-2 pt-2">
               <button
                 onClick={() => setDuplicatePeriodModal(null)}
-                className="px-4 py-2 text-xs rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors"
+                className="px-4 py-2 text-xs rounded-xl bg-indigo-50 hover:bg-indigo-100 text-slate-700 font-medium transition-colors"
               >
                 ยกเลิก
               </button>

@@ -379,23 +379,23 @@ export default function RulesPage() {
   const selectedRuleSet = ruleSets.find(s => s.id === selectedSetId);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-6" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div className="min-h-screen bg-indigo-50 text-slate-900 p-6" style={{ fontFamily: "'Inter', sans-serif" }}>
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Top Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-indigo-200 pb-4">
           <div className="flex items-center gap-4">
             <Link
               href="/dashboard"
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition"
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-indigo-200 text-slate-700 hover:text-slate-900 hover:bg-indigo-100 transition"
             >
               ← กลับสู่แดชบอร์ดหลัก
             </Link>
             <div>
-              <h1 className="text-xl font-bold text-white flex items-center gap-2">
+              <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span>⚖️</span>
                 <span>ชุดกฎและเกณฑ์การตรวจวัด (Rule Set Management)</span>
               </h1>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 ปรับเปลี่ยนเกณฑ์การตัดสินใจ ตรวจสอบย้อนกลับด้วย Audit Trail และประเมินผลกระทบจำลอง
               </p>
             </div>
@@ -403,7 +403,7 @@ export default function RulesPage() {
 
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-slate-400">โมเดล:</span>
+              <span className="text-slate-600">โมเดล:</span>
               <select
                 value={modelId}
                 onChange={e => {
@@ -411,7 +411,7 @@ export default function RulesPage() {
                   setModelId(m);
                   loadData(m, modelVersion);
                 }}
-                className="bg-slate-900 border border-slate-800 rounded px-2.5 py-1 text-xs text-slate-200 outline-none focus:border-indigo-500"
+                className="bg-white border border-indigo-200 rounded px-2.5 py-1 text-xs text-slate-900 outline-none focus:border-indigo-500"
               >
                 {availableModels.map(m => (
                   <option key={m.modelId} value={m.modelId}>
@@ -421,8 +421,8 @@ export default function RulesPage() {
               </select>
             </div>
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-slate-400">เวอร์ชัน:</span>
-              <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-slate-300">
+              <span className="text-slate-600">เวอร์ชัน:</span>
+              <span className="px-2 py-0.5 rounded bg-white border border-indigo-200 font-mono text-slate-700">
                 v{modelVersion}
               </span>
             </div>
@@ -434,7 +434,7 @@ export default function RulesPage() {
                   window.location.href = '/access';
                 }
               }}
-              className="ml-2 px-2.5 py-1 text-xs rounded bg-slate-900 hover:bg-rose-950/40 hover:text-rose-300 border border-slate-800 text-slate-300 transition flex items-center gap-1.5"
+              className="ml-2 px-2.5 py-1 text-xs rounded bg-white hover:bg-rose-100 hover:text-rose-800 border border-indigo-200 text-slate-700 transition flex items-center gap-1.5"
               title="ออกจากระบบและล้างเซสชันการเข้าใช้งาน"
             >
               <span>🚪</span>
@@ -444,7 +444,7 @@ export default function RulesPage() {
         </div>
 
         {!isAccessConfigured && (
-          <div className="bg-amber-500/15 border border-amber-500/40 rounded-xl px-4 py-2.5 text-xs text-amber-200 flex items-center gap-2">
+          <div className="bg-amber-100 border border-amber-300 rounded-xl px-4 py-2.5 text-xs text-amber-900 flex items-center gap-2">
             <span className="text-sm">⚠️</span>
             <span>
               <strong>แจ้งเตือนความปลอดภัย:</strong> ยังไม่ได้ตั้งรหัสเข้าใช้งาน (ACCESS_CODE) ใน Environment Variables — ขณะนี้ระบบเปิดให้เข้าถึงได้โดยไม่ต้องยืนยันรหัส
@@ -453,10 +453,10 @@ export default function RulesPage() {
         )}
 
         {/* Regulatory Disclaimer Banner (Strictly no Basel mention) */}
-        <div className="bg-slate-900/80 border border-indigo-500/20 rounded-xl p-3.5 flex items-start gap-3 text-xs text-indigo-300">
+        <div className="bg-white/95 border border-indigo-200 rounded-xl p-3.5 flex items-start gap-3 text-xs text-indigo-700">
           <span className="text-base">ℹ️</span>
           <div>
-            <span className="font-semibold text-indigo-200">ข้อกำหนดเชิงปฏิบัติ: </span>
+            <span className="font-semibold text-indigo-800">ข้อกำหนดเชิงปฏิบัติ: </span>
             <span>
               เกณฑ์ในเทมเพลตมาตรฐานเป็นค่าเริ่มต้นเชิงปฏิบัติของผู้พัฒนาระบบ ไม่ใช่ข้อบังคับของหน่วยงานกำกับดูแล
               ผู้ใช้งานและทีมบริหารความเสี่ยงสามารถปรับเปลี่ยนเกณฑ์ให้สอดคล้องกับนโยบาย Risk Appetite และลักษณะพอร์ตสินเชื่อขององค์กรได้
@@ -466,15 +466,15 @@ export default function RulesPage() {
 
         {/* Notifications */}
         {errorMsg && (
-          <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-3 text-xs text-rose-300 flex items-center justify-between">
+          <div className="bg-rose-50 border border-rose-300 rounded-xl p-3 text-xs text-rose-800 flex items-center justify-between">
             <span>⚠️ {errorMsg}</span>
-            <button onClick={() => setErrorMsg(null)} className="text-rose-400 hover:text-white">✕</button>
+            <button onClick={() => setErrorMsg(null)} className="text-rose-700 hover:text-slate-900">✕</button>
           </div>
         )}
         {successMsg && (
-          <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 text-xs text-emerald-300 flex items-center justify-between">
+          <div className="bg-emerald-50 border border-emerald-300 rounded-xl p-3 text-xs text-emerald-800 flex items-center justify-between">
             <span>✅ {successMsg}</span>
-            <button onClick={() => setSuccessMsg(null)} className="text-emerald-400 hover:text-white">✕</button>
+            <button onClick={() => setSuccessMsg(null)} className="text-emerald-700 hover:text-slate-900">✕</button>
           </div>
         )}
 
@@ -483,7 +483,7 @@ export default function RulesPage() {
           {/* Left Column: Rule Sets List (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 ชุดกฎทั้งหมด ({ruleSets.length})
               </h2>
               <button
@@ -510,27 +510,27 @@ export default function RulesPage() {
                     onClick={() => handleSelectRuleSet(s.id)}
                     className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                       isSelected
-                        ? 'bg-slate-900 border-indigo-500 ring-1 ring-indigo-500/40 shadow-sm'
-                        : 'bg-slate-900/60 border-slate-800 hover:border-slate-700 hover:bg-slate-900'
+                        ? 'bg-white border-indigo-500 ring-1 ring-indigo-300 shadow-sm'
+                        : 'bg-white border-indigo-200 hover:border-indigo-300 hover:bg-indigo-50'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <div className="font-semibold text-sm text-slate-200 flex items-center gap-2">
+                      <div className="font-semibold text-sm text-slate-900 flex items-center gap-2">
                         <span>{s.name}</span>
                         {isCurrentActive && (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-700 border border-emerald-300">
                             🟢 ACTIVE
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] font-mono text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">
+                      <span className="text-[11px] font-mono text-slate-600 bg-indigo-50 px-1.5 py-0.5 rounded">
                         rev {s.currentRevision}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-1 line-clamp-2">
+                    <p className="text-xs text-slate-600 mt-1 line-clamp-2">
                       {s.description}
                     </p>
-                    <div className="mt-2.5 pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-500">
+                    <div className="mt-2.5 pt-2 border-t border-indigo-100 flex items-center justify-between text-[11px] text-slate-600">
                       <span>เทมเพลต: {s.templateId || 'custom'}</span>
                       <span>แก้ไข {s.revisions?.length || 1} ครั้ง</span>
                     </div>
@@ -543,31 +543,31 @@ export default function RulesPage() {
           {/* Right Column: Rule Set Editor (8 cols) */}
           <div className="lg:col-span-8 space-y-5">
             {selectedRuleSet && formConfig ? (
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-sm space-y-6">
+              <div className="bg-white border border-indigo-200 rounded-2xl p-6 shadow-sm space-y-6">
                 {/* Editor Header */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-indigo-200">
                   <div>
                     <div className="flex items-center gap-2.5">
-                      <h2 className="text-base font-bold text-white">{selectedRuleSet.name}</h2>
+                      <h2 className="text-base font-bold text-slate-900">{selectedRuleSet.name}</h2>
                       {activeRuleSet?.setId === selectedRuleSet.id ? (
-                        <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-700 border border-emerald-300">
                           🟢 กำลังใช้งาน (Active rev {activeRuleSet.revision})
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                        <span className="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-50 text-slate-600 border border-indigo-200">
                           ⚪ ยังไม่เปิดใช้งาน
                         </span>
                       )}
-                      <span className="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
+                      <span className="text-xs font-mono text-slate-600 bg-indigo-50 px-2 py-0.5 rounded">
                         Revision ปัจจุบัน: {selectedRuleSet.currentRevision}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-1">{selectedRuleSet.description}</p>
+                    <p className="text-xs text-slate-600 mt-1">{selectedRuleSet.description}</p>
                   </div>
 
                   {/* Quick Preset Buttons */}
-                  <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs">
-                    <span className="text-[11px] text-slate-400 px-2">เทมเพลต:</span>
+                  <div className="flex items-center gap-1.5 bg-indigo-50/70 p-1 rounded-lg border border-indigo-200 text-xs">
+                    <span className="text-[11px] text-slate-600 px-2">เทมเพลต:</span>
                     {([
                       ['standard', 'มาตรฐาน'],
                       ['strict', 'เข้มงวด'],
@@ -582,8 +582,8 @@ export default function RulesPage() {
                           onClick={() => handleApplyTemplatePreset(pId)}
                           className={`px-2 py-1 rounded text-[11px] font-medium transition ${
                             isHighlighted
-                              ? 'bg-indigo-600 text-white shadow-sm ring-1 ring-indigo-400'
-                              : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
+                              ? 'bg-indigo-600 text-white shadow-sm ring-1 ring-indigo-500'
+                              : 'bg-indigo-50 hover:bg-indigo-100 text-slate-900'
                           }`}
                         >
                           {pLabel}
@@ -597,13 +597,13 @@ export default function RulesPage() {
                 <div className="space-y-6">
                   {/* Section 1: PSI & CSI */}
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3 flex items-center gap-2">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-2">
                       <span>📊</span>
                       <span>1. เกณฑ์การเลื่อนของการกระจายตัว (Covariate & Population Drift)</span>
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">PSI ระดับเตือน (Warning)</label>
+                        <label className="text-[11px] text-slate-600 block mb-1">PSI ระดับเตือน (Warning)</label>
                         <input
                           type="number"
                           step="0.01"
@@ -611,11 +611,11 @@ export default function RulesPage() {
                           max="2"
                           value={formConfig.psi_warning}
                           onChange={e => setFormConfig({ ...formConfig, psi_warning: parseFloat(e.target.value) || 0 })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-100 font-mono focus:border-indigo-500 outline-none"
+                          className="w-full bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-xs text-slate-900 font-mono focus:border-indigo-500 outline-none"
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">PSI ระดับวิกฤต (Critical)</label>
+                        <label className="text-[11px] text-slate-600 block mb-1">PSI ระดับวิกฤต (Critical)</label>
                         <input
                           type="number"
                           step="0.01"
@@ -623,11 +623,11 @@ export default function RulesPage() {
                           max="2"
                           value={formConfig.psi_critical}
                           onChange={e => setFormConfig({ ...formConfig, psi_critical: parseFloat(e.target.value) || 0 })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-100 font-mono focus:border-indigo-500 outline-none"
+                          className="w-full bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-xs text-slate-900 font-mono focus:border-indigo-500 outline-none"
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">CSI ระดับเตือน (Warning)</label>
+                        <label className="text-[11px] text-slate-600 block mb-1">CSI ระดับเตือน (Warning)</label>
                         <input
                           type="number"
                           step="0.01"
@@ -635,11 +635,11 @@ export default function RulesPage() {
                           max="2"
                           value={formConfig.csi_warning}
                           onChange={e => setFormConfig({ ...formConfig, csi_warning: parseFloat(e.target.value) || 0 })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-100 font-mono focus:border-indigo-500 outline-none"
+                          className="w-full bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-xs text-slate-900 font-mono focus:border-indigo-500 outline-none"
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">CSI ระดับวิกฤต (Critical)</label>
+                        <label className="text-[11px] text-slate-600 block mb-1">CSI ระดับวิกฤต (Critical)</label>
                         <input
                           type="number"
                           step="0.01"
@@ -647,7 +647,7 @@ export default function RulesPage() {
                           max="2"
                           value={formConfig.csi_critical}
                           onChange={e => setFormConfig({ ...formConfig, csi_critical: parseFloat(e.target.value) || 0 })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-100 font-mono focus:border-indigo-500 outline-none"
+                          className="w-full bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-xs text-slate-900 font-mono focus:border-indigo-500 outline-none"
                         />
                       </div>
                     </div>
@@ -655,13 +655,13 @@ export default function RulesPage() {
 
                   {/* Section 2: Model Performance */}
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3 flex items-center gap-2">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-2">
                       <span>🎯</span>
                       <span>2. เกณฑ์ขั้นต่ำประสิทธิภาพแบบจำลอง (Concept Drift & Discrimination)</span>
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">AUC ขั้นต่ำ</label>
+                        <label className="text-[11px] text-slate-600 block mb-1">AUC ขั้นต่ำ</label>
                         <input
                           type="number"
                           step="0.01"
@@ -669,11 +669,11 @@ export default function RulesPage() {
                           max="1"
                           value={formConfig.auc_min}
                           onChange={e => setFormConfig({ ...formConfig, auc_min: parseFloat(e.target.value) || 0 })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-100 font-mono focus:border-indigo-500 outline-none"
+                          className="w-full bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-xs text-slate-900 font-mono focus:border-indigo-500 outline-none"
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">Gini ขั้นต่ำ</label>
+                        <label className="text-[11px] text-slate-600 block mb-1">Gini ขั้นต่ำ</label>
                         <input
                           type="number"
                           step="0.01"
@@ -681,11 +681,11 @@ export default function RulesPage() {
                           max="1"
                           value={formConfig.gini_min}
                           onChange={e => setFormConfig({ ...formConfig, gini_min: parseFloat(e.target.value) || 0 })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-100 font-mono focus:border-indigo-500 outline-none"
+                          className="w-full bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-xs text-slate-900 font-mono focus:border-indigo-500 outline-none"
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">KS ขั้นต่ำ</label>
+                        <label className="text-[11px] text-slate-600 block mb-1">KS ขั้นต่ำ</label>
                         <input
                           type="number"
                           step="0.01"
@@ -693,7 +693,7 @@ export default function RulesPage() {
                           max="1"
                           value={formConfig.ks_min}
                           onChange={e => setFormConfig({ ...formConfig, ks_min: parseFloat(e.target.value) || 0 })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-100 font-mono focus:border-indigo-500 outline-none"
+                          className="w-full bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-xs text-slate-900 font-mono focus:border-indigo-500 outline-none"
                         />
                       </div>
                     </div>
@@ -701,13 +701,13 @@ export default function RulesPage() {
 
                   {/* Section 3: Data Quality & Sensitivity */}
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3 flex items-center gap-2">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-2">
                       <span>🛡️</span>
                       <span>3. คุณภาพข้อมูลและความมีนัยสำคัญ (Data Quality & Significance)</span>
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">เกณฑ์ปัญหาข้อมูล R1b (%)</label>
+                        <label className="text-[11px] text-slate-600 block mb-1">เกณฑ์ปัญหาข้อมูล R1b (%)</label>
                         <input
                           type="number"
                           step="0.1"
@@ -715,12 +715,12 @@ export default function RulesPage() {
                           max="100"
                           value={formConfig.dataIssueThresholdRate}
                           onChange={e => setFormConfig({ ...formConfig, dataIssueThresholdRate: parseFloat(e.target.value) || 0 })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-100 font-mono focus:border-indigo-500 outline-none"
+                          className="w-full bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-xs text-slate-900 font-mono focus:border-indigo-500 outline-none"
                         />
-                        <span className="text-[10px] text-slate-500 mt-1 block">สัดส่วนแถวที่ถูกตัดหรือเตือนที่เริ่มทริกเกอร์ R1b</span>
+                        <span className="text-[10px] text-slate-600 mt-1 block">สัดส่วนแถวที่ถูกตัดหรือเตือนที่เริ่มทริกเกอร์ R1b</span>
                       </div>
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">ระดับนัยสำคัญ Label Drift (p-value)</label>
+                        <label className="text-[11px] text-slate-600 block mb-1">ระดับนัยสำคัญ Label Drift (p-value)</label>
                         <input
                           type="number"
                           step="0.01"
@@ -728,12 +728,12 @@ export default function RulesPage() {
                           max="1"
                           value={formConfig.labelPValueThreshold}
                           onChange={e => setFormConfig({ ...formConfig, labelPValueThreshold: parseFloat(e.target.value) || 0 })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-100 font-mono focus:border-indigo-500 outline-none"
+                          className="w-full bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-xs text-slate-900 font-mono focus:border-indigo-500 outline-none"
                         />
-                        <span className="text-[10px] text-slate-500 mt-1 block">p-value เกณฑ์ตัดสินนัยสำคัญของการเปลี่ยน Bad Rate</span>
+                        <span className="text-[10px] text-slate-600 mt-1 block">p-value เกณฑ์ตัดสินนัยสำคัญของการเปลี่ยน Bad Rate</span>
                       </div>
                       <div>
-                        <label className="text-[11px] text-slate-400 block mb-1">เตือนเดไซล์เสี่ยงสูงสุด (%pts)</label>
+                        <label className="text-[11px] text-slate-600 block mb-1">เตือนเดไซล์เสี่ยงสูงสุด (%pts)</label>
                         <input
                           type="number"
                           step="0.5"
@@ -741,20 +741,20 @@ export default function RulesPage() {
                           max="100"
                           value={formConfig.decileAlertThresholdPctPoints}
                           onChange={e => setFormConfig({ ...formConfig, decileAlertThresholdPctPoints: parseFloat(e.target.value) || 0 })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-100 font-mono focus:border-indigo-500 outline-none"
+                          className="w-full bg-white border border-indigo-200 rounded px-2.5 py-1.5 text-xs text-slate-900 font-mono focus:border-indigo-500 outline-none"
                         />
-                        <span className="text-[10px] text-slate-500 mt-1 block">ส่วนต่างสัดส่วนกลุ่มความเสี่ยงสูงสุดเทียบ Reference</span>
+                        <span className="text-[10px] text-slate-600 mt-1 block">ส่วนต่างสัดส่วนกลุ่มความเสี่ยงสูงสุดเทียบ Reference</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Section 4: Trigger Rule Toggles */}
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3 flex items-center gap-2">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-2">
                       <span>⚙️</span>
                       <span>4. เปิด/ปิดกฎการตัดสินใจ (Trigger Rules Toggle)</span>
                     </h3>
-                    <div className="space-y-3 bg-slate-950 p-4 rounded-xl border border-slate-800">
+                    <div className="space-y-3 bg-indigo-50/70 p-4 rounded-xl border border-indigo-200">
                       <label className="flex items-start gap-3 cursor-pointer">
                         <input
                           type="checkbox"
@@ -763,11 +763,11 @@ export default function RulesPage() {
                             ...formConfig,
                             enabledRules: { ...formConfig.enabledRules, R1b: e.target.checked },
                           })}
-                          className="mt-0.5 rounded border-slate-700 bg-slate-900 text-indigo-600 focus:ring-0"
+                          className="mt-0.5 rounded border-indigo-200 bg-white text-indigo-600 focus:ring-0"
                         />
                         <div>
-                          <span className="text-xs font-semibold text-slate-200">กฎ R1b — ตรวจสอบคุณภาพข้อมูล (INVESTIGATE_DATA)</span>
-                          <p className="text-[11px] text-slate-400">
+                          <span className="text-xs font-semibold text-slate-900">กฎ R1b — ตรวจสอบคุณภาพข้อมูล (INVESTIGATE_DATA)</span>
+                          <p className="text-[11px] text-slate-600">
                             เตือนเมื่อพบปัญหาข้อมูลหรือการตัดแถวเกินเกณฑ์สัดส่วนที่กำหนด เพื่อให้ตรวจสอบระบบต้นทางก่อนใช้ผล
                           </p>
                         </div>
@@ -781,11 +781,11 @@ export default function RulesPage() {
                             ...formConfig,
                             enabledRules: { ...formConfig.enabledRules, R5: e.target.checked },
                           })}
-                          className="mt-0.5 rounded border-slate-700 bg-slate-900 text-indigo-600 focus:ring-0"
+                          className="mt-0.5 rounded border-indigo-200 bg-white text-indigo-600 focus:ring-0"
                         />
                         <div>
-                          <span className="text-xs font-semibold text-slate-200">กฎ R5 — ปรับเทียบแบบจำลอง (RECALIBRATE)</span>
-                          <p className="text-[11px] text-slate-400">
+                          <span className="text-xs font-semibold text-slate-900">กฎ R5 — ปรับเทียบแบบจำลอง (RECALIBRATE)</span>
+                          <p className="text-[11px] text-slate-600">
                             แนะนำปรับเทียบ (Recalibrate) เมื่ออัตราหนี้เสียเปลี่ยนแต่ความสามารถจัดอันดับของโมเดลยังคงดี
                           </p>
                         </div>
@@ -799,17 +799,17 @@ export default function RulesPage() {
                             ...formConfig,
                             enabledRules: { ...formConfig.enabledRules, R8: e.target.checked },
                           })}
-                          className="mt-0.5 rounded border-slate-700 bg-slate-900 text-indigo-600 focus:ring-0"
+                          className="mt-0.5 rounded border-indigo-200 bg-white text-indigo-600 focus:ring-0"
                         />
                         <div>
-                          <span className="text-xs font-semibold text-slate-200">กฎ R8 — เฝ้าระวังอย่างใกล้ชิด (MONITOR_CLOSELY)</span>
-                          <p className="text-[11px] text-slate-400">
+                          <span className="text-xs font-semibold text-slate-900">กฎ R8 — เฝ้าระวังอย่างใกล้ชิด (MONITOR_CLOSELY)</span>
+                          <p className="text-[11px] text-slate-600">
                             แนะนำติดตามผลในรอบถัดไปอย่างใกล้ชิดเมื่อพบสัญญาณเตือนระดับเฝ้าระวัง (Warning)
                           </p>
                         </div>
                       </label>
 
-                      <label className="flex items-start gap-3 cursor-pointer p-2.5 rounded-lg bg-indigo-950/30 border border-indigo-500/30">
+                      <label className="flex items-start gap-3 cursor-pointer p-2.5 rounded-lg bg-indigo-50 border border-indigo-200">
                         <input
                           type="checkbox"
                           checked={formConfig.enabledRules?.R5b ?? false}
@@ -817,13 +817,13 @@ export default function RulesPage() {
                             ...formConfig,
                             enabledRules: { ...formConfig.enabledRules, R5b: e.target.checked },
                           })}
-                          className="mt-0.5 rounded border-slate-700 bg-slate-900 text-indigo-600 focus:ring-0"
+                          className="mt-0.5 rounded border-indigo-200 bg-white text-indigo-600 focus:ring-0"
                         />
                         <div>
-                          <span className="text-xs font-bold text-indigo-300">
+                          <span className="text-xs font-bold text-indigo-700">
                             กฎ R5b — ปรับตามประชากร (MONITOR_CLOSELY: Population Shift)
                           </span>
-                          <p className="text-[11px] text-indigo-200/80 mt-0.5">
+                          <p className="text-[11px] text-indigo-700 mt-0.5">
                             เมื่อ Bad Rate เปลี่ยนแปลง แต่ยังสอดคล้องกับค่าคาดหมายตามช่วงคะแนนของโมเดล (Score Adjusted p-value ≥ เกณฑ์)
                             ระบบจะแนะนำ MONITOR_CLOSELY แทนการ RECALIBRATE เนื่องจากเป็นการเปลี่ยนแปลงของกลุ่มประชากรลูกค้า ไม่ใช่ความสัมพันธ์ของโมเดลเสื่อมถอย
                           </p>
@@ -834,7 +834,7 @@ export default function RulesPage() {
                 </div>
 
                 {/* Form Action Buttons */}
-                <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-4 border-t border-indigo-200 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => {
@@ -867,21 +867,21 @@ export default function RulesPage() {
                     <button
                       onClick={handleSimulate}
                       disabled={isSimulating}
-                      className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-indigo-500/30 rounded-lg text-xs font-medium transition flex items-center gap-1.5 disabled:opacity-50"
+                      className="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg text-xs font-medium transition flex items-center gap-1.5 disabled:opacity-50"
                     >
                       <span>🔬</span>
                       <span>{isSimulating ? 'กำลังจำลอง...' : 'ลองกฎนี้กับรอบที่ผ่านมา (Simulation)'}</span>
                     </button>
 
                     {selectedRuleSet.revisions?.length > 1 && (
-                      <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs">
+                      <div className="flex items-center gap-1.5 bg-indigo-50/70 p-1 rounded-lg border border-indigo-200 text-xs">
                         <select
                           value={targetRevisionForRevert}
                           onChange={e => setTargetRevisionForRevert(parseInt(e.target.value, 10))}
-                          className="bg-transparent text-slate-300 text-xs outline-none px-1"
+                          className="bg-transparent text-slate-700 text-xs outline-none px-1"
                         >
                           {selectedRuleSet.revisions.map(r => (
-                            <option key={r.revision} value={r.revision} className="bg-slate-900">
+                            <option key={r.revision} value={r.revision} className="bg-white">
                               rev {r.revision} ({new Date(r.createdAt).toLocaleDateString('th-TH')})
                             </option>
                           ))}
@@ -903,27 +903,27 @@ export default function RulesPage() {
 
                 {/* Simulation Result Drawer / Table */}
                 {simResults && (
-                  <div className="mt-6 pt-6 border-t border-slate-800 space-y-3">
+                  <div className="mt-6 pt-6 border-t border-indigo-200 space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
                         <span>🧪</span>
                         <span>ผลการจำลองกฎกับรอบข้อมูลในอดีต ({simResults.length} รอบ)</span>
                       </h3>
                       <button
                         onClick={() => setSimResults(null)}
-                        className="text-xs text-slate-400 hover:text-white"
+                        className="text-xs text-slate-600 hover:text-slate-900"
                       >
                         ปิดหน้าต่างจำลอง ✕
                       </button>
                     </div>
 
-                    <p className="text-[11px] text-slate-400 bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                    <p className="text-[11px] text-slate-600 bg-indigo-50/70 p-2.5 rounded-lg border border-indigo-200">
                       ℹ️ <strong>ขอบเขตการจำลอง:</strong> คำนวณระดับสถานะ PSI, CSI, Covariate Drift, Overall Drift และประเมินผล Trigger ใหม่จากค่าตัวเลขจริงที่บันทึกไว้ในแต่ละรอบ (PSI, CSI, Bad Rate, p-value, สัดส่วนปัญหาข้อมูล) ด้วยเกณฑ์ที่ท่านกำหนด โดยไม่ต้องคำนวณจากไฟล์ข้อมูลดิบซ้ำและไม่มีการบันทึกทับข้อมูลจริง
                     </p>
 
-                    <div className="border border-slate-800 rounded-xl overflow-hidden text-xs">
+                    <div className="border border-indigo-200 rounded-xl overflow-hidden text-xs">
                       <table className="w-full text-left">
-                        <thead className="bg-slate-950 text-slate-400 font-mono text-[11px] border-b border-slate-800">
+                        <thead className="bg-indigo-50 text-slate-600 font-mono text-[11px] border-b border-indigo-200">
                           <tr>
                             <th className="p-2.5">งวด/ไฟล์</th>
                             <th className="p-2.5">Action เดิม</th>
@@ -932,29 +932,29 @@ export default function RulesPage() {
                             <th className="p-2.5">สถานะ</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/60 bg-slate-900/40 font-mono text-[11px]">
+                        <tbody className="divide-y divide-indigo-100 bg-white font-mono text-[11px]">
                           {simResults.map(item => (
-                            <tr key={item.runId} className={item.changed ? 'bg-indigo-950/20' : ''}>
+                            <tr key={item.runId} className={item.changed ? 'bg-indigo-50' : ''}>
                               <td className="p-2.5">
-                                <div className="text-slate-200 font-sans font-medium">{item.period || 'ไม่ระบุงวด'}</div>
-                                <div className="text-[10px] text-slate-400 truncate max-w-[200px]" title={item.fileName}>
+                                <div className="text-slate-900 font-sans font-medium">{item.period || 'ไม่ระบุงวด'}</div>
+                                <div className="text-[10px] text-slate-600 truncate max-w-[200px]" title={item.fileName}>
                                   {item.fileName}
                                 </div>
                               </td>
-                              <td className="p-2.5 text-slate-300">{item.actualAction}</td>
-                              <td className="p-2.5 font-bold text-indigo-300">{item.simulatedAction}</td>
+                              <td className="p-2.5 text-slate-700">{item.actualAction}</td>
+                              <td className="p-2.5 font-bold text-indigo-700">{item.simulatedAction}</td>
                               <td className="p-2.5">
-                                <span className="text-slate-400">{item.actualRuleId || '-'}</span>
-                                <span className="text-slate-500 mx-1">→</span>
-                                <span className="text-indigo-400 font-bold">{item.simulatedRuleId || '-'}</span>
+                                <span className="text-slate-600">{item.actualRuleId || '-'}</span>
+                                <span className="text-slate-600 mx-1">→</span>
+                                <span className="text-indigo-600 font-bold">{item.simulatedRuleId || '-'}</span>
                               </td>
                               <td className="p-2.5">
                                 {item.changed ? (
-                                  <span className="px-2 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                  <span className="px-2 py-0.5 rounded text-[10px] bg-amber-100 text-amber-800 border border-amber-300">
                                     ⚡ ผลเปลี่ยน
                                   </span>
                                 ) : (
-                                  <span className="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-400">
+                                  <span className="px-2 py-0.5 rounded text-[10px] bg-indigo-50 text-slate-600">
                                     เหมือนเดิม
                                   </span>
                                 )}
@@ -968,36 +968,36 @@ export default function RulesPage() {
                 )}
               </div>
             ) : (
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-12 text-center text-slate-400">
+              <div className="bg-white border border-indigo-200 rounded-2xl p-12 text-center text-slate-600">
                 กรุณาเลือกชุดกฎทางซ้ายมือเพื่อดูหรือแก้ไข
               </div>
             )}
 
             {/* Audit History Table */}
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-sm space-y-4">
+            <div className="bg-white border border-indigo-200 rounded-2xl p-6 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                     <span>📜</span>
                     <span>ประวัติการเปลี่ยนแปลงและการตรวจสอบ (Audit Trail)</span>
                   </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-600 mt-0.5">
                     บันทึกประวัติการสร้าง แก้ไข เปิดใช้งาน และย้อนกลับ พร้อม Diff รายฟิลด์
                   </p>
                 </div>
-                <span className="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
+                <span className="text-xs font-mono text-slate-600 bg-indigo-50 px-2 py-0.5 rounded">
                   {auditLogs.length} รายการ
                 </span>
               </div>
 
               {auditLogs.length === 0 ? (
-                <div className="text-center py-6 text-xs text-slate-500">
+                <div className="text-center py-6 text-xs text-slate-600">
                   ยังไม่มีประวัติการเปลี่ยนแปลง
                 </div>
               ) : (
-                <div className="border border-slate-800 rounded-xl overflow-hidden text-xs">
+                <div className="border border-indigo-200 rounded-xl overflow-hidden text-xs">
                   <table className="w-full text-left">
-                    <thead className="bg-slate-950 text-slate-400 font-mono text-[11px] border-b border-slate-800">
+                    <thead className="bg-indigo-50 text-slate-600 font-mono text-[11px] border-b border-indigo-200">
                       <tr>
                         <th className="p-3">วันเวลา</th>
                         <th className="p-3">ผู้ดำเนินการ</th>
@@ -1007,20 +1007,20 @@ export default function RulesPage() {
                         <th className="p-3">การเปลี่ยนแปลง (Diffs)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60 bg-slate-900/40 text-xs">
+                    <tbody className="divide-y divide-indigo-100 bg-white text-xs">
                       {auditLogs.map(log => {
-                        let actionBadge = 'bg-slate-800 text-slate-300';
-                        if (log.action === 'CREATE') actionBadge = 'bg-blue-500/20 text-blue-300 border border-blue-500/30';
-                        if (log.action === 'UPDATE') actionBadge = 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30';
-                        if (log.action === 'ACTIVATE') actionBadge = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-                        if (log.action === 'REVERT') actionBadge = 'bg-amber-500/20 text-amber-300 border border-amber-500/30';
+                        let actionBadge = 'bg-indigo-50 text-slate-700';
+                        if (log.action === 'CREATE') actionBadge = 'bg-blue-100 text-blue-800 border border-blue-300';
+                        if (log.action === 'UPDATE') actionBadge = 'bg-indigo-100 text-indigo-700 border border-indigo-200';
+                        if (log.action === 'ACTIVATE') actionBadge = 'bg-emerald-100 text-emerald-800 border border-emerald-300';
+                        if (log.action === 'REVERT') actionBadge = 'bg-amber-100 text-amber-800 border border-amber-300';
 
                         return (
-                          <tr key={log.id} className="hover:bg-slate-800/30">
-                            <td className="p-3 font-mono text-[11px] text-slate-400 whitespace-nowrap">
+                          <tr key={log.id} className="hover:bg-indigo-50/60">
+                            <td className="p-3 font-mono text-[11px] text-slate-600 whitespace-nowrap">
                               {new Date(log.timestamp).toLocaleString('th-TH')}
                             </td>
-                            <td className="p-3 font-semibold text-slate-200 whitespace-nowrap">
+                            <td className="p-3 font-semibold text-slate-900 whitespace-nowrap">
                               {log.author}
                             </td>
                             <td className="p-3 whitespace-nowrap">
@@ -1029,21 +1029,21 @@ export default function RulesPage() {
                               </span>
                             </td>
                             <td className="p-3 whitespace-nowrap">
-                              <span className="text-slate-200">{log.setName}</span>
-                              <span className="text-slate-400 font-mono text-[11px] ml-1.5">r{log.revision}</span>
+                              <span className="text-slate-900">{log.setName}</span>
+                              <span className="text-slate-600 font-mono text-[11px] ml-1.5">r{log.revision}</span>
                             </td>
-                            <td className="p-3 text-slate-300 max-w-xs break-words">
+                            <td className="p-3 text-slate-700 max-w-xs break-words">
                               {log.reason}
                             </td>
-                            <td className="p-3 text-[11px] text-slate-400">
+                            <td className="p-3 text-[11px] text-slate-600">
                               {log.diffs && log.diffs.length > 0 ? (
                                 <ul className="space-y-1">
                                   {log.diffs.map((d, i) => (
                                     <li key={i} className="font-mono text-[11px]">
-                                      <span className="text-slate-300 font-sans">{d.label}: </span>
-                                      <span className="text-rose-400 line-through mr-1">{String(d.oldValue ?? 'None')}</span>
-                                      <span className="text-slate-500">→</span>
-                                      <span className="text-emerald-400 ml-1">{String(d.newValue)}</span>
+                                      <span className="text-slate-700 font-sans">{d.label}: </span>
+                                      <span className="text-rose-700 line-through mr-1">{String(d.oldValue ?? 'None')}</span>
+                                      <span className="text-slate-600">→</span>
+                                      <span className="text-emerald-700 ml-1">{String(d.newValue)}</span>
                                     </li>
                                   ))}
                                 </ul>
@@ -1065,9 +1065,9 @@ export default function RulesPage() {
 
       {/* Confirmation Modal for Author & Reason */}
       {dialogAction && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-indigo-200 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <span>✍️</span>
               <span>
                 {dialogAction === 'create_set' && 'สร้างชุดกฎใหม่'}
@@ -1080,23 +1080,23 @@ export default function RulesPage() {
             {dialogAction === 'create_set' && (
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs text-slate-300 block mb-1">ชื่อชุดกฎ *</label>
+                  <label className="text-xs text-slate-700 block mb-1">ชื่อชุดกฎ *</label>
                   <input
                     type="text"
                     value={newSetName}
                     onChange={e => setNewSetName(e.target.value)}
                     placeholder="เช่น เกณฑ์เฉพาะแคมเปญใหม่"
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none focus:border-indigo-500"
+                    className="w-full bg-white border border-indigo-200 rounded-lg p-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-slate-300 block mb-1">คำอธิบาย</label>
+                  <label className="text-xs text-slate-700 block mb-1">คำอธิบาย</label>
                   <textarea
                     rows={2}
                     value={newSetDesc}
                     onChange={e => setNewSetDesc(e.target.value)}
                     placeholder="คำอธิบายวัตถุประสงค์ของชุดกฎนี้..."
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none focus:border-indigo-500"
+                    className="w-full bg-white border border-indigo-200 rounded-lg p-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                   />
                 </div>
               </div>
@@ -1104,7 +1104,7 @@ export default function RulesPage() {
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs text-slate-300 block mb-1">
+                <label className="text-xs text-slate-700 block mb-1">
                   ชื่อผู้ดำเนินการ (Required) *
                 </label>
                 <input
@@ -1112,15 +1112,15 @@ export default function RulesPage() {
                   value={dialogAuthor}
                   onChange={e => setDialogAuthor(e.target.value)}
                   placeholder="กรอกชื่อ-นามสกุล หรือ รหัสพนักงาน"
-                  className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none focus:border-indigo-500"
+                  className="w-full bg-white border border-indigo-200 rounded-lg p-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                 />
-                <span className="text-[10px] text-slate-500 mt-0.5 block">
+                <span className="text-[10px] text-slate-600 mt-0.5 block">
                   ระบบป้องกันด้วยรหัสผ่านร่วม (Shared Access Code) ไม่ใช่บัญชีรายบุคคล ชื่อผู้ดำเนินการเป็นการระบุตัวเอง (Self-declared) บันทึกลง Audit Trail โดยไม่สามารถพิสูจน์ตัวตนจริงได้อย่างเด็ดขาด
                 </span>
               </div>
 
               <div>
-                <label className="text-xs text-slate-300 block mb-1">
+                <label className="text-xs text-slate-700 block mb-1">
                   เหตุผลในการดำเนินการ (Required) *
                 </label>
                 <textarea
@@ -1128,15 +1128,15 @@ export default function RulesPage() {
                   value={dialogReason}
                   onChange={e => setDialogReason(e.target.value)}
                   placeholder="ระบุเหตุผล เช่น ทบทวนเกณฑ์ประจำไตรมาส, ปรับเกณฑ์เตือนตามมติคณะกรรมการความเสี่ยง..."
-                  className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none focus:border-indigo-500"
+                  className="w-full bg-white border border-indigo-200 rounded-lg p-2 text-xs text-slate-900 outline-none focus:border-indigo-500"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-indigo-200">
               <button
                 onClick={() => setDialogAction(null)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-medium"
+                className="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-slate-700 rounded-lg text-xs font-medium"
               >
                 ยกเลิก
               </button>

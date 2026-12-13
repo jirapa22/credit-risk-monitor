@@ -92,27 +92,27 @@ function AccessContent() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center items-center p-4 selection:bg-indigo-500 selection:text-white">
-      <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl relative overflow-hidden">
-        {/* Top Accent Gradient */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
+    <div className="min-h-screen bg-indigo-50 text-slate-900 flex flex-col justify-center items-center p-4 selection:bg-indigo-600 selection:text-white">
+      <div className="w-full max-w-md bg-white border border-indigo-200 rounded-2xl p-8 shadow-xl shadow-indigo-900/5 relative overflow-hidden">
+        {/* Top Accent Bar (Indigo family) */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-400" />
 
         <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-xl font-bold text-indigo-400 mx-auto mb-3 shadow-inner">
+          <div className="w-12 h-12 rounded-xl bg-indigo-100 border border-indigo-200 flex items-center justify-center text-xl font-bold text-indigo-700 mx-auto mb-3 shadow-inner">
             🛡️
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-white">Credit Risk Monitor</h1>
-          <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+          <h1 className="text-xl font-bold tracking-tight text-slate-900">Credit Risk Monitor</h1>
+          <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
             ระบบจำกัดการเข้าถึงเฉพาะบุคลากรที่เกี่ยวข้อง กรุณายืนยันรหัสเข้าใช้งานส่วนกลาง
           </p>
         </div>
 
         {unconfigured && (
-          <div className="mb-6 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-2.5">
+          <div className="mb-6 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 text-xs flex items-start gap-2.5">
             <span className="text-sm">⚠️</span>
             <div>
-              <p className="font-semibold text-amber-200">ยังไม่ได้ตั้งรหัสผ่าน (ACCESS_CODE)</p>
-              <p className="text-[11px] text-amber-300/80 mt-0.5">
+              <p className="font-semibold text-amber-900">ยังไม่ได้ตั้งรหัสผ่าน (ACCESS_CODE)</p>
+              <p className="text-[11px] text-amber-800 mt-0.5">
                 เซิร์ฟเวอร์ยังไม่ได้กำหนด ACCESS_CODE ในระบบ ท่านสามารถกดปุ่มด้านล่างเพื่อเข้าสู่ระบบได้ทันที
               </p>
             </div>
@@ -120,13 +120,13 @@ function AccessContent() {
         )}
 
         {error && (
-          <div className="mb-6 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5">
+          <div className="mb-6 p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-start gap-2.5">
             <span className="text-sm">🚫</span>
             <div className="flex-1">
-              <p className="font-semibold text-rose-200">ไม่สามารถเข้าใช้งานได้</p>
-              <p className="text-[11px] text-rose-300/90 mt-0.5 leading-relaxed">{error}</p>
+              <p className="font-semibold text-rose-900">ไม่สามารถเข้าใช้งานได้</p>
+              <p className="text-[11px] text-rose-800 mt-0.5 leading-relaxed">{error}</p>
               {countdown > 0 && (
-                <p className="text-[11px] font-mono text-rose-400 mt-1 font-medium">
+                <p className="text-[11px] font-mono text-rose-700 mt-1 font-medium">
                   กรุณารออีก: {Math.floor(countdown / 60)} นาที {countdown % 60} วินาที
                 </p>
               )}
@@ -137,7 +137,7 @@ function AccessContent() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {!unconfigured && (
             <div>
-              <label htmlFor="accessCode" className="block text-xs font-medium text-slate-300 mb-1.5">
+              <label htmlFor="accessCode" className="block text-xs font-medium text-slate-700 mb-1.5">
                 รหัสผ่านร่วม (Access Code)
               </label>
               <div className="relative">
@@ -150,12 +150,12 @@ function AccessContent() {
                   disabled={loading || Boolean(countdown > 0)}
                   autoFocus
                   required
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition disabled:opacity-50"
+                  className="w-full bg-white border border-indigo-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-500 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition disabled:opacity-50"
                 />
                 <button
                   type="button"
                   onClick={() => setShowCode(!showCode)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-200 p-1"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-indigo-600 hover:text-indigo-800 font-medium p-1"
                 >
                   {showCode ? 'ซ่อน' : 'แสดง'}
                 </button>
@@ -166,11 +166,11 @@ function AccessContent() {
           <button
             type="submit"
             disabled={loading || Boolean(countdown > 0) || (!unconfigured && !code.trim())}
-            className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-medium text-sm transition shadow-lg shadow-indigo-600/20 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
+            className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-medium text-sm transition shadow-md shadow-indigo-600/20 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
           >
             {loading ? (
               <>
-                <span className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+                <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                 <span>กำลังตรวจสอบ...</span>
               </>
             ) : countdown > 0 ? (
@@ -181,11 +181,11 @@ function AccessContent() {
           </button>
         </form>
 
-        <div className="mt-8 pt-5 border-t border-slate-800/80 text-[11px] text-slate-500 space-y-1.5">
+        <div className="mt-8 pt-5 border-t border-indigo-100 text-[11px] text-slate-600 space-y-1.5">
           <p className="flex items-start gap-1.5">
             <span>ℹ️</span>
             <span>
-              <strong>รหัสผ่านร่วม (Shared Secret):</strong> ระบบนี้ใช้รหัสผ่านส่วนกลางเพื่อป้องกันการเข้าถึงสาธารณะ ยังไม่ใช่ระบบบัญชีผู้ใช้ส่วนบุคคล
+              <strong className="text-slate-800">รหัสผ่านร่วม (Shared Secret):</strong> ระบบนี้ใช้รหัสผ่านส่วนกลางเพื่อป้องกันการเข้าถึงสาธารณะ ยังไม่ใช่ระบบบัญชีผู้ใช้ส่วนบุคคล
             </span>
           </p>
           <p className="text-[10px] text-slate-600 pl-4">
@@ -201,7 +201,7 @@ export default function AccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-950 text-slate-400 flex items-center justify-center text-xs font-mono">
+        <div className="min-h-screen bg-indigo-50 text-slate-600 flex items-center justify-center text-xs font-mono">
           กำลังโหลด...
         </div>
       }

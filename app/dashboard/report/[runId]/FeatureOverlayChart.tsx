@@ -34,33 +34,33 @@ export default function FeatureOverlayChart({ features }: FeatureOverlayChartPro
   const isWarn = activeFeature.status === 'WARNING';
 
   const statusBadgeClass = isCrit
-    ? 'bg-rose-500/20 text-rose-400 border-rose-500/30'
+    ? 'bg-rose-100 text-rose-800 border-rose-300'
     : isWarn
-    ? 'bg-amber-500/20 text-amber-400 border-amber-500/30'
-    : 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+    ? 'bg-amber-100 text-amber-800 border-amber-300'
+    : 'bg-emerald-100 text-emerald-800 border-emerald-300';
 
   return (
-    <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-6 shadow-sm print-card print:p-4">
+    <section className="bg-white border border-indigo-200 rounded-2xl p-6 mb-6 shadow-sm print-card print:p-4">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
         <div>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300 print-text-dark flex items-center gap-2">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 print-text-dark flex items-center gap-2">
             <span>📊</span>
             <span>กราฟเทียบการกระจายรายตัวแปร (Reference vs Current Overlay)</span>
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             เปรียบเทียบสัดส่วนประชากรในแต่ละช่วง (Bin) ระหว่างข้อมูลอ้างอิง (Reference) และข้อมูลงวดปัจจุบัน (Current)
           </p>
         </div>
 
         <div className="flex items-center gap-2 no-print">
-          <label htmlFor="overlay-feature-select" className="text-xs text-slate-400">
+          <label htmlFor="overlay-feature-select" className="text-xs text-slate-700 font-medium">
             เลือกตัวแปร (เรียงตาม CSI สูงสุด):
           </label>
           <select
             id="overlay-feature-select"
             value={activeFeature.key}
             onChange={e => setSelectedKey(e.target.value)}
-            className="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 outline-none focus:border-indigo-500 font-medium"
+            className="bg-white border border-indigo-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-indigo-500 font-medium shadow-xs"
           >
             {features.map(f => (
               <option key={f.key} value={f.key}>
@@ -72,11 +72,11 @@ export default function FeatureOverlayChart({ features }: FeatureOverlayChartPro
       </div>
 
       {/* Selected Feature Summary Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-950/60 border border-slate-800 rounded-xl p-3.5 mb-4 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 mb-4 text-xs">
         <div className="flex items-center gap-3">
-          <span className="font-bold text-slate-100">{activeFeature.displayName}</span>
+          <span className="font-bold text-slate-900">{activeFeature.displayName}</span>
           {activeFeature.displayName !== activeFeature.key && (
-            <span className="font-mono text-[11px] text-slate-500">({activeFeature.key})</span>
+            <span className="font-mono text-[11px] text-slate-600">({activeFeature.key})</span>
           )}
           <span className={`px-2 py-0.5 rounded border text-[10px] font-bold ${statusBadgeClass}`}>
             {activeFeature.statusLabel}
@@ -85,13 +85,13 @@ export default function FeatureOverlayChart({ features }: FeatureOverlayChartPro
 
         <div className="flex items-center gap-4 font-mono">
           <div>
-            <span className="text-slate-500 font-sans mr-1.5">ค่า CSI:</span>
-            <span className={`font-bold ${isCrit ? 'text-rose-400' : isWarn ? 'text-amber-400' : 'text-emerald-400'}`}>
+            <span className="text-slate-600 font-sans mr-1.5">ค่า CSI:</span>
+            <span className={`font-bold ${isCrit ? 'text-rose-700' : isWarn ? 'text-amber-700' : 'text-emerald-700'}`}>
               {activeFeature.csiValue !== null ? activeFeature.csiValue.toFixed(4) : '—'}
             </span>
           </div>
-          <div className="text-slate-400">
-            <span className="text-slate-500 font-sans mr-1">เกณฑ์เตือน/วิกฤต:</span>
+          <div className="text-slate-700">
+            <span className="text-slate-600 font-sans mr-1">เกณฑ์เตือน/วิกฤต:</span>
             <span>
               {typeof activeFeature.warnThreshold === 'number'
                 ? activeFeature.warnThreshold.toFixed(2)
@@ -106,9 +106,9 @@ export default function FeatureOverlayChart({ features }: FeatureOverlayChartPro
       </div>
 
       {!hasBins ? (
-        <div className="bg-slate-950/40 border border-slate-800 rounded-xl p-8 text-center text-xs text-slate-400">
+        <div className="bg-indigo-50/50 border border-indigo-200 rounded-xl p-8 text-center text-xs text-slate-700">
           <p className="text-base mb-1">ℹ️ รอบนี้ไม่มีข้อมูลการกระจายเก็บไว้</p>
-          <p className="text-slate-500">
+          <p className="text-slate-600">
             ไม่พบข้อมูลสัดส่วน bin ของตัวแปรนี้ในบันทึกรอบเก่า จึงไม่สามารถวาดกราฟเปรียบเทียบได้
           </p>
         </div>
@@ -120,45 +120,46 @@ export default function FeatureOverlayChart({ features }: FeatureOverlayChartPro
               margin={{ top: 10, right: 20, left: 0, bottom: 20 }}
               barGap={4}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e0e7ff" />
               <XAxis
                 dataKey="label"
-                tick={{ fontSize: 10, fill: '#94a3b8' }}
+                tick={{ fontSize: 10, fill: '#475569' }}
                 interval={0}
                 angle={bins.length > 6 ? -20 : 0}
                 textAnchor={bins.length > 6 ? 'end' : 'middle'}
                 height={bins.length > 6 ? 50 : 30}
               />
               <YAxis
-                tick={{ fontSize: 10, fill: '#94a3b8' }}
+                tick={{ fontSize: 10, fill: '#475569' }}
                 tickFormatter={v => `${v}%`}
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#0f172a',
-                  borderColor: '#334155',
+                  backgroundColor: '#ffffff',
+                  borderColor: '#c7d2fe',
                   borderRadius: '0.75rem',
                   fontSize: '12px',
-                  color: '#f1f5f9',
+                  color: '#0f172a',
+                  boxShadow: '0 4px 12px rgba(15, 23, 42, 0.08)',
                 }}
                 formatter={(value: unknown, name: unknown) => [
                   `${Number(value).toFixed(2)}%`,
                   String(name),
                 ]}
               />
-              <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
+              <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px', color: '#334155' }} />
               <Bar
                 dataKey="referencePct"
                 name="อ้างอิง (Reference %)"
-                fill="#64748b"
-                fillOpacity={0.75}
+                fill="#94a3b8"
+                fillOpacity={0.85}
                 radius={[4, 4, 0, 0]}
               />
               <Bar
                 dataKey="actualPct"
                 name="งวดปัจจุบัน (Current %)"
-                fill="#6366f1"
-                fillOpacity={0.9}
+                fill="#4f46e5"
+                fillOpacity={0.92}
                 radius={[4, 4, 0, 0]}
               />
             </BarChart>
@@ -168,3 +169,4 @@ export default function FeatureOverlayChart({ features }: FeatureOverlayChartPro
     </section>
   );
 }
+

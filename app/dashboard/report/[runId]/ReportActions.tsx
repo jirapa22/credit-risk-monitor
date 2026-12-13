@@ -28,17 +28,17 @@ export default function ReportActions({
   const backUrl = modelId ? `/dashboard?modelId=${encodeURIComponent(modelId)}` : '/dashboard';
 
   return (
-    <div className="no-print bg-slate-900 border-b border-slate-800 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50 shadow-md">
+    <div className="no-print bg-white border-b border-indigo-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50 shadow-sm">
       <div className="flex items-center gap-3">
         <Link
           href={backUrl}
-          className="text-xs px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors flex items-center gap-1.5 font-medium border border-slate-700"
+          className="text-xs px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 hover:text-indigo-900 transition-colors flex items-center gap-1.5 font-medium border border-indigo-200"
         >
           <span>←</span>
           <span>กลับแดชบอร์ด</span>
         </Link>
-        <span className="text-xs text-slate-500 font-mono">|</span>
-        <span className="text-xs font-semibold text-slate-300">
+        <span className="text-xs text-slate-600 font-mono">|</span>
+        <span className="text-xs font-semibold text-slate-800">
           รายงานผลการติดตามโมเดลประจำรอบ (Per-run Drift Report)
         </span>
       </div>

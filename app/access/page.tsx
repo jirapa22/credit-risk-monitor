@@ -98,11 +98,11 @@ function AccessContent() {
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-400" />
 
         <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-xl bg-indigo-100 border border-indigo-200 flex items-center justify-center text-xl font-bold text-indigo-700 mx-auto mb-3 shadow-inner">
+          <div className="w-12 h-12 rounded-xl bg-indigo-100 border border-indigo-200 flex items-center justify-center text-xl font-bold text-indigo-800 mx-auto mb-3 shadow-inner">
             🛡️
           </div>
           <h1 className="text-xl font-bold tracking-tight text-slate-900">Credit Risk Monitor</h1>
-          <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+          <p className="text-xs text-slate-700 mt-1.5 leading-relaxed">
             ระบบจำกัดการเข้าถึงเฉพาะบุคลากรที่เกี่ยวข้อง กรุณายืนยันรหัสเข้าใช้งานส่วนกลาง
           </p>
         </div>
@@ -126,7 +126,7 @@ function AccessContent() {
               <p className="font-semibold text-rose-900">ไม่สามารถเข้าใช้งานได้</p>
               <p className="text-[11px] text-rose-800 mt-0.5 leading-relaxed">{error}</p>
               {countdown > 0 && (
-                <p className="text-[11px] font-mono text-rose-700 mt-1 font-medium">
+                <p className="text-[11px] font-mono text-rose-800 mt-1 font-medium">
                   กรุณารออีก: {Math.floor(countdown / 60)} นาที {countdown % 60} วินาที
                 </p>
               )}
@@ -137,7 +137,7 @@ function AccessContent() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {!unconfigured && (
             <div>
-              <label htmlFor="accessCode" className="block text-xs font-medium text-slate-700 mb-1.5">
+              <label htmlFor="accessCode" className="block text-xs font-medium text-slate-800 mb-1.5">
                 รหัสผ่านร่วม (Access Code)
               </label>
               <div className="relative">
@@ -155,7 +155,7 @@ function AccessContent() {
                 <button
                   type="button"
                   onClick={() => setShowCode(!showCode)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-indigo-600 hover:text-indigo-800 font-medium p-1"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-indigo-700 hover:text-indigo-800 font-medium p-1"
                 >
                   {showCode ? 'ซ่อน' : 'แสดง'}
                 </button>
@@ -181,14 +181,14 @@ function AccessContent() {
           </button>
         </form>
 
-        <div className="mt-8 pt-5 border-t border-indigo-100 text-[11px] text-slate-600 space-y-1.5">
+        <div className="mt-8 pt-5 border-t border-indigo-100 text-[11px] text-slate-700 space-y-1.5">
           <p className="flex items-start gap-1.5">
             <span>ℹ️</span>
             <span>
-              <strong className="text-slate-800">รหัสผ่านร่วม (Shared Secret):</strong> ระบบนี้ใช้รหัสผ่านส่วนกลางเพื่อป้องกันการเข้าถึงสาธารณะ ยังไม่ใช่ระบบบัญชีผู้ใช้ส่วนบุคคล
+              <strong className="text-slate-900">รหัสผ่านร่วม (Shared Secret):</strong> ระบบนี้ใช้รหัสผ่านส่วนกลางเพื่อป้องกันการเข้าถึงสาธารณะ ยังไม่ใช่ระบบบัญชีผู้ใช้ส่วนบุคคล
             </span>
           </p>
-          <p className="text-[10px] text-slate-600 pl-4">
+          <p className="text-[10px] text-slate-700 pl-4">
             เซสชันจะมีอายุ 12 ชั่วโมงหลังยืนยันรหัสถูกต้อง
           </p>
         </div>
@@ -201,7 +201,7 @@ export default function AccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-indigo-50 text-slate-600 flex items-center justify-center text-xs font-mono">
+        <div className="min-h-screen bg-indigo-50 text-slate-700 flex items-center justify-center text-xs font-mono">
           กำลังโหลด...
         </div>
       }

@@ -115,7 +115,7 @@ const STATUS_STYLE: Record<string, string> = {
   STABLE: 'bg-emerald-100 text-emerald-800 border-emerald-300',
   WARNING: 'bg-amber-100 text-amber-800 border-amber-300',
   CRITICAL: 'bg-rose-100 text-rose-800 border-rose-300',
-  BLOCKED: 'bg-slate-100 text-slate-700 border-slate-300',
+  BLOCKED: 'bg-slate-100 text-slate-800 border-slate-300',
 };
 const RANK: Record<string, number> = { STABLE: 0, WARNING: 1, CRITICAL: 2, BLOCKED: 3 };
 function StatusBadge({ s }: { s: string }) {
@@ -125,7 +125,7 @@ function Card({ title, children, right }: { title: string; children: React.React
   return (
     <section className="bg-white border border-indigo-200 rounded-2xl p-4 space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-[11px] font-bold text-indigo-700 uppercase tracking-wider bg-indigo-50 px-2 py-0.5 rounded">{title}</h3>
+        <h3 className="text-[11px] font-bold text-indigo-800 uppercase tracking-wider bg-indigo-50 px-2 py-0.5 rounded">{title}</h3>
         {right}
       </div>
       {children}
@@ -151,7 +151,7 @@ export default function AnomalyExperimentPanel({ modelId }: { modelId?: string }
       <div className="flex items-center gap-2">
         {([['try', '🔬 ทดลองเอง'], ['full', '📊 ผลการทดลองเต็ม']] as const).map(([k, label]) => (
           <button key={k} id={`anomaly-section-${k}`} onClick={() => setSection(k)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${section === k ? 'bg-indigo-100 border-indigo-300 text-indigo-800' : 'border-indigo-200 text-slate-600 hover:text-slate-900 hover:border-indigo-300'}`}>
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${section === k ? 'bg-indigo-100 border-indigo-300 text-indigo-800' : 'border-indigo-200 text-slate-700 hover:text-slate-900 hover:border-indigo-300'}`}>
             {label}
           </button>
         ))}
@@ -222,7 +222,7 @@ function TryPanel({ modelId }: { modelId?: string }) {
         <Card title="⚙️ ตั้งค่าการทดลอง">
           <div className="space-y-3">
             <div className="space-y-1">
-              <label htmlFor="exp-type" className="text-[11px] text-slate-600">ประเภทความผิดปกติ</label>
+              <label htmlFor="exp-type" className="text-[11px] text-slate-700">ประเภทความผิดปกติ</label>
               <select id="exp-type" value={type} onChange={e => setType(e.target.value as AnomalyType)}
                 className="w-full bg-white border border-indigo-200 rounded-lg px-2 py-1.5 text-xs text-slate-900 focus:border-indigo-500 outline-none">
                 {GROUPS.map(g => (
@@ -231,16 +231,16 @@ function TryPanel({ modelId }: { modelId?: string }) {
                   </optgroup>
                 ))}
               </select>
-              <p className="text-[11px] text-slate-600 leading-snug">{TYPE_INFO[type]}</p>
+              <p className="text-[11px] text-slate-700 leading-snug">{TYPE_INFO[type]}</p>
             </div>
 
             {type !== 'none' && (
               <div className="space-y-1">
-                <span className="text-[11px] text-slate-600">ความรุนแรง</span>
+                <span className="text-[11px] text-slate-700">ความรุนแรง</span>
                 <div className="grid grid-cols-3 gap-1">
                   {SEVS.map(s => (
                     <button key={s} id={`exp-sev-${s}`} onClick={() => setSeverity(s)}
-                      className={`px-2 py-1.5 rounded-lg text-[11px] border transition-all ${severity === s ? 'bg-indigo-600 border-indigo-500 text-white' : 'border-indigo-200 text-slate-700 hover:border-indigo-400'}`}>
+                      className={`px-2 py-1.5 rounded-lg text-[11px] border transition-all ${severity === s ? 'bg-indigo-600 border-indigo-500 text-white' : 'border-indigo-200 text-slate-800 hover:border-indigo-400'}`}>
                       <div className="font-semibold">{s}</div>
                       <div className="opacity-80">{severityLabel(type, s)}</div>
                     </button>
@@ -250,11 +250,11 @@ function TryPanel({ modelId }: { modelId?: string }) {
             )}
 
             <div className="space-y-1">
-              <span className="text-[11px] text-slate-600">สัดส่วนแถวที่ฉีด {isA ? '' : '(กลุ่ม B ใช้ทุกแถว / none ไม่ฉีด)'}</span>
+              <span className="text-[11px] text-slate-700">สัดส่วนแถวที่ฉีด {isA ? '' : '(กลุ่ม B ใช้ทุกแถว / none ไม่ฉีด)'}</span>
               <div className="grid grid-cols-5 gap-1">
                 {RATES.map(r => (
                   <button key={r} id={`exp-rate-${r}`} disabled={!isA} onClick={() => setRate(r)}
-                    className={`px-1 py-1.5 rounded-lg text-[11px] border transition-all disabled:opacity-30 disabled:cursor-not-allowed ${isA && rate === r ? 'bg-indigo-600 border-indigo-500 text-white' : 'border-indigo-200 text-slate-700 hover:border-indigo-400'}`}>
+                    className={`px-1 py-1.5 rounded-lg text-[11px] border transition-all disabled:opacity-30 disabled:cursor-not-allowed ${isA && rate === r ? 'bg-indigo-600 border-indigo-500 text-white' : 'border-indigo-200 text-slate-800 hover:border-indigo-400'}`}>
                     {Math.round(r * 100)}%
                   </button>
                 ))}
@@ -262,12 +262,12 @@ function TryPanel({ modelId }: { modelId?: string }) {
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="exp-seeds" className="text-[11px] text-slate-600">จำนวน seed: <span className="text-slate-900 font-semibold">{nSeeds}</span></label>
+              <label htmlFor="exp-seeds" className="text-[11px] text-slate-700">จำนวน seed: <span className="text-slate-900 font-semibold">{nSeeds}</span></label>
               <input id="exp-seeds" type="range" min={1} max={10} value={nSeeds} onChange={e => setNSeeds(Number(e.target.value))} className="w-full accent-indigo-500" />
             </div>
 
-            <div className="text-[11px] text-slate-600 bg-indigo-50/60 rounded-lg px-2 py-1.5">
-              คาดว่าจะจับได้ที่ชั้น: <span className="text-indigo-700 font-semibold">{LAYER_LABEL[expectedFor(type, type === 'none' ? 'none' : severity).layer]}</span>
+            <div className="text-[11px] text-slate-700 bg-indigo-50/60 rounded-lg px-2 py-1.5">
+              คาดว่าจะจับได้ที่ชั้น: <span className="text-indigo-800 font-semibold">{LAYER_LABEL[expectedFor(type, type === 'none' ? 'none' : severity).layer]}</span>
             </div>
 
             <button id="exp-run" onClick={run} disabled={loading}
@@ -286,7 +286,7 @@ function TryPanel({ modelId }: { modelId?: string }) {
       {/* Results */}
       <div className="xl:col-span-2 space-y-4">
         {result ? <TrialResultView r={result} /> : (
-          <div className="h-full min-h-[240px] flex items-center justify-center bg-white border border-dashed border-indigo-200 rounded-2xl text-sm text-slate-600">
+          <div className="h-full min-h-[240px] flex items-center justify-center bg-white border border-dashed border-indigo-200 rounded-2xl text-sm text-slate-700">
             เลือกประเภทความผิดปกติแล้วกด “รันการทดลอง”
           </div>
         )}
@@ -297,17 +297,17 @@ function TryPanel({ modelId }: { modelId?: string }) {
         <Card title="🗂️ ประวัติการทดลอง" right={
           <a id="exp-export" href="/api/sandbox/experiments/export" className="text-[11px] font-semibold px-3 py-1 rounded-lg border border-indigo-300 text-indigo-800 hover:bg-indigo-100 transition-all">⬇ Export CSV</a>
         }>
-          {history.length === 0 ? <p className="text-xs text-slate-600">ยังไม่มีการทดลองที่บันทึกไว้</p> : (
+          {history.length === 0 ? <p className="text-xs text-slate-700">ยังไม่มีการทดลองที่บันทึกไว้</p> : (
             <div className="overflow-x-auto">
               <table className="w-full text-[11px]">
-                <thead className="text-slate-600">
+                <thead className="text-slate-700">
                   <tr className="border-b border-indigo-200">
                     {['เวลา', 'type', 'severity', 'rate', 'seed', 'คาด', 'จับได้ที่', 'Recall (ทุกชั้น)', 'drift', 'PSI', 'ผล'].map(h => <th key={h} className="text-left font-medium py-1.5 pr-3">{h}</th>)}
                   </tr>
                 </thead>
                 <tbody>
                   {history.map(h => (
-                    <tr key={h.runId} className="border-b border-indigo-100 text-slate-700 hover:bg-indigo-50/60">
+                    <tr key={h.runId} className="border-b border-indigo-100 text-slate-800 hover:bg-indigo-50/60">
                       <td className="py-1 pr-3 whitespace-nowrap">{new Date(h.createdAt).toLocaleString('th-TH')}</td>
                       <td className="pr-3">{h.anomaly.type}</td>
                       <td className="pr-3">{h.anomaly.severity}</td>
@@ -364,19 +364,19 @@ function TrialResultView({ r }: { r: RunResponse }) {
     <>
       {/* (a) routing badge */}
       <div className="flex flex-wrap items-center gap-3 bg-white border border-indigo-200 rounded-2xl px-4 py-3">
-        <span className="text-xs text-slate-600">ผลการกำหนดชั้น ({r.trials.length} seed):</span>
+        <span className="text-xs text-slate-700">ผลการกำหนดชั้น ({r.trials.length} seed):</span>
         <span className="text-sm font-semibold text-slate-900">
-          คาด: <span className="text-indigo-700">{LAYER_LABEL[r.expected.layer]}</span> → จับได้ที่: <span className="text-indigo-700">{LAYER_LABEL[routed]}</span>{' '}
+          คาด: <span className="text-indigo-800">{LAYER_LABEL[r.expected.layer]}</span> → จับได้ที่: <span className="text-indigo-800">{LAYER_LABEL[routed]}</span>{' '}
           {routedOk === r.trials.length ? '✅' : routedOk === 0 ? '❌' : `⚠️ ${routedOk}/${r.trials.length}`}
         </span>
-        <span className="ml-auto text-[11px] text-slate-600">{r.trials[0]?.rowCount} แถว · ฉีด {r.trials[0]?.injectedCount} แถว · {fmt(r.msPerTrial, 0)} ms/trial</span>
+        <span className="ml-auto text-[11px] text-slate-700">{r.trials[0]?.rowCount} แถว · ฉีด {r.trials[0]?.injectedCount} แถว · {fmt(r.msPerTrial, 0)} ms/trial</span>
       </div>
 
       {/* (b) detector table */}
       <Card title="🎯 ผลรายตัวตรวจ (เฉลี่ยทุก seed)">
         <div className="overflow-x-auto">
           <table className="w-full text-[11px]">
-            <thead className="text-slate-600">
+            <thead className="text-slate-700">
               <tr className="border-b border-indigo-200">
                 {['ตัวตรวจ', 'TP', 'FP', 'FN', 'TN', 'Precision', 'Recall', 'F1', 'Flag rate'].map(h => <th key={h} className="text-left font-medium py-1.5 pr-3">{h}</th>)}
               </tr>
@@ -386,7 +386,7 @@ function TrialResultView({ r }: { r: RunResponse }) {
                 const m = r.detectors[d];
                 const strong = d === 'anomaly_any' || d === 'all_layers';
                 return (
-                  <tr key={d} className={`border-b border-indigo-100 ${strong ? 'text-slate-900 font-semibold' : 'text-slate-700'}`}>
+                  <tr key={d} className={`border-b border-indigo-100 ${strong ? 'text-slate-900 font-semibold' : 'text-slate-800'}`}>
                     <td className="py-1 pr-3">{DETECTOR_LABEL[d]}</td>
                     <td className="pr-3">{fmt(m.TP, 1)}</td><td className="pr-3">{fmt(m.FP, 1)}</td>
                     <td className="pr-3">{fmt(m.FN, 1)}</td><td className="pr-3">{fmt(m.TN, 1)}</td>
@@ -398,7 +398,7 @@ function TrialResultView({ r }: { r: RunResponse }) {
             </tbody>
           </table>
         </div>
-        <p className="text-[11px] text-slate-600">
+        <p className="text-[11px] text-slate-700">
           หมายเหตุ: Recall ของชั้น 3–4 (IQR, MAD, Cross-field, IF, LOF, ชั้น 3–4 รวม) คิดจากแถวที่ผ่าน validation มาแล้วเท่านั้น
           ส่วน Validation และ “ทุกชั้นรวม” คิดจากทุกแถวในไฟล์ · “–” = ไม่มีค่า (ตัวหารเป็น 0)
         </p>
@@ -410,8 +410,8 @@ function TrialResultView({ r }: { r: RunResponse }) {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chart} margin={{ top: 8, right: 8, left: -16, bottom: 40 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e0e7ff" />
-              <XAxis dataKey="name" tick={{ fill: '#475569', fontSize: 10 }} angle={-30} textAnchor="end" interval={0} />
-              <YAxis domain={[0, noPositives ? 'auto' : 1]} tick={{ fill: '#475569', fontSize: 10 }} tickFormatter={v => (noPositives ? `${(v * 100).toFixed(0)}%` : v)} />
+              <XAxis dataKey="name" tick={{ fill: '#334155', fontSize: 10 }} angle={-30} textAnchor="end" interval={0} />
+              <YAxis domain={[0, noPositives ? 'auto' : 1]} tick={{ fill: '#334155', fontSize: 10 }} tickFormatter={v => (noPositives ? `${(v * 100).toFixed(0)}%` : v)} />
               <Tooltip contentStyle={{ background: '#ffffff', border: '1px solid #c7d2fe', borderRadius: 8, fontSize: 11, color: '#0f172a' }}
                 formatter={(v: unknown) => (typeof v === 'number' ? (noPositives ? `${(v * 100).toFixed(1)}%` : v.toFixed(3)) : '–')} />
               <Bar dataKey="value" radius={[4, 4, 0, 0]}>
@@ -424,15 +424,15 @@ function TrialResultView({ r }: { r: RunResponse }) {
 
       {/* (d) drift comparison */}
       <Card title="🌊 เทียบ Drift: ข้อมูลทั้งหมด vs ตัดแถวที่โดนธง (ตัดทั้งสองฝั่ง)">
-        {!drift ? <p className="text-xs text-slate-600">ไฟล์ไม่ผ่าน validation — ไม่ได้คำนวณ PSI/CSI <StatusBadge s="BLOCKED" /></p> : (
+        {!drift ? <p className="text-xs text-slate-700">ไฟล์ไม่ผ่าน validation — ไม่ได้คำนวณ PSI/CSI <StatusBadge s="BLOCKED" /></p> : (
           <>
             <div className="grid grid-cols-2 gap-3">
               {([['ข้อมูลทั้งหมด (ผลทางการ)', drift.statusAll, 'all'], ['ตัดแถวที่โดนธง (what-if)', drift.statusEx, 'ex']] as const).map(([label, st, key]) => (
                 <div key={key} className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 space-y-2">
-                  <div className="flex items-center justify-between"><span className="text-[11px] text-slate-600">{label}</span><StatusBadge s={st} /></div>
+                  <div className="flex items-center justify-between"><span className="text-[11px] text-slate-700">{label}</span><StatusBadge s={st} /></div>
                   {drift.rows.map(row => (
                     <div key={row.key} className="flex justify-between text-[11px]">
-                      <span className="text-slate-600">{row.key}</span>
+                      <span className="text-slate-700">{row.key}</span>
                       <span className="text-slate-900 font-mono">{(key === 'all' ? row.all : row.ex).toFixed(4)}</span>
                     </div>
                   ))}
@@ -444,7 +444,7 @@ function TrialResultView({ r }: { r: RunResponse }) {
                 ⚠️ การตัดแถวที่โดนธงทำให้ผลเปลี่ยน — ถ้าเป็น drift จริง การตัดแถวอาจลบสัญญาณออก ควรให้ผู้ใช้ตรวจสอบก่อนตัดสินใจ
               </div>
             )}
-            <p className="text-[11px] text-slate-600">
+            <p className="text-[11px] text-slate-700">
               ค่าเฉลี่ยจาก {r.trials.length - drift.blockedSeeds} seed · สถานะแสดงระดับที่รุนแรงที่สุดในทุก seed
               {drift.blockedSeeds > 0 && ` · ${drift.blockedSeeds} seed ไม่ผ่าน validation`}
             </p>
@@ -468,8 +468,8 @@ function FullResultsPanel() {
       .catch(() => setFailed(true));
   }, []);
 
-  if (failed) return <div className="bg-white border border-dashed border-indigo-200 rounded-2xl p-8 text-center text-sm text-slate-600">ยังไม่มีผลการทดลองเต็ม — รัน <code className="text-indigo-700">npm run experiments</code></div>;
-  if (!data) return <div className="text-sm text-slate-600 p-6">กำลังโหลดผลการทดลอง…</div>;
+  if (failed) return <div className="bg-white border border-dashed border-indigo-200 rounded-2xl p-8 text-center text-sm text-slate-700">ยังไม่มีผลการทดลองเต็ม — รัน <code className="text-indigo-800">npm run experiments</code></div>;
+  if (!data) return <div className="text-sm text-slate-700 p-6">กำลังโหลดผลการทดลอง…</div>;
 
   const { meta, summary, batch } = data;
   const typesA = GROUPS[0].types.filter(t => t !== 'schema_break');
@@ -485,9 +485,9 @@ function FullResultsPanel() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-4 bg-white border border-indigo-200 rounded-2xl px-4 py-3 text-xs text-slate-700">
+      <div className="flex flex-wrap items-center gap-4 bg-white border border-indigo-200 rounded-2xl px-4 py-3 text-xs text-slate-800">
         <span>🧪 <b className="text-slate-900">{Number(meta.trials).toLocaleString()}</b> trial</span>
-        <span>commit <code className="text-indigo-700">{meta.commit}</code></span>
+        <span>commit <code className="text-indigo-800">{meta.commit}</code></span>
         <span>รันเมื่อ {new Date(meta.startedAt).toLocaleString('th-TH')}</span>
         <span>ใช้เวลา {Math.round(meta.elapsedSec)} วินาที ({Number(meta.msPerTrial).toFixed(0)} ms/trial)</span>
         {meta.quick && <span className="text-amber-800">⚠️ ผลจากโหมด --quick</span>}
@@ -497,17 +497,17 @@ function FullResultsPanel() {
         <div className="flex gap-1">
           {SEVS.map(s => (
             <button key={s} id={`heat-sev-${s}`} onClick={() => setSev(s)}
-              className={`px-2 py-0.5 rounded text-[11px] border ${sev === s ? 'bg-indigo-600 border-indigo-500 text-white' : 'border-indigo-200 text-slate-600 hover:text-slate-900'}`}>{s}</button>
+              className={`px-2 py-0.5 rounded text-[11px] border ${sev === s ? 'bg-indigo-600 border-indigo-500 text-white' : 'border-indigo-200 text-slate-700 hover:text-slate-900'}`}>{s}</button>
           ))}
         </div>
       }>
         <div className="overflow-x-auto">
           <table className="text-[11px] border-separate border-spacing-1">
-            <thead><tr><th className="text-left text-slate-600 font-medium pr-2">type</th>{RATES.map(r => <th key={r} className="text-slate-600 font-medium w-16">{Math.round(r * 100)}%</th>)}</tr></thead>
+            <thead><tr><th className="text-left text-slate-700 font-medium pr-2">type</th>{RATES.map(r => <th key={r} className="text-slate-700 font-medium w-16">{Math.round(r * 100)}%</th>)}</tr></thead>
             <tbody>
               {typesA.map(t => (
                 <tr key={t}>
-                  <td className="text-slate-700 pr-2 whitespace-nowrap">{t} <span className="text-slate-600">({severityLabel(t, sev)})</span></td>
+                  <td className="text-slate-800 pr-2 whitespace-nowrap">{t} <span className="text-slate-700">({severityLabel(t, sev)})</span></td>
                   {RATES.map(rt => {
                     const v = sget(t, sev, rt, 'all_layers')?.recall_mean ?? null;
                     return <td key={rt} className="text-center font-mono text-white rounded" style={{ background: heat(v) }} title={`${t} · ${sev} · ${rt}`}>{fmt(v)}</td>;
@@ -517,19 +517,19 @@ function FullResultsPanel() {
             </tbody>
           </table>
         </div>
-        <p className="text-[11px] text-slate-600">สีแดง = จับไม่ได้ (0) → สีเขียว = จับได้ครบ (1)</p>
+        <p className="text-[11px] text-slate-700">สีแดง = จับไม่ได้ (0) → สีเขียว = จับได้ครบ (1)</p>
       </Card>
 
       <Card title="⚖️ เทียบตัวตรวจชั้น 3–4: Recall เฉลี่ย ± 95% CI (rate 5%, severity medium)">
         <div className="overflow-x-auto">
           <table className="w-full text-[11px]">
-            <thead className="text-slate-600"><tr className="border-b border-indigo-200">
+            <thead className="text-slate-700"><tr className="border-b border-indigo-200">
               <th className="text-left font-medium py-1.5 pr-3">type</th>
               {(['iqr', 'mad', 'isolation_forest', 'lof'] as const).map(d => <th key={d} className="text-left font-medium pr-3">{DETECTOR_LABEL[d]}</th>)}
             </tr></thead>
             <tbody>
               {typesA.map(t => (
-                <tr key={t} className="border-b border-indigo-100 text-slate-700">
+                <tr key={t} className="border-b border-indigo-100 text-slate-800">
                   <td className="py-1 pr-3">{t}</td>
                   {(['iqr', 'mad', 'isolation_forest', 'lof'] as const).map(d => {
                     const s = sget(t, 'medium', 0.05, d);
@@ -542,18 +542,18 @@ function FullResultsPanel() {
             </tbody>
           </table>
         </div>
-        <p className="text-[11px] text-slate-600">“–” = ข้อมูลผิดถูกตัดที่ validation ทั้งหมด จึงไม่มีแถวไปถึงชั้น 3–4</p>
+        <p className="text-[11px] text-slate-700">“–” = ข้อมูลผิดถูกตัดที่ validation ทั้งหมด จึงไม่มีแถวไปถึงชั้น 3–4</p>
       </Card>
 
       <Card title="📁 ผลระดับไฟล์ (กลุ่ม A: rate 5%, ทุกกลุ่ม: severity medium)">
         <div className="overflow-x-auto">
           <table className="w-full text-[11px]">
-            <thead className="text-slate-600"><tr className="border-b border-indigo-200">
+            <thead className="text-slate-700"><tr className="border-b border-indigo-200">
               {['type', 'คาดชั้น', 'trial', 'falseAlarm', 'rescued', 'detected', 'preserved', 'routingCorrect', 'blocked'].map(h => <th key={h} className="text-left font-medium py-1.5 pr-3">{h}</th>)}
             </tr></thead>
             <tbody>
               {fileRows.map(b => (
-                <tr key={`${b.type}-${b.rate}`} className="border-b border-indigo-100 text-slate-700">
+                <tr key={`${b.type}-${b.rate}`} className="border-b border-indigo-100 text-slate-800">
                   <td className="py-1 pr-3">{b.type}</td><td className="pr-3">{b.expected_layer}</td><td className="pr-3">{b.trials}</td>
                   {(['falseAlarm_rate', 'rescued_rate', 'detected_rate', 'preserved_rate', 'routingCorrect_rate', 'blocked_rate'] as const).map(k => (
                     <td key={k} className="pr-3 font-mono">{pct(b[k])}</td>
@@ -563,7 +563,7 @@ function FullResultsPanel() {
             </tbody>
           </table>
         </div>
-        <p className="text-[11px] text-slate-600">
+        <p className="text-[11px] text-slate-700">
           falseAlarm = เตือน drift ทั้งที่เป็นข้อมูลผิด/ไม่มีอะไรเปลี่ยน · rescued = เตือนผิดแต่หายเมื่อตัดแถวที่โดนธง ·
           detected = จับ drift จริงได้ · preserved = ยังจับ drift ได้หลังตัดแถวที่โดนธง · “–” = ไม่เกี่ยวกับกลุ่มนี้
         </p>

@@ -30,7 +30,7 @@ export default function PrepareDraftBaselineButton({
         type="button"
         disabled
         title="โมเดลมาตรฐาน (Built-in) ไม่รองรับการสร้างร่าง baseline ใหม่"
-        className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 border border-slate-200 cursor-not-allowed flex items-center gap-1.5"
+        className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 cursor-not-allowed flex items-center gap-1.5"
       >
         <span>📄</span>
         <span>เตรียม baseline ใหม่ (ยังไม่รองรับสำหรับ Built-in)</span>
@@ -90,7 +90,7 @@ export default function PrepareDraftBaselineButton({
           setErrorMsg(null);
           setSuccessMsg(null);
         }}
-        className="text-xs px-3.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 hover:text-indigo-900 transition-colors flex items-center gap-1.5 font-medium border border-indigo-200 cursor-pointer"
+        className="text-xs px-3.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-800 hover:bg-indigo-100 hover:text-indigo-900 transition-colors flex items-center gap-1.5 font-medium border border-indigo-200 cursor-pointer"
         title="สร้างร่าง Baseline เวอร์ชันใหม่ (DRAFT) โดยไม่กระทบ ACTIVE Baseline"
       >
         <span>📋</span>
@@ -108,7 +108,7 @@ export default function PrepareDraftBaselineButton({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="text-slate-600 hover:text-slate-900 text-xs p-1"
+                className="text-slate-700 hover:text-slate-900 text-xs p-1"
               >
                 ✕
               </button>
@@ -142,7 +142,7 @@ export default function PrepareDraftBaselineButton({
             {!successMsg && (
               <form onSubmit={handleSubmit} className="space-y-3">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">
+                  <label className="text-xs font-semibold text-slate-800 block mb-1">
                     ชื่อผู้ดำเนินการ (บังคับ) <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -157,7 +157,7 @@ export default function PrepareDraftBaselineButton({
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">
+                  <label className="text-xs font-semibold text-slate-800 block mb-1">
                     เหตุผลในการเตรียม Baseline ใหม่ (บังคับ) <span className="text-rose-600">*</span>
                   </label>
                   <textarea
@@ -176,7 +176,7 @@ export default function PrepareDraftBaselineButton({
                     type="button"
                     onClick={() => setOpen(false)}
                     disabled={submitting}
-                    className="px-4 py-2 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200"
+                    className="px-4 py-2 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200"
                   >
                     ยกเลิก
                   </button>

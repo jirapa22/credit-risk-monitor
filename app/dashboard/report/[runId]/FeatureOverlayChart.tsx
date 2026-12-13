@@ -43,17 +43,17 @@ export default function FeatureOverlayChart({ features }: FeatureOverlayChartPro
     <section className="bg-white border border-indigo-200 rounded-2xl p-6 mb-6 shadow-sm print-card print:p-4">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
         <div>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 print-text-dark flex items-center gap-2">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900 print-text-dark flex items-center gap-2">
             <span>📊</span>
             <span>กราฟเทียบการกระจายรายตัวแปร (Reference vs Current Overlay)</span>
           </h2>
-          <p className="text-xs text-slate-600 mt-1">
+          <p className="text-xs text-slate-700 mt-1">
             เปรียบเทียบสัดส่วนประชากรในแต่ละช่วง (Bin) ระหว่างข้อมูลอ้างอิง (Reference) และข้อมูลงวดปัจจุบัน (Current)
           </p>
         </div>
 
         <div className="flex items-center gap-2 no-print">
-          <label htmlFor="overlay-feature-select" className="text-xs text-slate-700 font-medium">
+          <label htmlFor="overlay-feature-select" className="text-xs text-slate-800 font-medium">
             เลือกตัวแปร (เรียงตาม CSI สูงสุด):
           </label>
           <select
@@ -76,7 +76,7 @@ export default function FeatureOverlayChart({ features }: FeatureOverlayChartPro
         <div className="flex items-center gap-3">
           <span className="font-bold text-slate-900">{activeFeature.displayName}</span>
           {activeFeature.displayName !== activeFeature.key && (
-            <span className="font-mono text-[11px] text-slate-600">({activeFeature.key})</span>
+            <span className="font-mono text-[11px] text-slate-700">({activeFeature.key})</span>
           )}
           <span className={`px-2 py-0.5 rounded border text-[10px] font-bold ${statusBadgeClass}`}>
             {activeFeature.statusLabel}
@@ -85,13 +85,13 @@ export default function FeatureOverlayChart({ features }: FeatureOverlayChartPro
 
         <div className="flex items-center gap-4 font-mono">
           <div>
-            <span className="text-slate-600 font-sans mr-1.5">ค่า CSI:</span>
-            <span className={`font-bold ${isCrit ? 'text-rose-700' : isWarn ? 'text-amber-700' : 'text-emerald-700'}`}>
+            <span className="text-slate-700 font-sans mr-1.5">ค่า CSI:</span>
+            <span className={`font-bold ${isCrit ? 'text-rose-800' : isWarn ? 'text-amber-800' : 'text-emerald-800'}`}>
               {activeFeature.csiValue !== null ? activeFeature.csiValue.toFixed(4) : '—'}
             </span>
           </div>
-          <div className="text-slate-700">
-            <span className="text-slate-600 font-sans mr-1">เกณฑ์เตือน/วิกฤต:</span>
+          <div className="text-slate-800">
+            <span className="text-slate-700 font-sans mr-1">เกณฑ์เตือน/วิกฤต:</span>
             <span>
               {typeof activeFeature.warnThreshold === 'number'
                 ? activeFeature.warnThreshold.toFixed(2)
@@ -106,9 +106,9 @@ export default function FeatureOverlayChart({ features }: FeatureOverlayChartPro
       </div>
 
       {!hasBins ? (
-        <div className="bg-indigo-50/50 border border-indigo-200 rounded-xl p-8 text-center text-xs text-slate-700">
+        <div className="bg-indigo-50/50 border border-indigo-200 rounded-xl p-8 text-center text-xs text-slate-800">
           <p className="text-base mb-1">ℹ️ รอบนี้ไม่มีข้อมูลการกระจายเก็บไว้</p>
-          <p className="text-slate-600">
+          <p className="text-slate-700">
             ไม่พบข้อมูลสัดส่วน bin ของตัวแปรนี้ในบันทึกรอบเก่า จึงไม่สามารถวาดกราฟเปรียบเทียบได้
           </p>
         </div>
@@ -123,14 +123,14 @@ export default function FeatureOverlayChart({ features }: FeatureOverlayChartPro
               <CartesianGrid strokeDasharray="3 3" stroke="#e0e7ff" />
               <XAxis
                 dataKey="label"
-                tick={{ fontSize: 10, fill: '#475569' }}
+                tick={{ fontSize: 10, fill: '#334155' }}
                 interval={0}
                 angle={bins.length > 6 ? -20 : 0}
                 textAnchor={bins.length > 6 ? 'end' : 'middle'}
                 height={bins.length > 6 ? 50 : 30}
               />
               <YAxis
-                tick={{ fontSize: 10, fill: '#475569' }}
+                tick={{ fontSize: 10, fill: '#334155' }}
                 tickFormatter={v => `${v}%`}
               />
               <Tooltip

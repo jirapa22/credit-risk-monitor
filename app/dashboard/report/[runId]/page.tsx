@@ -51,13 +51,13 @@ export default async function ReportPage(props: ReportPageProps) {
         <div className="max-w-md w-full bg-white border border-indigo-200 rounded-2xl p-8 text-center shadow-xl">
           <div className="text-4xl mb-3">🔍</div>
           <h1 className="text-xl font-bold text-slate-900 mb-2">ไม่พบรายงานการตรวจสอบ</h1>
-          <p className="text-sm text-slate-600 mb-4">
+          <p className="text-sm text-slate-700 mb-4">
             ไม่พบข้อมูลสำหรับรอบการตรวจสอบรหัส:
           </p>
-          <div className="bg-indigo-50/70 border border-indigo-200 rounded-lg p-2.5 font-mono text-xs text-rose-700 break-all mb-6">
+          <div className="bg-indigo-50/70 border border-indigo-200 rounded-lg p-2.5 font-mono text-xs text-rose-800 break-all mb-6">
             {runId}
           </div>
-          <p className="text-xs text-slate-600 mb-6">
+          <p className="text-xs text-slate-700 mb-6">
             รายการนี้อาจถูกลบไปแล้ว หรือรหัสรอบการตรวจสอบไม่ถูกต้อง
           </p>
           <Link
@@ -159,7 +159,7 @@ export default async function ReportPage(props: ReportPageProps) {
         <header className="bg-white border border-indigo-200 rounded-2xl p-6 mb-6 shadow-sm print-card print:p-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-indigo-200 pb-4 mb-4 print:border-slate-300">
             <div>
-              <div className="text-[11px] font-semibold tracking-wider text-indigo-600 uppercase print-text-muted">
+              <div className="text-[11px] font-semibold tracking-wider text-indigo-700 uppercase print-text-muted">
                 รายงานการติดตามผลแบบจำลองประจำรอบ (Per-run Drift Report)
               </div>
               <h1 className="text-xl sm:text-2xl font-bold text-slate-900 print-text-dark mt-0.5">
@@ -167,7 +167,7 @@ export default async function ReportPage(props: ReportPageProps) {
               </h1>
             </div>
             <div className="sm:text-right">
-              <span className="inline-block px-2.5 py-1 rounded bg-indigo-50 text-indigo-600 border border-indigo-200 text-xs font-mono font-medium print-badge">
+              <span className="inline-block px-2.5 py-1 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-mono font-medium print-badge">
                 เวอร์ชัน {header.version}
               </span>
             </div>
@@ -175,28 +175,28 @@ export default async function ReportPage(props: ReportPageProps) {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
             <div>
-              <div className="text-slate-600 print-text-muted text-[11px]">ชื่อไฟล์ข้อมูล</div>
+              <div className="text-slate-700 print-text-muted text-[11px]">ชื่อไฟล์ข้อมูล</div>
               <div className="font-semibold text-slate-900 print-text-dark break-all whitespace-normal mt-0.5" title={header.fileName}>
                 {header.fileName}
               </div>
             </div>
             <div>
-              <div className="text-slate-600 print-text-muted text-[11px]">งวดข้อมูล (Period)</div>
+              <div className="text-slate-700 print-text-muted text-[11px]">งวดข้อมูล (Period)</div>
               <div className="font-semibold text-slate-900 print-text-dark mt-0.5">
                 {header.dataPeriod}
                 {header.isPeriodFallback && (
-                  <span className="text-[10px] text-slate-600 ml-1">(คาดจากชื่อไฟล์)</span>
+                  <span className="text-[10px] text-slate-700 ml-1">(คาดจากชื่อไฟล์)</span>
                 )}
               </div>
             </div>
             <div>
-              <div className="text-slate-600 print-text-muted text-[11px]">วันเวลาประมวลผล</div>
+              <div className="text-slate-700 print-text-muted text-[11px]">วันเวลาประมวลผล</div>
               <div className="font-semibold text-slate-900 print-text-dark mt-0.5">
                 {header.runDateTime}
               </div>
             </div>
             <div>
-              <div className="text-slate-600 print-text-muted text-[11px]">จำนวนแถวข้อมูล</div>
+              <div className="text-slate-700 print-text-muted text-[11px]">จำนวนแถวข้อมูล</div>
               <div className="font-semibold text-slate-900 print-text-dark mt-0.5">
                 {header.rowCount.toLocaleString()} แถว
                 {header.rejectedRowCount > 0 && (
@@ -208,18 +208,18 @@ export default async function ReportPage(props: ReportPageProps) {
             </div>
           </div>
 
-          <div className="mt-3 pt-3 border-t border-indigo-100 print:border-slate-200 flex flex-wrap items-center justify-between text-[11px] text-slate-600 font-mono gap-2">
+          <div className="mt-3 pt-3 border-t border-indigo-100 print:border-slate-200 flex flex-wrap items-center justify-between text-[11px] text-slate-700 font-mono gap-2">
             <div>
-              <span className="text-slate-600 print-text-muted">Run ID: </span>
-              <span className="text-slate-700 print-text-dark">{header.runId}</span>
+              <span className="text-slate-700 print-text-muted">Run ID: </span>
+              <span className="text-slate-800 print-text-dark">{header.runId}</span>
             </div>
             <div>
-              <span className="text-slate-600 print-text-muted">ชุดกฎที่ใช้: </span>
-              <span className="text-slate-700 print-text-dark font-sans">{header.ruleSetInfo}</span>
+              <span className="text-slate-700 print-text-muted">ชุดกฎที่ใช้: </span>
+              <span className="text-slate-800 print-text-dark font-sans">{header.ruleSetInfo}</span>
             </div>
             <div>
-              <span className="text-slate-600 print-text-muted">Config Hash: </span>
-              <span className="text-slate-700 print-text-dark">{header.configHash}</span>
+              <span className="text-slate-700 print-text-muted">Config Hash: </span>
+              <span className="text-slate-800 print-text-dark">{header.configHash}</span>
             </div>
           </div>
         </header>
@@ -227,7 +227,7 @@ export default async function ReportPage(props: ReportPageProps) {
         {/* ── 2. สรุปผล (กล่องบนสุด: Verdict & Trigger) ── */}
         <section className="bg-white border border-indigo-200 rounded-2xl p-6 mb-6 shadow-sm print-card print:p-4">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 print-text-dark flex items-center gap-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 print-text-dark flex items-center gap-2">
               <span>🎯</span>
               <span>บทสรุปผลการตรวจสอบ (Executive Summary)</span>
             </h2>
@@ -242,20 +242,20 @@ export default async function ReportPage(props: ReportPageProps) {
                 ? 'bg-amber-50 border-amber-300'
                 : 'bg-rose-50 border-rose-300'
             } print-card print:p-3`}>
-              <div className="text-[11px] font-semibold text-slate-600 print-text-muted mb-1">
+              <div className="text-[11px] font-semibold text-slate-700 print-text-muted mb-1">
                 สถานะผลการตรวจข้อมูล / ความเสถียร (Verdict)
               </div>
               <div className={`text-base font-bold ${
                 summary.verdictColor === 'emerald'
-                  ? 'text-emerald-700'
+                  ? 'text-emerald-800'
                   : summary.verdictColor === 'amber'
                   ? 'text-amber-800'
-                  : 'text-rose-700'
+                  : 'text-rose-800'
               } print-text-dark`}>
                 {summary.verdictLabel}
               </div>
               {summary.verdictReasonLine && (
-                <div className="text-xs text-slate-700 mt-1 font-medium print-text-dark">
+                <div className="text-xs text-slate-800 mt-1 font-medium print-text-dark">
                   {summary.verdictReasonLine}
                 </div>
               )}
@@ -269,15 +269,15 @@ export default async function ReportPage(props: ReportPageProps) {
                 ? 'bg-amber-50 border-amber-300'
                 : 'bg-indigo-50 border-indigo-200'
             } print-card print:p-3`}>
-              <div className="text-[11px] font-semibold text-slate-600 print-text-muted mb-1 flex items-center justify-between">
+              <div className="text-[11px] font-semibold text-slate-700 print-text-muted mb-1 flex items-center justify-between">
                 <span>การตัดสินใจทาง MLOps (Trigger Action)</span>
                 {summary.matchedRuleId && (
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-indigo-50 text-indigo-700 print-badge">
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-indigo-50 text-indigo-800 print-badge">
                     กฎ {summary.matchedRuleId}
                   </span>
                 )}
               </div>
-              <div className="text-base font-bold text-indigo-700 print-text-dark">
+              <div className="text-base font-bold text-indigo-800 print-text-dark">
                 {summary.triggerActionLabel}
               </div>
             </div>
@@ -285,13 +285,13 @@ export default async function ReportPage(props: ReportPageProps) {
 
           {/* Rationale (1-3 lines) */}
           <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3.5 print-card print:p-2.5">
-            <div className="text-[11px] font-semibold text-slate-600 print-text-muted mb-1.5">
+            <div className="text-[11px] font-semibold text-slate-700 print-text-muted mb-1.5">
               เหตุผลประกอบการตัดสินใจ (Evidence Rationale):
             </div>
-            <ul className="space-y-1 text-xs text-slate-700 print-text-dark">
+            <ul className="space-y-1 text-xs text-slate-800 print-text-dark">
               {summary.reasons.map((r, i) => (
                 <li key={i} className="flex items-start gap-1.5">
-                  <span className="text-indigo-600 print-text-dark">•</span>
+                  <span className="text-indigo-700 print-text-dark">•</span>
                   <span>{r}</span>
                 </li>
               ))}
@@ -301,33 +301,33 @@ export default async function ReportPage(props: ReportPageProps) {
 
         {/* ── 3. คุณภาพข้อมูล (Data Quality) ── */}
         <section className="bg-white border border-indigo-200 rounded-2xl p-6 mb-6 shadow-sm print-card print:p-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 print-text-dark mb-3 flex items-center gap-2">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 print-text-dark mb-3 flex items-center gap-2">
             <span>🛡️</span>
             <span>คุณภาพข้อมูล (Data Quality & Validation)</span>
           </h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
             <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 print-card print:p-2">
-              <div className="text-[11px] text-slate-600 print-text-muted">แถวข้อมูลทั้งหมด</div>
+              <div className="text-[11px] text-slate-700 print-text-muted">แถวข้อมูลทั้งหมด</div>
               <div className="text-base font-bold font-mono text-slate-900 print-text-dark mt-0.5">
                 {dataQuality.totalRows.toLocaleString()}
               </div>
             </div>
             <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 print-card print:p-2">
-              <div className="text-[11px] text-slate-600 print-text-muted">แถวที่ผ่านเกณฑ์ (Valid)</div>
-              <div className="text-base font-bold font-mono text-emerald-700 print-text-dark mt-0.5">
+              <div className="text-[11px] text-slate-700 print-text-muted">แถวที่ผ่านเกณฑ์ (Valid)</div>
+              <div className="text-base font-bold font-mono text-emerald-800 print-text-dark mt-0.5">
                 {dataQuality.validRows.toLocaleString()}
               </div>
             </div>
             <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 print-card print:p-2">
-              <div className="text-[11px] text-slate-600 print-text-muted">แถวที่ถูกตัดออก (Rejected)</div>
-              <div className={`text-base font-bold font-mono ${dataQuality.rejectedRows > 0 ? 'text-rose-700' : 'text-slate-600'} print-text-dark mt-0.5`}>
+              <div className="text-[11px] text-slate-700 print-text-muted">แถวที่ถูกตัดออก (Rejected)</div>
+              <div className={`text-base font-bold font-mono ${dataQuality.rejectedRows > 0 ? 'text-rose-800' : 'text-slate-700'} print-text-dark mt-0.5`}>
                 {dataQuality.rejectedRows.toLocaleString()}
               </div>
             </div>
             <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 print-card print:p-2">
-              <div className="text-[11px] text-slate-600 print-text-muted">สัดส่วนแถวมีปัญหา</div>
-              <div className={`text-base font-bold font-mono ${dataQuality.rejectedPct > 0 ? 'text-amber-800' : 'text-slate-600'} print-text-dark mt-0.5`}>
+              <div className="text-[11px] text-slate-700 print-text-muted">สัดส่วนแถวมีปัญหา</div>
+              <div className={`text-base font-bold font-mono ${dataQuality.rejectedPct > 0 ? 'text-amber-800' : 'text-slate-700'} print-text-dark mt-0.5`}>
                 {dataQuality.rejectedPct}%
               </div>
             </div>
@@ -335,11 +335,11 @@ export default async function ReportPage(props: ReportPageProps) {
 
           {/* Issues by Type */}
           <div className="mb-4">
-            <div className="text-xs font-semibold text-slate-700 print-text-dark mb-2">
+            <div className="text-xs font-semibold text-slate-800 print-text-dark mb-2">
               รายการปัญหาข้อมูลที่พบแยกตามชนิด:
             </div>
             {dataQuality.issuesSummary.length === 0 ? (
-              <div className="text-xs text-emerald-700 print-text-muted bg-indigo-50/50 p-2.5 rounded-lg border border-indigo-200">
+              <div className="text-xs text-emerald-800 print-text-muted bg-indigo-50/50 p-2.5 rounded-lg border border-indigo-200">
                 ✓ ไม่พบปัญหาข้อมูลผิดรูปแบบหรือข้อมูลสูญหาย
               </div>
             ) : (
@@ -349,7 +349,7 @@ export default async function ReportPage(props: ReportPageProps) {
                     key={idx}
                     className="flex items-center justify-between p-2 rounded-lg bg-indigo-50/50 border border-indigo-200 print-card print:p-1.5"
                   >
-                    <span className="text-slate-700 print-text-dark">
+                    <span className="text-slate-800 print-text-dark">
                       {item.label}
                     </span>
                     <span className={`font-mono font-semibold px-2 py-0.5 rounded text-[11px] ${
@@ -366,15 +366,15 @@ export default async function ReportPage(props: ReportPageProps) {
           </div>
 
           {/* Coverage note */}
-          <div className="text-xs bg-indigo-50/50 border border-indigo-200 rounded-lg p-2.5 text-slate-600 print-card print:p-2">
-            <span className="font-semibold text-slate-700 print-text-dark">ความครอบคลุมของตัวแปร: </span>
+          <div className="text-xs bg-indigo-50/50 border border-indigo-200 rounded-lg p-2.5 text-slate-700 print-card print:p-2">
+            <span className="font-semibold text-slate-800 print-text-dark">ความครอบคลุมของตัวแปร: </span>
             <span>{dataQuality.coverageText}</span>
           </div>
         </section>
 
         {/* ── 4. Drift ระดับภาพรวม (Overall Drift: Score PSI & Bad Rate) ── */}
         <section className="bg-white border border-indigo-200 rounded-2xl p-6 mb-6 shadow-sm print-card print:p-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 print-text-dark mb-3 flex items-center gap-2">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 print-text-dark mb-3 flex items-center gap-2">
             <span>📈</span>
             <span>การเคลื่อนตัวของประชากรระดับภาพรวม (Overall Drift)</span>
           </h2>
@@ -382,26 +382,26 @@ export default async function ReportPage(props: ReportPageProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Score PSI Card */}
             <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 print-card print:p-3">
-              <div className="text-xs font-semibold text-slate-600 print-text-muted mb-2">
+              <div className="text-xs font-semibold text-slate-700 print-text-muted mb-2">
                 ความเสถียรของคะแนนแบบจำลอง (Score PSI)
               </div>
               <div className="flex items-baseline gap-3 mb-2">
                 <span className={`text-2xl font-bold font-mono ${
                   overallDrift.scoreStatus === 'CRITICAL'
-                    ? 'text-rose-700'
+                    ? 'text-rose-800'
                     : overallDrift.scoreStatus === 'WARNING'
                     ? 'text-amber-800'
                     : overallDrift.scorePsi !== null
-                    ? 'text-emerald-700'
-                    : 'text-slate-600'
+                    ? 'text-emerald-800'
+                    : 'text-slate-700'
                 } print-text-dark`}>
                   {overallDrift.scorePsi !== null ? overallDrift.scorePsi.toFixed(4) : 'ไม่ได้บันทึก'}
                 </span>
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-50 text-slate-700 print-badge">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-50 text-slate-800 print-badge">
                   {overallDrift.scoreStatusLabel}
                 </span>
               </div>
-              <div className="text-[11px] text-slate-600 print-text-muted space-y-0.5 border-t border-indigo-100 pt-2 print:border-slate-200">
+              <div className="text-[11px] text-slate-700 print-text-muted space-y-0.5 border-t border-indigo-100 pt-2 print:border-slate-200">
                 <div>เกณฑ์เฝ้าระวัง (Warn): {typeof overallDrift.scoreWarningThreshold === 'number' ? `≥ ${overallDrift.scoreWarningThreshold.toFixed(2)}` : overallDrift.scoreWarningThreshold}</div>
                 <div>เกณฑ์วิกฤต (Critical): {typeof overallDrift.scoreCriticalThreshold === 'number' ? `≥ ${overallDrift.scoreCriticalThreshold.toFixed(2)}` : overallDrift.scoreCriticalThreshold}</div>
               </div>
@@ -409,17 +409,17 @@ export default async function ReportPage(props: ReportPageProps) {
 
             {/* Label Drift / Bad Rate Card */}
             <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 print-card print:p-3">
-              <div className="text-xs font-semibold text-slate-600 print-text-muted mb-2">
+              <div className="text-xs font-semibold text-slate-700 print-text-muted mb-2">
                 การเปลี่ยนแปลงของอัตราหนี้เสีย (Label Drift / Bad Rate)
               </div>
               {overallDrift.hasLabelDrift ? (
                 <>
                   <div className="flex items-baseline gap-2 mb-2">
-                    <span className="text-xs text-slate-600 print-text-muted">Ref:</span>
+                    <span className="text-xs text-slate-700 print-text-muted">Ref:</span>
                     <span className="text-sm font-mono font-bold text-slate-900 print-text-dark">
                       {overallDrift.labelRefBadRate}
                     </span>
-                    <span className="text-xs text-slate-600 print-text-muted">→ ใหม่:</span>
+                    <span className="text-xs text-slate-700 print-text-muted">→ ใหม่:</span>
                     <span className="text-sm font-mono font-bold text-cyan-700 print-text-dark">
                       {overallDrift.labelActBadRate}
                     </span>
@@ -427,9 +427,9 @@ export default async function ReportPage(props: ReportPageProps) {
                       ({overallDrift.labelRelativeChange})
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-600 print-text-muted space-y-1 border-t border-indigo-100 pt-2 print:border-slate-200">
+                  <div className="text-[11px] text-slate-700 print-text-muted space-y-1 border-t border-indigo-100 pt-2 print:border-slate-200">
                     <div>
-                      ค่า p-value (Unadjusted): <span className="font-mono font-bold text-slate-700 print-text-dark">{overallDrift.labelPValue}</span>
+                      ค่า p-value (Unadjusted): <span className="font-mono font-bold text-slate-800 print-text-dark">{overallDrift.labelPValue}</span>
                       {overallDrift.labelPThreshold !== 'ไม่ได้บันทึก' && (
                         <span> (เกณฑ์นัยสำคัญ &lt; {overallDrift.labelPThreshold})</span>
                       )}
@@ -438,9 +438,9 @@ export default async function ReportPage(props: ReportPageProps) {
                       <div className="bg-white/95 rounded px-2.5 py-1.5 mt-1 border border-indigo-200">
                         <div className="flex items-center justify-between text-[11px] gap-2">
                           <span>Expected Bad Rate (ช่วงคะแนน): <strong className="font-mono text-cyan-700">{overallDrift.expectedBadRate}</strong></span>
-                          <span>p-value (Adjusted): <strong className="font-mono text-slate-700">{overallDrift.labelPValueAdjusted}</strong></span>
+                          <span>p-value (Adjusted): <strong className="font-mono text-slate-800">{overallDrift.labelPValueAdjusted}</strong></span>
                         </div>
-                        <div className="text-[9px] text-slate-600 mt-0.5">
+                        <div className="text-[9px] text-slate-700 mt-0.5">
                           * {overallDrift.scoreAdjustedNote}
                         </div>
                       </div>
@@ -453,7 +453,7 @@ export default async function ReportPage(props: ReportPageProps) {
                   </div>
                 </>
               ) : (
-                <div className="py-3 text-xs text-slate-600 print-text-muted">
+                <div className="py-3 text-xs text-slate-700 print-text-muted">
                   รอบนี้ไม่มีข้อมูลเฉลยผลจริง (Label/Default Flag) จึงข้ามการคำนวณ Label Drift
                 </div>
               )}
@@ -464,23 +464,23 @@ export default async function ReportPage(props: ReportPageProps) {
         {/* ── 5. CSI รายตัวแปร (Feature CSI Table) ── */}
         <section className="bg-white border border-indigo-200 rounded-2xl p-6 mb-6 shadow-sm print-card print:p-4">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 print-text-dark flex items-center gap-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 print-text-dark flex items-center gap-2">
               <span>📋</span>
               <span>CSI รายตัวแปร (Characteristic Stability Index)</span>
             </h2>
-            <span className="text-[11px] text-slate-600 print-text-muted">
+            <span className="text-[11px] text-slate-700 print-text-muted">
               เรียงจากค่า CSI มากไปน้อย
             </span>
           </div>
 
           {featuresCsi.length === 0 ? (
-            <div className="text-xs text-slate-600 print-text-muted bg-indigo-50/50 p-4 rounded-xl border border-indigo-200 text-center">
+            <div className="text-xs text-slate-700 print-text-muted bg-indigo-50/50 p-4 rounded-xl border border-indigo-200 text-center">
               ไม่มีข้อมูล CSI รายตัวแปรสำหรับรอบนี้ (ข้อมูลไม่ผ่านเกณฑ์หรือไม่ได้เปิดการติดตาม)
             </div>
           ) : (
             <div className="overflow-x-auto rounded-xl border border-indigo-200 print:border-slate-300">
               <table className="w-full text-xs text-left print-table">
-                <thead className="bg-indigo-50 text-slate-600 uppercase text-[10px] tracking-wider border-b border-indigo-200">
+                <thead className="bg-indigo-50 text-slate-700 uppercase text-[10px] tracking-wider border-b border-indigo-200">
                   <tr>
                     <th className="py-2.5 px-3">ตัวแปร (Feature)</th>
                     <th className="py-2.5 px-3 text-right">ค่า CSI</th>
@@ -501,7 +501,7 @@ export default async function ReportPage(props: ReportPageProps) {
                             ? 'bg-rose-50 text-rose-800 font-semibold'
                             : isWarn
                             ? 'bg-amber-50 text-amber-800 font-semibold'
-                            : 'text-slate-700 hover:bg-indigo-50/60'
+                            : 'text-slate-800 hover:bg-indigo-50/60'
                         } transition-colors`}
                       >
                         <td className="py-2.5 px-3 font-sans">
@@ -509,7 +509,7 @@ export default async function ReportPage(props: ReportPageProps) {
                             {feat.displayName}
                           </div>
                           {feat.displayName !== feat.key && (
-                            <div className="text-[10px] text-slate-600 font-mono">
+                            <div className="text-[10px] text-slate-700 font-mono">
                               {feat.key}
                             </div>
                           )}
@@ -520,28 +520,28 @@ export default async function ReportPage(props: ReportPageProps) {
                         <td className="py-2.5 px-3 text-center font-sans">
                           <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
                             isCrit
-                              ? 'bg-rose-100 text-rose-700 border border-rose-300'
+                              ? 'bg-rose-100 text-rose-800 border border-rose-300'
                               : isWarn
                               ? 'bg-amber-100 text-amber-800 border border-amber-300'
-                              : 'bg-emerald-100 text-emerald-700'
+                              : 'bg-emerald-100 text-emerald-800'
                           } print-badge`}>
                             {feat.statusLabel}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 text-right text-slate-600 print-text-muted text-[11px]">
+                        <td className="py-2.5 px-3 text-right text-slate-700 print-text-muted text-[11px]">
                           {typeof feat.warnThreshold === 'number' && typeof feat.critThreshold === 'number'
                             ? `${feat.warnThreshold.toFixed(2)} / ${feat.critThreshold.toFixed(2)}`
                             : feat.warnThreshold === feat.critThreshold
                             ? feat.warnThreshold
                             : `${feat.warnThreshold} / ${feat.critThreshold}`}
                         </td>
-                        <td className="py-2.5 px-3 font-sans text-xs text-slate-600 print-text-muted">
+                        <td className="py-2.5 px-3 font-sans text-xs text-slate-700 print-text-muted">
                           {feat.unseenInfo ? (
                             <span className="text-amber-800 print-text-dark font-medium">
                               ⚠️ {feat.unseenInfo}
                             </span>
                           ) : (
-                            <span className="text-slate-600">—</span>
+                            <span className="text-slate-700">—</span>
                           )}
                         </td>
                       </tr>
@@ -558,7 +558,7 @@ export default async function ReportPage(props: ReportPageProps) {
 
         {/* ── 6. ประสิทธิภาพโมเดล (Model Performance, ถ้ามี label) ── */}
         <section className="bg-white border border-indigo-200 rounded-2xl p-6 mb-6 shadow-sm print-card print:p-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 print-text-dark mb-3 flex items-center gap-2">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 print-text-dark mb-3 flex items-center gap-2">
             <span>🏆</span>
             <span>ประสิทธิภาพแบบจำลอง (Model Performance)</span>
           </h2>
@@ -567,12 +567,12 @@ export default async function ReportPage(props: ReportPageProps) {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* AUC Card */}
               <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3.5 print-card print:p-2.5">
-                <div className="text-[11px] text-slate-600 print-text-muted mb-1">AUC (ROC)</div>
+                <div className="text-[11px] text-slate-700 print-text-muted mb-1">AUC (ROC)</div>
                 <div className="flex items-baseline justify-between">
-                  <span className={`text-xl font-bold font-mono ${performance.aucPass === true ? 'text-emerald-700' : performance.aucPass === false ? 'text-rose-700' : 'text-slate-900'} print-text-dark`}>
+                  <span className={`text-xl font-bold font-mono ${performance.aucPass === true ? 'text-emerald-800' : performance.aucPass === false ? 'text-rose-800' : 'text-slate-900'} print-text-dark`}>
                     {performance.auc?.toFixed(4)}
                   </span>
-                  <span className="text-[10px] text-slate-600 print-text-muted">
+                  <span className="text-[10px] text-slate-700 print-text-muted">
                     {typeof performance.aucThreshold === 'number' ? `เกณฑ์ ≥ ${performance.aucThreshold}` : `เกณฑ์: ${performance.aucThreshold}`}
                   </span>
                 </div>
@@ -580,12 +580,12 @@ export default async function ReportPage(props: ReportPageProps) {
 
               {/* Gini Card */}
               <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3.5 print-card print:p-2.5">
-                <div className="text-[11px] text-slate-600 print-text-muted mb-1">Gini Coefficient</div>
+                <div className="text-[11px] text-slate-700 print-text-muted mb-1">Gini Coefficient</div>
                 <div className="flex items-baseline justify-between">
-                  <span className={`text-xl font-bold font-mono ${performance.giniPass === true ? 'text-emerald-700' : performance.giniPass === false ? 'text-rose-700' : 'text-slate-900'} print-text-dark`}>
+                  <span className={`text-xl font-bold font-mono ${performance.giniPass === true ? 'text-emerald-800' : performance.giniPass === false ? 'text-rose-800' : 'text-slate-900'} print-text-dark`}>
                     {performance.gini !== null ? performance.gini.toFixed(4) : '—'}
                   </span>
-                  <span className="text-[10px] text-slate-600 print-text-muted">
+                  <span className="text-[10px] text-slate-700 print-text-muted">
                     {typeof performance.giniThreshold === 'number' ? `เกณฑ์ ≥ ${performance.giniThreshold}` : `เกณฑ์: ${performance.giniThreshold}`}
                   </span>
                 </div>
@@ -593,19 +593,19 @@ export default async function ReportPage(props: ReportPageProps) {
 
               {/* KS Card */}
               <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3.5 print-card print:p-2.5">
-                <div className="text-[11px] text-slate-600 print-text-muted mb-1">KS Statistic</div>
+                <div className="text-[11px] text-slate-700 print-text-muted mb-1">KS Statistic</div>
                 <div className="flex items-baseline justify-between">
-                  <span className={`text-xl font-bold font-mono ${performance.ksPass === true ? 'text-emerald-700' : performance.ksPass === false ? 'text-rose-700' : 'text-slate-900'} print-text-dark`}>
+                  <span className={`text-xl font-bold font-mono ${performance.ksPass === true ? 'text-emerald-800' : performance.ksPass === false ? 'text-rose-800' : 'text-slate-900'} print-text-dark`}>
                     {performance.ks !== null ? performance.ks.toFixed(4) : '—'}
                   </span>
-                  <span className="text-[10px] text-slate-600 print-text-muted">
+                  <span className="text-[10px] text-slate-700 print-text-muted">
                     {typeof performance.ksThreshold === 'number' ? `เกณฑ์ ≥ ${performance.ksThreshold}` : `เกณฑ์: ${performance.ksThreshold}`}
                   </span>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="bg-indigo-50/50 border border-indigo-200 rounded-xl p-3.5 text-xs text-slate-600 print-card print:p-2.5">
+            <div className="bg-indigo-50/50 border border-indigo-200 rounded-xl p-3.5 text-xs text-slate-700 print-card print:p-2.5">
               {performance.message}
             </div>
           )}
@@ -613,7 +613,7 @@ export default async function ReportPage(props: ReportPageProps) {
 
         {/* ── 7. คำแนะนำและกลยุทธ์ตอบสนอง (Recommendations & Next Steps) ── */}
         <section className="bg-white border border-indigo-200 rounded-2xl p-6 mb-6 shadow-sm print-card print:p-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 print-text-dark mb-3 flex items-center gap-2">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-800 print-text-dark mb-3 flex items-center gap-2">
             <span>💡</span>
             <span>คำแนะนำและการปฏิบัติงาน (Recommendations & Action Items)</span>
           </h2>
@@ -621,13 +621,13 @@ export default async function ReportPage(props: ReportPageProps) {
           <div className="space-y-4">
             {/* Evidence-based Trigger Reasons */}
             <div className="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 print-card print:p-3">
-              <div className="text-xs font-semibold text-slate-700 print-text-dark mb-2">
+              <div className="text-xs font-semibold text-slate-800 print-text-dark mb-2">
                 ผลการประเมิน Trigger ประจำรอบ ({recommendation.actionTitle}):
               </div>
-              <ul className="space-y-1.5 text-xs text-slate-700 print-text-dark">
+              <ul className="space-y-1.5 text-xs text-slate-800 print-text-dark">
                 {recommendation.recommendations.map((rec, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-indigo-600 font-bold">•</span>
+                    <span className="text-indigo-700 font-bold">•</span>
                     <span>{rec}</span>
                   </li>
                 ))}
@@ -637,7 +637,7 @@ export default async function ReportPage(props: ReportPageProps) {
             {/* Rule-based Next Steps */}
             {recommendation.nextSteps && recommendation.nextSteps.length > 0 && (
               <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4 print-card print:p-3">
-                <div className="text-xs font-bold text-indigo-700 print-text-dark mb-2 flex items-center gap-1.5">
+                <div className="text-xs font-bold text-indigo-800 print-text-dark mb-2 flex items-center gap-1.5">
                   <span>🧭</span>
                   <span>แนวทางปฏิบัติที่แนะนำ (ควรทำอะไรต่อ — Rule-based):</span>
                 </div>
@@ -658,11 +658,11 @@ export default async function ReportPage(props: ReportPageProps) {
         </section>
 
         {/* ── 8. ท้ายรายงาน (Footer / Disclaimer) ── */}
-        <footer className="text-xs text-slate-600 border-t border-indigo-200 pt-4 print:border-slate-300 print-text-muted">
+        <footer className="text-xs text-slate-700 border-t border-indigo-200 pt-4 print:border-slate-300 print-text-muted">
           <p className="leading-relaxed mb-2">
             {footerNotes.disclaimer}
           </p>
-          <div className="flex justify-between items-center text-[10px] text-slate-600 print-text-muted mt-2">
+          <div className="flex justify-between items-center text-[10px] text-slate-700 print-text-muted mt-2">
             <span>ระบบติดตามความเสี่ยงแบบจำลองเครดิต (Credit Risk Monitor)</span>
             <span>สร้างรายงานเมื่อ: {footerNotes.generatedAt}</span>
           </div>

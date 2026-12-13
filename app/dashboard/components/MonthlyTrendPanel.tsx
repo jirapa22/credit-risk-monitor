@@ -38,7 +38,7 @@ function MonthlyTrendTooltip({ active, payload, activeTab }: CustomTooltipProps)
   return (
     <div className="bg-white border border-indigo-200 rounded-xl p-3 shadow-lg text-xs space-y-1.5 max-w-xs z-50 text-slate-900">
       <div className="flex items-center justify-between gap-2 border-b border-indigo-100 pb-1">
-        <span className="font-bold text-indigo-700 font-mono">{pt.period}</span>
+        <span className="font-bold text-indigo-800 font-mono">{pt.period}</span>
         <span
           className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${
             pt.isBlocked
@@ -54,11 +54,11 @@ function MonthlyTrendTooltip({ active, payload, activeTab }: CustomTooltipProps)
         </span>
       </div>
 
-      <div className="text-[11px] text-slate-800 truncate" title={pt.fileName}>
+      <div className="text-[11px] text-slate-900 truncate" title={pt.fileName}>
         📁 {pt.fileName}
       </div>
       {pt.totalRoundsInPeriod > 1 && (
-        <div className="text-[10px] text-indigo-700 font-medium">
+        <div className="text-[10px] text-indigo-800 font-medium">
           แสดงรอบล่าสุด (จากทั้งหมด {pt.totalRoundsInPeriod} รอบในงวดนี้)
         </div>
       )}
@@ -72,12 +72,12 @@ function MonthlyTrendTooltip({ active, payload, activeTab }: CustomTooltipProps)
           {activeTab === 'psi' && (
             <>
               <div className="flex justify-between">
-                <span className="text-slate-600 font-sans">PSI รวม:</span>
-                <span className="font-bold text-indigo-700">
+                <span className="text-slate-700 font-sans">PSI รวม:</span>
+                <span className="font-bold text-indigo-800">
                   {pt.psi !== null ? pt.psi.toFixed(4) : '—'}
                 </span>
               </div>
-              <div className="flex justify-between text-[10px] text-slate-600">
+              <div className="flex justify-between text-[10px] text-slate-700">
                 <span className="font-sans">เกณฑ์เฝ้าระวัง / วิกฤต (รอบนี้):</span>
                 <span>
                   {pt.psiWarningThreshold.toFixed(2)} / {pt.psiCriticalThreshold.toFixed(2)}
@@ -88,8 +88,8 @@ function MonthlyTrendTooltip({ active, payload, activeTab }: CustomTooltipProps)
 
           {activeTab === 'bad_rate' && (
             <div className="flex justify-between">
-              <span className="text-slate-600 font-sans">Bad Rate จริง:</span>
-              <span className="font-bold text-rose-700">
+              <span className="text-slate-700 font-sans">Bad Rate จริง:</span>
+              <span className="font-bold text-rose-800">
                 {pt.badRatePct !== null ? `${pt.badRatePct.toFixed(2)}%` : 'ไม่มีข้อมูลเฉลย'}
               </span>
             </div>
@@ -98,13 +98,13 @@ function MonthlyTrendTooltip({ active, payload, activeTab }: CustomTooltipProps)
           {activeTab === 'auc' && (
             <>
               <div className="flex justify-between">
-                <span className="text-slate-600 font-sans">AUC (ROC):</span>
-                <span className="font-bold text-emerald-700">
+                <span className="text-slate-700 font-sans">AUC (ROC):</span>
+                <span className="font-bold text-emerald-800">
                   {pt.auc !== null ? pt.auc.toFixed(4) : 'ไม่มีข้อมูลเฉลย'}
                 </span>
               </div>
               {pt.aucThreshold !== null && (
-                <div className="flex justify-between text-[10px] text-slate-600">
+                <div className="flex justify-between text-[10px] text-slate-700">
                   <span className="font-sans">เกณฑ์ขั้นต่ำ AUC:</span>
                   <span>{pt.aucThreshold.toFixed(2)}</span>
                 </div>
@@ -114,10 +114,10 @@ function MonthlyTrendTooltip({ active, payload, activeTab }: CustomTooltipProps)
         </div>
       )}
 
-      <div className="text-[10px] text-slate-600 pt-1 flex items-center justify-between">
+      <div className="text-[10px] text-slate-700 pt-1 flex items-center justify-between">
         <span>ชุดกฎ: {pt.ruleSetInfo}</span>
         {pt.runId && (
-          <span className="text-indigo-700 font-semibold">คลิกจุดเพื่อเปิดรายงาน →</span>
+          <span className="text-indigo-800 font-semibold">คลิกจุดเพื่อเปิดรายงาน →</span>
         )}
       </div>
     </div>
@@ -153,7 +153,7 @@ export default function MonthlyTrendPanel({ logs, modelId }: MonthlyTrendPanelPr
             <span>📈</span>
             <span>แนวโน้มรายงวด (Monthly Trend — กดจุดเพื่อเปิดรายงานรอบนั้น)</span>
           </h3>
-          <p className="text-[11px] text-slate-600 mt-0.5">
+          <p className="text-[11px] text-slate-700 mt-0.5">
             แสดงเส้นแนวโน้มตามงวดพร้อมเกณฑ์จากชุดกฎของแต่ละรอบ (รอบที่ถูกบล็อกแสดงแยกเป็นจุด ไม่เชื่อมต่อเส้น)
           </p>
         </div>
@@ -165,7 +165,7 @@ export default function MonthlyTrendPanel({ logs, modelId }: MonthlyTrendPanelPr
             className={`px-3 py-1 rounded-lg font-medium transition ${
               activeTab === 'psi'
                 ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-slate-700 hover:text-indigo-700 hover:bg-indigo-100/70'
+                : 'text-slate-800 hover:text-indigo-700 hover:bg-indigo-100/70'
             }`}
           >
             PSI รวม
@@ -176,7 +176,7 @@ export default function MonthlyTrendPanel({ logs, modelId }: MonthlyTrendPanelPr
             className={`px-3 py-1 rounded-lg font-medium transition ${
               activeTab === 'bad_rate'
                 ? 'bg-rose-600 text-white shadow-sm'
-                : 'text-slate-700 hover:text-rose-700 hover:bg-rose-100/70'
+                : 'text-slate-800 hover:text-rose-700 hover:bg-rose-100/70'
             }`}
           >
             Bad Rate (%)
@@ -187,7 +187,7 @@ export default function MonthlyTrendPanel({ logs, modelId }: MonthlyTrendPanelPr
             className={`px-3 py-1 rounded-lg font-medium transition ${
               activeTab === 'auc'
                 ? 'bg-emerald-600 text-white shadow-sm'
-                : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-100/70'
+                : 'text-slate-800 hover:text-emerald-700 hover:bg-emerald-100/70'
             }`}
           >
             AUC (ROC)
@@ -225,11 +225,11 @@ export default function MonthlyTrendPanel({ logs, modelId }: MonthlyTrendPanelPr
               textAnchor={hasLongPeriodLabel ? 'end' : 'middle'}
               height={hasLongPeriodLabel ? 52 : 30}
               padding={{ left: hasLongPeriodLabel ? 36 : 16, right: 16 }}
-              tick={{ fontSize: 10, fill: '#475569' }}
+              tick={{ fontSize: 10, fill: '#334155' }}
               dy={hasLongPeriodLabel ? 6 : 0}
             />
             <YAxis
-              tick={{ fontSize: 10, fill: '#475569' }}
+              tick={{ fontSize: 10, fill: '#334155' }}
               tickFormatter={v =>
                 activeTab === 'bad_rate' ? `${Number(v).toFixed(1)}%` : Number(v).toFixed(2)
               }

@@ -32,13 +32,13 @@ export default function ReportActions({
       <div className="flex items-center gap-3">
         <Link
           href={backUrl}
-          className="text-xs px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 hover:text-indigo-900 transition-colors flex items-center gap-1.5 font-medium border border-indigo-200"
+          className="text-xs px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-800 hover:bg-indigo-100 hover:text-indigo-900 transition-colors flex items-center gap-1.5 font-medium border border-indigo-200"
         >
           <span>←</span>
           <span>กลับแดชบอร์ด</span>
         </Link>
-        <span className="text-xs text-slate-600 font-mono">|</span>
-        <span className="text-xs font-semibold text-slate-800">
+        <span className="text-xs text-slate-700 font-mono">|</span>
+        <span className="text-xs font-semibold text-slate-900">
           รายงานผลการติดตามโมเดลประจำรอบ (Per-run Drift Report)
         </span>
       </div>
